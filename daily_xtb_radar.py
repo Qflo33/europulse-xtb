@@ -259,17 +259,34 @@ Données du jour :
 {json.dumps(prompt_payload, ensure_ascii=False)}
 """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=user_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=system_instruction,
-            response_mime_type="application/json",
-            temperature=0.3,
-        ),
-    )
+    # Liste de modèles par ordre de priorité pour éviter tout blocage en cas de forte affluence (erreur 503)
+    candidate_models = [
+        "gemini-3.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-2.5-flash-lite"
+    ]
 
-    return json.loads(response.text)
+    last_error = None
+    for model_name in candidate_models:
+        for attempt in range(2):
+            try:
+                logger.info(f"Tentative d'analyse IA avec le modèle {model_name} (essai {attempt + 1})...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=user_prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_instruction,
+                        response_mime_type="application/json",
+                        temperature=0.3,
+                    ),
+                )
+                return json.loads(response.text)
+            except Exception as e:
+                last_error = e
+                logger.warning(f"Modèle {model_name} temporairement indisponible ({e}). Nouvelle tentative dans 4s...")
+                time.sleep(4)
+
+    raise RuntimeError(f"Tous les modèles Gemini sont temporairement saturés : {last_error}")
 
 
 # ==============================================================================
