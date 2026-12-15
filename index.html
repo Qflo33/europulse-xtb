@@ -391,6 +391,13 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         state.portfolio = raw ? JSON.parse(raw) : [];
       } catch (e) { state.portfolio = []; }
+      // Conversion des identifiants d'avant l'étape 2 (ex. « ifx » -> « ifx-de »)
+      const OLD_IDS = { ifx: "ifx-de", vie: "vie-pa", su: "su-pa", aca: "aca-pa", engi: "engi-pa", san: "san-mc",
+        ora: "ora-pa", stlam: "stlam-mi", stla: "stlam-mi", tep: "tep-pa", ker: "ker-pa", ai: "ai-pa",
+        asml: "asml-as", tte: "tte-pa", sap: "sap-de" };
+      let migrated = false;
+      state.portfolio.forEach(p => { if (OLD_IDS[p.id]) { p.id = OLD_IDS[p.id]; migrated = true; } });
+      if (migrated) savePortfolio();
     }
 
     function savePortfolio() {
