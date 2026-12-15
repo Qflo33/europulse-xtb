@@ -1,0 +1,1763 @@
+{
+  "updatedAt": "15/12/2026 à 17:52 UTC",
+  "isoTimestamp": "2026-12-15T17:52:06.544038+00:00",
+  "macroSummary": {
+    "headline": "Marchés européens sous pression : le CAC 40 recule face aux doutes sur le luxe et l'énergie",
+    "summary": "La Bourse européenne traverse une séance difficile, pénalisée par la baisse des valeurs du luxe et des géants pétroliers comme TotalEnergies. Les investisseurs doutent également de la solidité des actions technologiques et bancaires à court terme, sur fond de statistiques économiques mitigées en provenance de Chine."
+  },
+  "stocks": [
+    {
+      "id": "ifx",
+      "name": "Infineon Technologies",
+      "ticker": "IFX.DE",
+      "country": "DE",
+      "sector": "Puces électroniques & IA",
+      "category": [
+        "under50",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
+      "riskLevel": "Équilibré",
+      "dividendYield": "77,0%",
+      "simpleReason": "Potentiel estimé à 75.3% par 25 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
+      "price": 44.65,
+      "changeDay": -0.53,
+      "perf1M": -9.3,
+      "perf3M": -17.9,
+      "perf6M": -44.7,
+      "aiScore": 75,
+      "analystRating": "Achat Fort",
+      "analystCount": 25,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 78.28,
+      "upside": 75.3,
+      "ratingsBreakdown": {
+        "buy": 20,
+        "hold": 4,
+        "sell": 1
+      },
+      "pressAndRumors": {
+        "headline": "European Chip Stocks Rise as AI Sentiment Steadies — Market Talk",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 61.67
+        },
+        {
+          "month": "Août",
+          "price": 56.29
+        },
+        {
+          "month": "Sept",
+          "price": 59.5
+        },
+        {
+          "month": "Oct",
+          "price": 50.56
+        },
+        {
+          "month": "Nov",
+          "price": 44.42
+        },
+        {
+          "month": "Déc",
+          "price": 44.65
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 44.65,
+          "bull": 44.65,
+          "bear": 43.53
+        },
+        {
+          "month": "M+1",
+          "base": 50.25,
+          "bull": 51.82,
+          "bear": 44.0
+        },
+        {
+          "month": "M+2",
+          "base": 55.86,
+          "bull": 58.99,
+          "bear": 44.47
+        },
+        {
+          "month": "M+3",
+          "base": 61.47,
+          "bull": 66.16,
+          "bear": 44.94
+        },
+        {
+          "month": "M+4",
+          "base": 67.07,
+          "bull": 73.33,
+          "bear": 46.15
+        },
+        {
+          "month": "M+5",
+          "base": 72.67,
+          "bull": 80.5,
+          "bear": 47.37
+        },
+        {
+          "month": "M+6",
+          "base": 78.28,
+          "bull": 87.67,
+          "bear": 48.58
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "",
+        "catalysts": [
+          "Consensus analystes favorable"
+        ],
+        "risks": [
+          "Volatilité habituelle des marchés actions"
+        ],
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
+      }
+    },
+    {
+      "id": "vie",
+      "name": "Veolia Environnement",
+      "ticker": "VIE.PA",
+      "country": "FR",
+      "sector": "Eau, Déchets & Énergie",
+      "category": [
+        "under50",
+        "cac40",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "buy",
+      "topRank": 3,
+      "streakDays": 2,
+      "riskLevel": "Tranquille",
+      "dividendYield": "413,0%",
+      "simpleReason": "Veolia profite d'une demande structurelle à long terme liée à la gestion de l'eau et des déchets, offrant une belle régularité.",
+      "simpleActionAdvice": "Idéal pour les investisseurs cherchant la stabilité et de bonnes performances défensives.",
+      "price": 36.38,
+      "changeDay": 0.06,
+      "perf1M": 4.5,
+      "perf3M": 13.3,
+      "perf6M": 2.2,
+      "aiScore": 78,
+      "analystRating": "Achat",
+      "analystCount": 18,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 38.32,
+      "upside": 5.3,
+      "ratingsBreakdown": {
+        "buy": 14,
+        "hold": 3,
+        "sell": 1
+      },
+      "pressAndRumors": {
+        "headline": "Europe’s Water Crunch Is Creating Long Term Demand for Veolia Stock",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 34.47
+        },
+        {
+          "month": "Août",
+          "price": 32.6
+        },
+        {
+          "month": "Sept",
+          "price": 30.81
+        },
+        {
+          "month": "Oct",
+          "price": 33.01
+        },
+        {
+          "month": "Nov",
+          "price": 35.1
+        },
+        {
+          "month": "Déc",
+          "price": 36.38
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 36.38,
+          "bull": 36.38,
+          "bear": 35.47
+        },
+        {
+          "month": "M+1",
+          "base": 36.7,
+          "bull": 37.47,
+          "bear": 35.22
+        },
+        {
+          "month": "M+2",
+          "base": 37.03,
+          "bull": 38.56,
+          "bear": 34.96
+        },
+        {
+          "month": "M+3",
+          "base": 37.35,
+          "bull": 39.65,
+          "bear": 34.71
+        },
+        {
+          "month": "M+4",
+          "base": 37.67,
+          "bull": 40.74,
+          "bear": 35.06
+        },
+        {
+          "month": "M+5",
+          "base": 38.0,
+          "bull": 41.83,
+          "bear": 35.41
+        },
+        {
+          "month": "M+6",
+          "base": 38.32,
+          "bull": 42.92,
+          "bear": 35.76
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "Veolia profite d'une demande structurelle à long terme liée à la gestion de l'eau et des déchets, offrant une belle régularité.",
+        "catalysts": [
+          "Expansion technologique dans le secteur de l'eau",
+          "Croissance solide du chiffre d'affaires et acquisitions ciblées"
+        ],
+        "risks": [
+          "Sensibilité aux régulations environnementales et aux coûts énergétiques"
+        ],
+        "xtbStrategy": "Idéal pour les investisseurs cherchant la stabilité et de bonnes performances défensives."
+      }
+    },
+    {
+      "id": "su",
+      "name": "Schneider Electric",
+      "ticker": "SU.PA",
+      "country": "FR",
+      "sector": "Électrification & Data Centers IA",
+      "category": [
+        "cac40",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "buy",
+      "topRank": 2,
+      "streakDays": 3,
+      "riskLevel": "Équilibré",
+      "dividendYield": "185,0%",
+      "simpleReason": "Schneider Electric est idéalement positionné pour profiter de la construction massive de centres de données alimentés par l'intelligence artificielle.",
+      "simpleActionAdvice": "Un excellent choix pour miser sur la transition énergétique et l'infrastructure numérique à un prix redevenu attractif.",
+      "price": 222.8,
+      "changeDay": -1.96,
+      "perf1M": -7.8,
+      "perf3M": -22.4,
+      "perf6M": -17.5,
+      "aiScore": 82,
+      "analystRating": "Achat Fort",
+      "analystCount": 23,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 315.18,
+      "upside": 41.5,
+      "ratingsBreakdown": {
+        "buy": 18,
+        "hold": 4,
+        "sell": 1
+      },
+      "pressAndRumors": {
+        "headline": "3 Stocks Retail Investors Are Watching for AI Data Center Power Demand",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 289.6
+        },
+        {
+          "month": "Août",
+          "price": 294.6
+        },
+        {
+          "month": "Sept",
+          "price": 292.0
+        },
+        {
+          "month": "Oct",
+          "price": 237.5
+        },
+        {
+          "month": "Nov",
+          "price": 225.35
+        },
+        {
+          "month": "Déc",
+          "price": 222.8
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 222.8,
+          "bull": 222.8,
+          "bear": 217.23
+        },
+        {
+          "month": "M+1",
+          "base": 238.2,
+          "bull": 244.5,
+          "bear": 217.68
+        },
+        {
+          "month": "M+2",
+          "base": 253.59,
+          "bull": 266.2,
+          "bear": 218.14
+        },
+        {
+          "month": "M+3",
+          "base": 268.99,
+          "bull": 287.9,
+          "bear": 218.59
+        },
+        {
+          "month": "M+4",
+          "base": 284.39,
+          "bull": 309.6,
+          "bear": 222.75
+        },
+        {
+          "month": "M+5",
+          "base": 299.78,
+          "bull": 331.3,
+          "bear": 226.92
+        },
+        {
+          "month": "M+6",
+          "base": 315.18,
+          "bull": 353.0,
+          "bear": 231.09
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "Schneider Electric est idéalement positionné pour profiter de la construction massive de centres de données alimentés par l'intelligence artificielle.",
+        "catalysts": [
+          "Besoins croissants en énergie pour les centres de données",
+          "Partenariats mondiaux renforcés dans l'infrastructure IA"
+        ],
+        "risks": [
+          "Ralentissement économique mondial pouvant freiner la demande industrielle"
+        ],
+        "xtbStrategy": "Un excellent choix pour miser sur la transition énergétique et l'infrastructure numérique à un prix redevenu attractif."
+      }
+    },
+    {
+      "id": "aca",
+      "name": "Crédit Agricole S.A.",
+      "ticker": "ACA.PA",
+      "country": "FR",
+      "sector": "Banque & Assurance",
+      "category": [
+        "under50",
+        "cac40",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
+      "riskLevel": "Équilibré",
+      "dividendYield": "1102,0%",
+      "simpleReason": "Potentiel estimé à 36.9% par 15 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
+      "price": 15.15,
+      "changeDay": -1.81,
+      "perf1M": -4.4,
+      "perf3M": -15.6,
+      "perf6M": -7.3,
+      "aiScore": 75,
+      "analystRating": "Achat Fort",
+      "analystCount": 15,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 20.74,
+      "upside": 36.9,
+      "ratingsBreakdown": {
+        "buy": 8,
+        "hold": 5,
+        "sell": 2
+      },
+      "pressAndRumors": {
+        "headline": "3 Eurozone Bank Stocks With Rising Rate Leverage Under The ECB",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 18.6
+        },
+        {
+          "month": "Août",
+          "price": 17.87
+        },
+        {
+          "month": "Sept",
+          "price": 16.96
+        },
+        {
+          "month": "Oct",
+          "price": 14.99
+        },
+        {
+          "month": "Nov",
+          "price": 15.59
+        },
+        {
+          "month": "Déc",
+          "price": 15.15
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 15.15,
+          "bull": 15.15,
+          "bear": 14.77
+        },
+        {
+          "month": "M+1",
+          "base": 16.08,
+          "bull": 16.5,
+          "bear": 14.78
+        },
+        {
+          "month": "M+2",
+          "base": 17.01,
+          "bull": 17.84,
+          "bear": 14.8
+        },
+        {
+          "month": "M+3",
+          "base": 17.95,
+          "bull": 19.19,
+          "bear": 14.81
+        },
+        {
+          "month": "M+4",
+          "base": 18.88,
+          "bull": 20.54,
+          "bear": 15.08
+        },
+        {
+          "month": "M+5",
+          "base": 19.81,
+          "bull": 21.88,
+          "bear": 15.34
+        },
+        {
+          "month": "M+6",
+          "base": 20.74,
+          "bull": 23.23,
+          "bear": 15.61
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "",
+        "catalysts": [
+          "Consensus analystes favorable"
+        ],
+        "risks": [
+          "Volatilité habituelle des marchés actions"
+        ],
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
+      }
+    },
+    {
+      "id": "engi",
+      "name": "Engie",
+      "ticker": "ENGI.PA",
+      "country": "FR",
+      "sector": "Électricité, Gaz & Renouvelables",
+      "category": [
+        "under50",
+        "cac40",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
+      "riskLevel": "Équilibré",
+      "dividendYield": "515,0%",
+      "simpleReason": "Potentiel estimé à 16.9% par 18 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
+      "price": 26.22,
+      "changeDay": 0.04,
+      "perf1M": 4.6,
+      "perf3M": 8.1,
+      "perf6M": -4.0,
+      "aiScore": 75,
+      "analystRating": "Achat Fort",
+      "analystCount": 18,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 30.66,
+      "upside": 16.9,
+      "ratingsBreakdown": {
+        "buy": 14,
+        "hold": 3,
+        "sell": 1
+      },
+      "pressAndRumors": {
+        "headline": "Engie to sell 30% stake in Storengy France to Caisse des Dépôts",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 27.11
+        },
+        {
+          "month": "Août",
+          "price": 24.6
+        },
+        {
+          "month": "Sept",
+          "price": 22.81
+        },
+        {
+          "month": "Oct",
+          "price": 23.43
+        },
+        {
+          "month": "Nov",
+          "price": 25.26
+        },
+        {
+          "month": "Déc",
+          "price": 26.22
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 26.22,
+          "bull": 26.22,
+          "bear": 25.56
+        },
+        {
+          "month": "M+1",
+          "base": 26.96,
+          "bull": 27.57,
+          "bear": 25.46
+        },
+        {
+          "month": "M+2",
+          "base": 27.7,
+          "bull": 28.93,
+          "bear": 25.35
+        },
+        {
+          "month": "M+3",
+          "base": 28.44,
+          "bull": 30.28,
+          "bear": 25.24
+        },
+        {
+          "month": "M+4",
+          "base": 29.18,
+          "bull": 31.63,
+          "bear": 25.57
+        },
+        {
+          "month": "M+5",
+          "base": 29.92,
+          "bull": 32.99,
+          "bear": 25.9
+        },
+        {
+          "month": "M+6",
+          "base": 30.66,
+          "bull": 34.34,
+          "bear": 26.23
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "",
+        "catalysts": [
+          "Consensus analystes favorable"
+        ],
+        "risks": [
+          "Volatilité habituelle des marchés actions"
+        ],
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
+      }
+    },
+    {
+      "id": "san",
+      "name": "Banco Santander",
+      "ticker": "SAN.MC",
+      "country": "ES",
+      "sector": "Banque (Espagne & Amérique Latine)",
+      "category": [
+        "under50",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
+      "riskLevel": "Équilibré",
+      "dividendYield": "247,0%",
+      "simpleReason": "Potentiel estimé à 34.9% par 21 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
+      "price": 10.14,
+      "changeDay": -1.29,
+      "perf1M": -8.0,
+      "perf3M": -20.8,
+      "perf6M": -10.4,
+      "aiScore": 75,
+      "analystRating": "Achat Fort",
+      "analystCount": 21,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 13.68,
+      "upside": 34.9,
+      "ratingsBreakdown": {
+        "buy": 16,
+        "hold": 4,
+        "sell": 1
+      },
+      "pressAndRumors": {
+        "headline": "Santander and Amazon launch instalment payments in Ireland",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 12.17
+        },
+        {
+          "month": "Août",
+          "price": 12.51
+        },
+        {
+          "month": "Sept",
+          "price": 12.18
+        },
+        {
+          "month": "Oct",
+          "price": 10.12
+        },
+        {
+          "month": "Nov",
+          "price": 10.85
+        },
+        {
+          "month": "Déc",
+          "price": 10.14
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 10.14,
+          "bull": 10.14,
+          "bear": 9.89
+        },
+        {
+          "month": "M+1",
+          "base": 10.73,
+          "bull": 11.0,
+          "bear": 9.89
+        },
+        {
+          "month": "M+2",
+          "base": 11.32,
+          "bull": 11.87,
+          "bear": 9.89
+        },
+        {
+          "month": "M+3",
+          "base": 11.91,
+          "bull": 12.73,
+          "bear": 9.9
+        },
+        {
+          "month": "M+4",
+          "base": 12.5,
+          "bull": 13.59,
+          "bear": 10.07
+        },
+        {
+          "month": "M+5",
+          "base": 13.09,
+          "bull": 14.46,
+          "bear": 10.24
+        },
+        {
+          "month": "M+6",
+          "base": 13.68,
+          "bull": 15.32,
+          "bear": 10.42
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "",
+        "catalysts": [
+          "Consensus analystes favorable"
+        ],
+        "risks": [
+          "Volatilité habituelle des marchés actions"
+        ],
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
+      }
+    },
+    {
+      "id": "ora",
+      "name": "Orange",
+      "ticker": "ORA.PA",
+      "country": "FR",
+      "sector": "Télécoms (France & Afrique)",
+      "category": [
+        "under50",
+        "cac40",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
+      "riskLevel": "Équilibré",
+      "dividendYield": "463,0%",
+      "simpleReason": "Potentiel estimé à 13.7% par 17 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
+      "price": 16.42,
+      "changeDay": 1.39,
+      "perf1M": 7.3,
+      "perf3M": 5.0,
+      "perf6M": -4.4,
+      "aiScore": 75,
+      "analystRating": "Achat",
+      "analystCount": 17,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 18.67,
+      "upside": 13.7,
+      "ratingsBreakdown": {
+        "buy": 13,
+        "hold": 3,
+        "sell": 1
+      },
+      "pressAndRumors": {
+        "headline": "Orange (ENXTPA:ORA) Stock Still Looks Reasonable Despite New AI Security Launch",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 16.25
+        },
+        {
+          "month": "Août",
+          "price": 15.1
+        },
+        {
+          "month": "Sept",
+          "price": 13.44
+        },
+        {
+          "month": "Oct",
+          "price": 14.19
+        },
+        {
+          "month": "Nov",
+          "price": 15.03
+        },
+        {
+          "month": "Déc",
+          "price": 16.42
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 16.42,
+          "bull": 16.42,
+          "bear": 16.01
+        },
+        {
+          "month": "M+1",
+          "base": 16.8,
+          "bull": 17.17,
+          "bear": 15.93
+        },
+        {
+          "month": "M+2",
+          "base": 17.17,
+          "bull": 17.92,
+          "bear": 15.85
+        },
+        {
+          "month": "M+3",
+          "base": 17.55,
+          "bull": 18.67,
+          "bear": 15.77
+        },
+        {
+          "month": "M+4",
+          "base": 17.92,
+          "bull": 19.41,
+          "bear": 15.96
+        },
+        {
+          "month": "M+5",
+          "base": 18.3,
+          "bull": 20.16,
+          "bear": 16.15
+        },
+        {
+          "month": "M+6",
+          "base": 18.67,
+          "bull": 20.91,
+          "bear": 16.35
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "",
+        "catalysts": [
+          "Consensus analystes favorable"
+        ],
+        "risks": [
+          "Volatilité habituelle des marchés actions"
+        ],
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
+      }
+    },
+    {
+      "id": "stlam",
+      "name": "Stellantis N.V.",
+      "ticker": "STLAM.MI",
+      "country": "EU",
+      "sector": "Automobile (Peugeot, Fiat, Jeep)",
+      "category": [
+        "under50",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "sell",
+      "topRank": null,
+      "streakDays": 5,
+      "riskLevel": "Dynamique",
+      "dividendYield": "N/C",
+      "simpleReason": "Le constructeur automobile souffre énormément, avec la mise en pause de plusieurs usines en Amérique du Nord pour écouler ses stocks.",
+      "simpleActionAdvice": "Restez à l'écart tant que la visibilité sur la reprise des ventes automobiles reste faible.",
+      "price": 2.84,
+      "changeDay": -2.86,
+      "perf1M": -16.1,
+      "perf3M": -36.0,
+      "perf6M": -53.4,
+      "aiScore": 25,
+      "analystRating": "Achat Fort",
+      "analystCount": 20,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 4.24,
+      "upside": 49.4,
+      "ratingsBreakdown": {
+        "buy": 4,
+        "hold": 9,
+        "sell": 7
+      },
+      "pressAndRumors": {
+        "headline": "Stellantis Is Idling 9 North American Plants",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 4.96
+        },
+        {
+          "month": "Août",
+          "price": 4.76
+        },
+        {
+          "month": "Sept",
+          "price": 3.9
+        },
+        {
+          "month": "Oct",
+          "price": 4.14
+        },
+        {
+          "month": "Nov",
+          "price": 3.43
+        },
+        {
+          "month": "Déc",
+          "price": 2.84
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 2.84,
+          "bull": 2.84,
+          "bear": 2.77
+        },
+        {
+          "month": "M+1",
+          "base": 3.07,
+          "bull": 3.16,
+          "bear": 2.78
+        },
+        {
+          "month": "M+2",
+          "base": 3.31,
+          "bull": 3.48,
+          "bear": 2.79
+        },
+        {
+          "month": "M+3",
+          "base": 3.54,
+          "bull": 3.79,
+          "bear": 2.8
+        },
+        {
+          "month": "M+4",
+          "base": 3.77,
+          "bull": 4.11,
+          "bear": 2.86
+        },
+        {
+          "month": "M+5",
+          "base": 4.01,
+          "bull": 4.43,
+          "bear": 2.92
+        },
+        {
+          "month": "M+6",
+          "base": 4.24,
+          "bull": 4.75,
+          "bear": 2.98
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "Le constructeur automobile souffre énormément, avec la mise en pause de plusieurs usines en Amérique du Nord pour écouler ses stocks.",
+        "catalysts": [],
+        "risks": [
+          "Ralentissement brutal des ventes de véhicules",
+          "Forte baisse du cours de l'action sur les derniers mois"
+        ],
+        "xtbStrategy": "Restez à l'écart tant que la visibilité sur la reprise des ventes automobiles reste faible."
+      }
+    },
+    {
+      "id": "tep",
+      "name": "Teleperformance",
+      "ticker": "TEP.PA",
+      "country": "FR",
+      "sector": "Centres d'appels & Service client",
+      "category": [
+        "cac40",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "sell",
+      "topRank": null,
+      "streakDays": 2,
+      "riskLevel": "Équilibré",
+      "dividendYield": "718,0%",
+      "simpleReason": "Les centres d'appels traditionnels font face à de fortes incertitudes liées à l'automatisation par l'intelligence artificielle.",
+      "simpleActionAdvice": "Prudence recommandée, la valeur peine à retrouver une dynamique haussière durable.",
+      "price": 61.46,
+      "changeDay": -1.95,
+      "perf1M": -15.0,
+      "perf3M": -12.2,
+      "perf6M": 10.7,
+      "aiScore": 38,
+      "analystRating": "Achat Fort",
+      "analystCount": 15,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 73.15,
+      "upside": 19.0,
+      "ratingsBreakdown": {
+        "buy": 3,
+        "hold": 7,
+        "sell": 5
+      },
+      "pressAndRumors": {
+        "headline": "Why Goldman Sachs Turned Bullish on SQM (SQM) After a 45% Slide",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 69.0
+        },
+        {
+          "month": "Août",
+          "price": 69.7
+        },
+        {
+          "month": "Sept",
+          "price": 70.22
+        },
+        {
+          "month": "Oct",
+          "price": 80.3
+        },
+        {
+          "month": "Nov",
+          "price": 64.06
+        },
+        {
+          "month": "Déc",
+          "price": 61.46
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 61.46,
+          "bull": 61.46,
+          "bear": 59.92
+        },
+        {
+          "month": "M+1",
+          "base": 63.41,
+          "bull": 64.87,
+          "bear": 59.7
+        },
+        {
+          "month": "M+2",
+          "base": 65.36,
+          "bull": 68.28,
+          "bear": 59.48
+        },
+        {
+          "month": "M+3",
+          "base": 67.31,
+          "bull": 71.69,
+          "bear": 59.26
+        },
+        {
+          "month": "M+4",
+          "base": 69.25,
+          "bull": 75.11,
+          "bear": 60.07
+        },
+        {
+          "month": "M+5",
+          "base": 71.2,
+          "bull": 78.52,
+          "bear": 60.87
+        },
+        {
+          "month": "M+6",
+          "base": 73.15,
+          "bull": 81.93,
+          "bear": 61.68
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "Les centres d'appels traditionnels font face à de fortes incertitudes liées à l'automatisation par l'intelligence artificielle.",
+        "catalysts": [],
+        "risks": [
+          "Concurrence accrue des solutions d'intelligence artificielle conversationnelle",
+          "Baisse récente marquée du cours"
+        ],
+        "xtbStrategy": "Prudence recommandée, la valeur peine à retrouver une dynamique haussière durable."
+      }
+    },
+    {
+      "id": "ker",
+      "name": "Kering",
+      "ticker": "KER.PA",
+      "country": "FR",
+      "sector": "Luxe (Gucci, Saint Laurent)",
+      "category": [
+        "cac40",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "sell",
+      "topRank": null,
+      "streakDays": 3,
+      "riskLevel": "Dynamique",
+      "dividendYield": "180,0%",
+      "simpleReason": "Le secteur du luxe traverse une mauvaise passe, et les marques phares de Kering comme Gucci subissent un net recul en Bourse.",
+      "simpleActionAdvice": "Évitez d'acheter pour l'instant, le secteur cherchant encore un nouveau souffle.",
+      "price": 162.9,
+      "changeDay": -2.36,
+      "perf1M": -11.9,
+      "perf3M": -32.0,
+      "perf6M": -38.0,
+      "aiScore": 31,
+      "analystRating": "Achat Fort",
+      "analystCount": 26,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 228.49,
+      "upside": 40.3,
+      "ratingsBreakdown": {
+        "buy": 14,
+        "hold": 9,
+        "sell": 3
+      },
+      "pressAndRumors": {
+        "headline": "Biologique Recherche Naming New CEO, Sources Say",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 284.2
+        },
+        {
+          "month": "Août",
+          "price": 254.05
+        },
+        {
+          "month": "Sept",
+          "price": 223.4
+        },
+        {
+          "month": "Oct",
+          "price": 177.46
+        },
+        {
+          "month": "Nov",
+          "price": 173.0
+        },
+        {
+          "month": "Déc",
+          "price": 162.9
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 162.9,
+          "bull": 162.9,
+          "bear": 158.83
+        },
+        {
+          "month": "M+1",
+          "base": 173.83,
+          "bull": 178.4,
+          "bear": 159.11
+        },
+        {
+          "month": "M+2",
+          "base": 184.76,
+          "bull": 193.9,
+          "bear": 159.39
+        },
+        {
+          "month": "M+3",
+          "base": 195.69,
+          "bull": 209.4,
+          "bear": 159.67
+        },
+        {
+          "month": "M+4",
+          "base": 206.63,
+          "bull": 224.91,
+          "bear": 162.67
+        },
+        {
+          "month": "M+5",
+          "base": 217.56,
+          "bull": 240.41,
+          "bear": 165.67
+        },
+        {
+          "month": "M+6",
+          "base": 228.49,
+          "bull": 255.91,
+          "bear": 168.67
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "Le secteur du luxe traverse une mauvaise passe, et les marques phares de Kering comme Gucci subissent un net recul en Bourse.",
+        "catalysts": [],
+        "risks": [
+          "Baisse de la demande pour les produits de luxe, notamment en Asie",
+          "Repli prononcé de la performance sur trois et six mois"
+        ],
+        "xtbStrategy": "Évitez d'acheter pour l'instant, le secteur cherchant encore un nouveau souffle."
+      }
+    },
+    {
+      "id": "ai",
+      "name": "Air Liquide",
+      "ticker": "AI.PA",
+      "country": "FR",
+      "sector": "Gaz Industriels & Hydrogène",
+      "category": [
+        "cac40",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
+      "riskLevel": "Équilibré",
+      "dividendYield": "182,0%",
+      "simpleReason": "Potentiel estimé à 10.9% par 20 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
+      "price": 184.58,
+      "changeDay": -0.13,
+      "perf1M": -4.5,
+      "perf3M": 11.7,
+      "perf6M": 11.3,
+      "aiScore": 75,
+      "analystRating": "Achat",
+      "analystCount": 20,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 204.78,
+      "upside": 10.9,
+      "ratingsBreakdown": {
+        "buy": 16,
+        "hold": 3,
+        "sell": 1
+      },
+      "pressAndRumors": {
+        "headline": "Air Liquide (ENXTPA:AI) Stock Gets Fair Value Bump After Mixed Analyst Calls",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 170.72
+        },
+        {
+          "month": "Août",
+          "price": 169.54
+        },
+        {
+          "month": "Sept",
+          "price": 170.88
+        },
+        {
+          "month": "Oct",
+          "price": 180.9
+        },
+        {
+          "month": "Nov",
+          "price": 192.28
+        },
+        {
+          "month": "Déc",
+          "price": 184.58
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 184.58,
+          "bull": 184.58,
+          "bear": 179.97
+        },
+        {
+          "month": "M+1",
+          "base": 187.95,
+          "bull": 192.04,
+          "bear": 178.93
+        },
+        {
+          "month": "M+2",
+          "base": 191.31,
+          "bull": 199.5,
+          "bear": 177.9
+        },
+        {
+          "month": "M+3",
+          "base": 194.68,
+          "bull": 206.97,
+          "bear": 176.87
+        },
+        {
+          "month": "M+4",
+          "base": 198.05,
+          "bull": 214.43,
+          "bear": 178.91
+        },
+        {
+          "month": "M+5",
+          "base": 201.41,
+          "bull": 221.89,
+          "bear": 180.95
+        },
+        {
+          "month": "M+6",
+          "base": 204.78,
+          "bull": 229.35,
+          "bear": 183.0
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "",
+        "catalysts": [
+          "Consensus analystes favorable"
+        ],
+        "risks": [
+          "Volatilité habituelle des marchés actions"
+        ],
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
+      }
+    },
+    {
+      "id": "asml",
+      "name": "ASML Holding",
+      "ticker": "ASML.AS",
+      "country": "NL",
+      "sector": "Machines pour puces IA",
+      "category": [
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "buy",
+      "topRank": 1,
+      "streakDays": 4,
+      "riskLevel": "Dynamique",
+      "dividendYield": "62,0%",
+      "simpleReason": "Le géant des machines pour puces électroniques affiche un potentiel de hausse immense et des carnets de commandes pleins grâce à l'intelligence artificielle.",
+      "simpleActionAdvice": "Profitez de la baisse récente pour accumuler progressivement des actions dans une optique de long terme.",
+      "price": 1197.4,
+      "changeDay": -1.42,
+      "perf1M": -8.4,
+      "perf3M": -15.4,
+      "perf6M": -26.0,
+      "aiScore": 89,
+      "analystRating": "Achat Fort",
+      "analystCount": 33,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 2014.33,
+      "upside": 68.2,
+      "ratingsBreakdown": {
+        "buy": 26,
+        "hold": 5,
+        "sell": 2
+      },
+      "pressAndRumors": {
+        "headline": "5 Best 10x Stocks to Buy Now",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 1432.28
+        },
+        {
+          "month": "Août",
+          "price": 1449.86
+        },
+        {
+          "month": "Sept",
+          "price": 1594.67
+        },
+        {
+          "month": "Oct",
+          "price": 1412.8
+        },
+        {
+          "month": "Nov",
+          "price": 1222.0
+        },
+        {
+          "month": "Déc",
+          "price": 1197.4
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 1197.4,
+          "bull": 1197.4,
+          "bear": 1167.47
+        },
+        {
+          "month": "M+1",
+          "base": 1333.56,
+          "bull": 1373.84,
+          "bear": 1177.91
+        },
+        {
+          "month": "M+2",
+          "base": 1469.71,
+          "bull": 1550.28,
+          "bear": 1188.35
+        },
+        {
+          "month": "M+3",
+          "base": 1605.87,
+          "bull": 1726.72,
+          "bear": 1198.8
+        },
+        {
+          "month": "M+4",
+          "base": 1742.02,
+          "bull": 1903.17,
+          "bear": 1229.2
+        },
+        {
+          "month": "M+5",
+          "base": 1878.17,
+          "bull": 2079.61,
+          "bear": 1259.6
+        },
+        {
+          "month": "M+6",
+          "base": 2014.33,
+          "bull": 2256.05,
+          "bear": 1290.0
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "Le géant des machines pour puces électroniques affiche un potentiel de hausse immense et des carnets de commandes pleins grâce à l'intelligence artificielle.",
+        "catalysts": [
+          "Forte demande pour les puces liées à l'IA",
+          "Potentiel de hausse estimé à plus de 68 % par les analystes"
+        ],
+        "risks": [
+          "Tensions géopolitiques et restrictions sur les ventes vers la Chine",
+          "Forte volatilité à court terme"
+        ],
+        "xtbStrategy": "Profitez de la baisse récente pour accumuler progressivement des actions dans une optique de long terme."
+      }
+    },
+    {
+      "id": "tte",
+      "name": "TotalEnergies",
+      "ticker": "TTE.PA",
+      "country": "FR",
+      "sector": "Énergie & Renouvelables",
+      "category": [
+        "cac40",
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
+      "riskLevel": "Équilibré",
+      "dividendYield": "474,0%",
+      "simpleReason": "Potentiel estimé à 26.2% par 22 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
+      "price": 73.91,
+      "changeDay": -2.75,
+      "perf1M": -9.8,
+      "perf3M": -6.1,
+      "perf6M": 3.7,
+      "aiScore": 75,
+      "analystRating": "Achat Fort",
+      "analystCount": 22,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 93.28,
+      "upside": 26.2,
+      "ratingsBreakdown": {
+        "buy": 17,
+        "hold": 4,
+        "sell": 1
+      },
+      "pressAndRumors": {
+        "headline": "Sintana Energy sees full 2027 catalyst slate with almost no capital required",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 75.54
+        },
+        {
+          "month": "Août",
+          "price": 74.66
+        },
+        {
+          "month": "Sept",
+          "price": 75.7
+        },
+        {
+          "month": "Oct",
+          "price": 85.43
+        },
+        {
+          "month": "Nov",
+          "price": 79.14
+        },
+        {
+          "month": "Déc",
+          "price": 73.91
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 73.91,
+          "bull": 73.91,
+          "bear": 72.06
+        },
+        {
+          "month": "M+1",
+          "base": 77.14,
+          "bull": 79.0,
+          "bear": 71.93
+        },
+        {
+          "month": "M+2",
+          "base": 80.37,
+          "bull": 84.1,
+          "bear": 71.8
+        },
+        {
+          "month": "M+3",
+          "base": 83.59,
+          "bull": 89.19,
+          "bear": 71.67
+        },
+        {
+          "month": "M+4",
+          "base": 86.82,
+          "bull": 94.29,
+          "bear": 72.77
+        },
+        {
+          "month": "M+5",
+          "base": 90.05,
+          "bull": 99.38,
+          "bear": 73.87
+        },
+        {
+          "month": "M+6",
+          "base": 93.28,
+          "bull": 104.47,
+          "bear": 74.97
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "",
+        "catalysts": [
+          "Consensus analystes favorable"
+        ],
+        "risks": [
+          "Volatilité habituelle des marchés actions"
+        ],
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
+      }
+    },
+    {
+      "id": "sap",
+      "name": "SAP SE",
+      "ticker": "SAP.DE",
+      "country": "DE",
+      "sector": "Logiciels & Cloud IA",
+      "category": [
+        "eurozone"
+      ],
+      "isFractionalXTB": true,
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
+      "riskLevel": "Équilibré",
+      "dividendYield": "137,0%",
+      "simpleReason": "Potentiel estimé à 32.9% par 27 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
+      "price": 183.58,
+      "changeDay": -0.24,
+      "perf1M": -14.0,
+      "perf3M": -2.4,
+      "perf6M": 28.2,
+      "aiScore": 75,
+      "analystRating": "Achat Fort",
+      "analystCount": 27,
+      "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
+      "targetPrice": 243.95,
+      "upside": 32.9,
+      "ratingsBreakdown": {
+        "buy": 21,
+        "hold": 5,
+        "sell": 1
+      },
+      "pressAndRumors": {
+        "headline": "SAP (XTRA:SAP) Moves 800,000 Payroll Records Onto Its S4HANA Private Cloud",
+        "reliability": "Presse financière & consensus",
+        "sources": [
+          "Les Échos",
+          "Yahoo Finance"
+        ],
+        "shortTermImpact": "Surveillance quotidienne",
+        "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
+      },
+      "history6M": [
+        {
+          "month": "Juil",
+          "price": 157.68
+        },
+        {
+          "month": "Août",
+          "price": 190.9
+        },
+        {
+          "month": "Sept",
+          "price": 185.66
+        },
+        {
+          "month": "Oct",
+          "price": 211.25
+        },
+        {
+          "month": "Nov",
+          "price": 192.36
+        },
+        {
+          "month": "Déc",
+          "price": 183.58
+        }
+      ],
+      "projections6M": [
+        {
+          "month": "M0",
+          "base": 183.58,
+          "bull": 183.58,
+          "bear": 178.99
+        },
+        {
+          "month": "M+1",
+          "base": 193.64,
+          "bull": 198.52,
+          "bear": 178.97
+        },
+        {
+          "month": "M+2",
+          "base": 203.7,
+          "bull": 213.46,
+          "bear": 178.95
+        },
+        {
+          "month": "M+3",
+          "base": 213.76,
+          "bull": 228.4,
+          "bear": 178.93
+        },
+        {
+          "month": "M+4",
+          "base": 223.83,
+          "bull": 243.34,
+          "bear": 181.97
+        },
+        {
+          "month": "M+5",
+          "base": 233.89,
+          "bull": 258.28,
+          "bear": 185.01
+        },
+        {
+          "month": "M+6",
+          "base": 243.95,
+          "bull": 273.22,
+          "bear": 188.05
+        }
+      ],
+      "aiAnalysis": {
+        "summary": "",
+        "catalysts": [
+          "Consensus analystes favorable"
+        ],
+        "risks": [
+          "Volatilité habituelle des marchés actions"
+        ],
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
+      }
+    }
+  ]
+}
