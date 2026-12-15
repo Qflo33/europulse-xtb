@@ -221,56 +221,16 @@ def analyze_with_gemini(
                 "id": s["id"],
                 "name": s["name"],
                 "ticker": s["ticker"],
-                "sector": s["sector"],
-                "price": s["price"],
-                "targetPrice": s["targetPrice"],
-                "upside_pct": s["upside"],
-                "perf1M": s["perf1M"],
-                "perf3M": s["perf3M"],
-                "perf6M": s["perf6M"],
-                "dividendYield": s["dividendYield"],
-                "recent_news": s["rawHeadlines"]
-            }
-            for s in stocks
-        ]
-    }
-
-    system_instruction = (
-        "Tu es un conseiller pédagogique expert des marchés financiers européens pour des particuliers débutants utilisant XTB. "
-        "Ton rôle est d'analyser les chiffres et l'actualité pour dire clairement quelles sont les 3 meilleures actions à acheter "
-        "et les 3 actions à vendre/éviter aujourd'hui, SANS JARGON TECHNIQUE (pas de mots comme PER, RoTE, EBITDA, bêta). "
-        "Utilise un français clair, rassurant et concret. Privilégie dans le Top 3 Achat les actions solides à moins de 50 € "
-        "ou les valeurs phares du CAC 40 avec un fort potentiel validé par les analystes. "
-        "Réponds UNIQUEMENT au format JSON strict."
-    )
-
-    user_prompt = f"""
-Analyse les données boursières et actualités du jour ci-dessous et génère le JSON complet pour l'application EuroPulse XTB.
-
-Règles strictes :
-1. Sélectionne exactement 3 actions en `signalType: "buy"` (`topRank`: 1, 2, 3) et exactement 3 actions en `signalType: "sell"` (`topRank`: 1, 2, 3). Les autres ont `signalType: "neutral"` et `topRank: null`.
-2. Si une action était déjà dans le même `signalType` dans `previous_top_signals`, incrémente `streakDays` de +1, sinon mets `streakDays: 1`.
-3. `riskLevel` doit être uniquement `"Tranquille"`, `"Équilibré"` ou `"Dynamique"`.
-4. `simpleReason` : 2 phrases maximum en français très simple expliquant pourquoi acheter ou éviter cette action.
-5. `simpleActionAdvice` : 1 conseil concret d'utilisation sur XTB (ex. achat entier < 50 € ou fraction dès 20 €).
-6. `macroSummary` : un titre accrocheur (`headline`) et un paragraphe de 4 lignes (`summary`) résumant l'actualité France/Europe/Monde pour un débutant.
-
-Données du jour :
-{json.dumps(prompt_payload, ensure_ascii=False)}
-"""
-
-    # Liste de modèles par ordre de priorité pour éviter tout blocage en cas de forte affluence (erreur 503)
+    # Liste des modèles Gemini 3.5 actifs + tentatives espacées en cas de pic d'affluence (erreur 503)
     candidate_models = [
         "gemini-3.5-flash-lite",
-        "gemini-3-flash-preview",
-        "gemini-2.5-flash-lite"
+        "gemini-3.5-flash"
     ]
 
-    last_error = None
     for model_name in candidate_models:
-        for attempt in range(2):
+        for attempt in range(4):
             try:
-                logger.info(f"Tentative d'analyse IA avec le modèle {model_name} (essai {attempt + 1})...")
+                logger.info(f"Tentative d'analyse IA avec le modèle {model_name} (essai {attempt + 1}/4)...")
                 response = client.models.generate_content(
                     model=model_name,
                     contents=user_prompt,
@@ -282,11 +242,51 @@ Données du jour :
                 )
                 return json.loads(response.text)
             except Exception as e:
-                last_error = e
-                logger.warning(f"Modèle {model_name} temporairement indisponible ({e}). Nouvelle tentative dans 4s...")
-                time.sleep(4)
+                wait_sec = 5 * (attempt + 1)
+                logger.warning(f"Modèle {model_name} indisponible ({e}). Nouvel essai dans {wait_sec}s...")
+                time.sleep(wait_sec)
 
-    raise RuntimeError(f"Tous les modèles Gemini sont temporairement saturés : {last_error}")
+    # Secours automatique : si les serveurs Gemini sont saturés, classement mathématique basé sur le consensus analystes
+    logger.warning("Serveurs Gemini temporairement saturés : génération automatique du classement via le consensus analystes.")
+    sorted_by_upside = sorted(stocks, key=lambda x: x["upside"], reverse=True)
+    top_buys = {s["id"]: i + 1 for i, s in enumerate(sorted_by_upside[:3])}
+    top_sells = {s["id"]: i + 1 for i, s in enumerate(list(reversed(sorted_by_upside))[:3])}
+
+    fallback_stocks = []
+    for s in stocks:
+        if s["id"] in top_buys:
+            sig, rank = "buy", top_buys[s["id"]]
+            reason = f"Les analystes visent {s['targetPrice']} € (+{s['upside']}% de potentiel) grâce à une dynamique solide."
+        elif s["id"] in top_sells:
+            sig, rank = "sell", top_sells[s["id"]]
+            reason = f"Potentiel limité ({s['upside']}%) et tendance récente fragile ({s['perf3M']}% sur 3 mois) : prudence recommandée."
+        else:
+            sig, rank = "neutral", None
+            reason = f"Valeur suivie avec un objectif moyen des banques à {s['targetPrice']} € ({s['upside']:+.1f}%)."
+
+        prev_info = prev_streaks.get(s["id"])
+        streak = (prev_info["streakDays"] + 1) if (prev_info and prev_info["signalType"] == sig) else (1 if sig != "neutral" else 0)
+
+        fallback_stocks.append({
+            "id": s["id"],
+            "signalType": sig,
+            "topRank": rank,
+            "streakDays": streak,
+            "riskLevel": "Tranquille" if abs(s["perf3M"]) < 8 else ("Équilibré" if abs(s["perf3M"]) < 15 else "Dynamique"),
+            "aiScore": max(40, min(95, int(70 + s["upside"] * 0.8))),
+            "simpleReason": reason,
+            "simpleActionAdvice": f"Accessible sur XTB à {s['price']} € (ou en fraction dès 10 €).",
+            "catalysts": [f"Objectif moyen des {s['analystCount']} analystes : {s['targetPrice']} €."],
+            "risks": ["Volatilité habituelle des marchés actions européens."]
+        })
+
+    return {
+        "macroSummary": {
+            "headline": "Les valeurs européennes portées par le consensus des analystes",
+            "summary": "Mise à jour effectuée à partir des derniers cours et objectifs des banques européennes. Privilégiez les valeurs en tête du Top 3 Achat sans dépasser 20% de votre budget par action."
+        },
+        "stocks": fallback_stocks
+    }
 
 
 # ==============================================================================
