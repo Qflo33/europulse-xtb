@@ -8,6 +8,7 @@ Principes (étape 1 « données fiables ») :
   elle ne choisit pas les signaux et ne fournit aucun chiffre.
 """
 import os
+import csv
 import json
 import time
 import math
@@ -43,24 +44,46 @@ YAHOO_TO_XTB_SUFFIX = {
     ".MI": ".IT", ".BR": ".BE", ".LS": ".PT", ".HE": ".FI",
 }
 
-# Univers provisoire (l'étape 2 le déplacera dans universe.csv et l'élargira)
-XTB_EUROPEAN_UNIVERSE = [
-    {"id": "ifx", "ticker": "IFX.DE", "name": "Infineon Technologies", "country": "DE", "sector": "Puces électroniques & IA"},
-    {"id": "vie", "ticker": "VIE.PA", "name": "Veolia Environnement", "country": "FR", "sector": "Eau, Déchets & Énergie"},
-    {"id": "su", "ticker": "SU.PA", "name": "Schneider Electric", "country": "FR", "sector": "Électrification & Data Centers"},
-    {"id": "aca", "ticker": "ACA.PA", "name": "Crédit Agricole S.A.", "country": "FR", "sector": "Banque & Assurance"},
-    {"id": "engi", "ticker": "ENGI.PA", "name": "Engie", "country": "FR", "sector": "Électricité, Gaz & Renouvelables"},
-    {"id": "san", "ticker": "SAN.MC", "name": "Banco Santander", "country": "ES", "sector": "Banque (Espagne & Amérique latine)"},
-    {"id": "ora", "ticker": "ORA.PA", "name": "Orange", "country": "FR", "sector": "Télécoms (France & Afrique)"},
-    # Données lues sur la cotation de Milan (bien mieux couverte par les analystes chez Yahoo) ; achat via la ligne de Paris
-    {"id": "stla", "ticker": "STLAM.MI", "xtbCode": "STLAP.FR", "name": "Stellantis N.V.", "country": "NL", "sector": "Automobile (Peugeot, Fiat, Jeep)"},
-    {"id": "tep", "ticker": "TEP.PA", "name": "Teleperformance", "country": "FR", "sector": "Centres d'appels & Service client"},
-    {"id": "ker", "ticker": "KER.PA", "name": "Kering", "country": "FR", "sector": "Luxe (Gucci, Saint Laurent)"},
-    {"id": "ai", "ticker": "AI.PA", "name": "Air Liquide", "country": "FR", "sector": "Gaz industriels & Hydrogène"},
-    {"id": "asml", "ticker": "ASML.AS", "name": "ASML Holding", "country": "NL", "sector": "Machines pour puces"},
-    {"id": "tte", "ticker": "TTE.PA", "name": "TotalEnergies", "country": "FR", "sector": "Énergie"},
-    {"id": "sap", "ticker": "SAP.DE", "name": "SAP SE", "country": "DE", "sector": "Logiciels & Cloud"},
-]
+UNIVERSE_CSV_PATH = "universe.csv"
+GROUP_LABELS = {
+    "CAC40": "CAC 40",
+    "ESTOXX50": "Euro Stoxx 50",
+    "MIDCAP_FR": "Valeur moyenne française",
+    "ZONE_EURO_SEL": "Sélection zone euro",
+}
+# Vues du site : chaque vue a son propre Top 3 et sa propre liste « à surveiller »
+VIEWS = {
+    "under50": lambda s: s["price"] < MAX_PRICE_PRIORITY_EUR,
+    "cac40": lambda s: "CAC40" in s["groups"],
+    "estoxx50": lambda s: "ESTOXX50" in s["groups"],
+    "all": lambda s: True,
+}
+MAX_AI_EXPLAINED = 30  # l'IA ne commente que les valeurs qui apparaissent dans un classement
+
+
+def load_universe(path: str = UNIVERSE_CSV_PATH) -> List[Dict[str, Any]]:
+    """Lit universe.csv (une ligne par action, modifiable à la main sur GitHub)."""
+    out, seen = [], set()
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            yahoo = (row.get("yahoo") or "").strip()
+            if not yahoo or yahoo.startswith("#") or yahoo in seen:
+                continue
+            seen.add(yahoo)
+            out.append({
+                "id": yahoo.lower().replace(".", "-"),
+                "ticker": yahoo,
+                "xtbCode": (row.get("code_xtb") or "").strip() or None,
+                "name": row["nom"].strip(),
+                "country": row["pays"].strip(),
+                "sector": row["secteur"].strip(),
+                "groups": [g for g in (row.get("groupes") or "").split("|") if g],
+                "peaEligible": (row.get("eligible_pea") or "").strip().lower(),
+                "fractionalXTB": (row.get("fractionnable_xtb") or "").strip().lower(),
+                "verifiedInXTB": (row.get("verifie_dans_xtb") or "").strip().lower() == "oui",
+            })
+    return out
+
 
 RSS_FEEDS = [
     ("Les Échos - Bourse", "https://syndication.lesechos.fr/rss/rss_bourse.xml"),
@@ -144,17 +167,48 @@ def dividend_yield_pct(info: Dict[str, Any], price: float, warnings: List[str]) 
     return round(low, 2)
 
 
-def fetch_stock_market_data(meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def download_histories(symbols: List[str]) -> Dict[str, "pd.Series"]:
+    """Télécharge en une fois 6 mois de cours de clôture pour toutes les actions."""
+    out = {}
+    try:
+        df = yf.download(symbols, period="6mo", interval="1d", group_by="ticker",
+                         auto_adjust=True, threads=True, progress=False)
+        for sym in symbols:
+            try:
+                col = df[sym]["Close"] if len(symbols) > 1 else df["Close"]
+                closes = col.dropna()
+                if len(closes) >= 25:
+                    out[sym] = closes
+            except KeyError:
+                pass
+    except Exception as e:
+        logger.warning(f"Téléchargement groupé impossible ({e}) : passage action par action.")
+    return out
+
+
+def get_info_with_retry(tk: "yf.Ticker", symbol: str, tries: int = 3) -> Dict[str, Any]:
+    for attempt in range(tries):
+        try:
+            return tk.info or {}
+        except Exception as e:
+            wait = 3 * (attempt + 1)
+            logger.warning(f"Infos indisponibles pour {symbol} ({e}), nouvel essai dans {wait}s")
+            time.sleep(wait)
+    return {}
+
+
+def fetch_stock_market_data(meta: Dict[str, Any], closes=None) -> Optional[Dict[str, Any]]:
     symbol = meta["ticker"]
     warnings: List[str] = []
     try:
         tk = yf.Ticker(symbol)
-        hist = tk.history(period="6mo", interval="1d")
-        if hist.empty or len(hist) < 25:
+        if closes is None:
+            hist = tk.history(period="6mo", interval="1d")
+            closes = hist["Close"].dropna() if not hist.empty else []
+        if len(closes) < 25:
             logger.warning(f"Historique insuffisant pour {symbol}")
             return None
 
-        closes = hist["Close"].dropna()
         price = float(closes.iloc[-1])
         prev = float(closes.iloc[-2])
 
@@ -175,7 +229,7 @@ def fetch_stock_market_data(meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         else:
             risk_level = "Dynamique"
 
-        info = tk.info or {}
+        info = get_info_with_retry(tk, symbol)
         currency = info.get("currency")
         if currency and currency != "EUR":
             warnings.append(f"Cotation en {currency}, pas en euros")
@@ -207,23 +261,16 @@ def fetch_stock_market_data(meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         monthly = closes.resample("ME").last().tail(6)
         history_6m = [{"month": months_fr[d.month - 1], "price": round(float(v), 2)} for d, v in monthly.items()]
 
-        headlines = []
-        for item in (tk.news or [])[:4]:
-            content = item.get("content", item)
-            title = content.get("title") or item.get("title")
-            if title:
-                headlines.append(title)
-
-        categories = ["eurozone"]
+        categories = [g.lower() for g in meta["groups"]]
         if price < MAX_PRICE_PRIORITY_EUR:
             categories.append("under50")
-        # NB : l'appartenance au CAC 40 sera une colonne de universe.csv (étape 2).
 
         r1 = lambda x: round(x, 1) if x is not None else None
         r2 = lambda x: round(x, 2) if x is not None else None
         return {
             **meta,
             "xtbCode": meta.get("xtbCode") or xtb_code(symbol),
+            "groupLabels": [GROUP_LABELS.get(g, g) for g in meta["groups"]],
             "category": categories,
             "currency": currency or "EUR",
             "price": round(price, 2),
@@ -247,7 +294,7 @@ def fetch_stock_market_data(meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             "isSuspect": suspect,
             "dataWarnings": warnings,
             "history6M": history_6m,
-            "rawHeadlines": headlines,
+            "rawHeadlines": [],
         }
     except Exception as e:
         logger.error(f"Erreur de récupération pour {symbol} : {e}")
@@ -263,46 +310,63 @@ def analyst_score(s: Dict[str, Any]) -> float:
     return s["upside"] * confidence
 
 
-def compute_signals(stocks: List[Dict[str, Any]], previous: Optional[Dict[str, Any]]) -> None:
-    today = date.today()
+def rankable(s: Dict[str, Any]) -> bool:
+    return (
+        s["upside"] is not None
+        and not s["isSuspect"]
+        and (s["analystCount"] or 0) >= MIN_ANALYSTS_FOR_RANKING
+    )
 
-    def rankable(s):
-        return (
-            s["upside"] is not None
-            and not s["isSuspect"]
-            and (s["analystCount"] or 0) >= MIN_ANALYSTS_FOR_RANKING
-        )
 
-    buy_pool = [
-        s for s in stocks
-        if rankable(s) and s["upside"] > 0
+def is_buy_candidate(s: Dict[str, Any]) -> bool:
+    return (
+        rankable(s) and s["upside"] > 0
         and (s["recommendationMean"] is None or s["recommendationMean"] <= BUY_MAX_RECO_MEAN)
-    ]
-    buy_pool.sort(key=analyst_score, reverse=True)
-    buys = {s["id"]: i + 1 for i, s in enumerate(buy_pool[:TOP_N])}
+    )
 
-    avoid_pool = [
-        s for s in stocks
-        if rankable(s) and s["id"] not in buys
-        and (s["upside"] < 0 or (s["recommendationMean"] or 0) >= AVOID_MIN_RECO_MEAN)
-    ]
-    avoid_pool.sort(key=lambda s: s["upside"])
-    avoids = {s["id"]: i + 1 for i, s in enumerate(avoid_pool[:TOP_N])}
+
+def is_avoid_candidate(s: Dict[str, Any]) -> bool:
+    return rankable(s) and (s["upside"] < 0 or (s["recommendationMean"] or 0) >= AVOID_MIN_RECO_MEAN)
+
+
+def compute_signals(stocks: List[Dict[str, Any]], previous: Optional[Dict[str, Any]]) -> None:
+    """
+    Pour chaque vue (moins de 50 €, CAC 40, Euro Stoxx 50, tout) :
+    - Top 3 = meilleur potentiel pondéré parmi les candidates à l'achat ;
+    - À surveiller = jusqu'à 3 valeurs au potentiel le plus faible parmi les candidates prudence.
+    signalType global : 'buy' si la valeur est dans au moins un Top 3, 'sell' si elle remplit
+    les critères de prudence (même hors Top 3, pour alerter le portefeuille), sinon 'neutral'.
+    """
+    today = date.today()
+    for s in stocks:
+        s["analystScore"] = round(analyst_score(s), 1) if rankable(s) else None
+        s["ranks"] = {}
+
+    for view, belongs in VIEWS.items():
+        members = [s for s in stocks if belongs(s)]
+        buys = sorted([s for s in members if is_buy_candidate(s)], key=analyst_score, reverse=True)[:TOP_N]
+        avoids = sorted([s for s in members if is_avoid_candidate(s) and s not in buys],
+                        key=lambda s: s["upside"])[:TOP_N]
+        for i, s in enumerate(buys):
+            s["ranks"][view] = {"type": "buy", "rank": i + 1}
+        for i, s in enumerate(avoids):
+            s["ranks"][view] = {"type": "sell", "rank": i + 1}
 
     prev_by_id = {}
     if previous and isinstance(previous.get("stocks"), list):
         prev_by_id = {p.get("id"): p for p in previous["stocks"]}
 
     for s in stocks:
-        if s["id"] in buys:
-            sig, rank = "buy", buys[s["id"]]
-        elif s["id"] in avoids:
-            sig, rank = "sell", avoids[s["id"]]
+        in_top = any(r["type"] == "buy" for r in s["ranks"].values())
+        if in_top:
+            sig = "buy"
+        elif is_avoid_candidate(s):
+            sig = "sell"
         else:
-            sig, rank = "neutral", None
-        s["signalType"], s["topRank"] = sig, rank
+            sig = "neutral"
+        s["signalType"] = sig
+        s["topRank"] = (s["ranks"].get("all") or {}).get("rank")
 
-        # Date de début du signal : conservée tant que le signal ne change pas
         p = prev_by_id.get(s["id"], {})
         since = p.get("signalSince") if p.get("signalType") == sig else None
         try:
@@ -311,7 +375,30 @@ def compute_signals(stocks: List[Dict[str, Any]], previous: Optional[Dict[str, A
             since_d = today
         s["signalSince"] = since_d.isoformat() if sig != "neutral" else None
         s["streakDays"] = (today - since_d).days if sig != "neutral" else 0
-        s["analystScore"] = round(analyst_score(s), 1) if rankable(s) else None
+
+
+def select_for_ai(stocks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Valeurs à faire commenter par l'IA : celles qui apparaissent dans un classement, puis les autres signaux."""
+    chosen = [s for s in stocks if s["ranks"]]
+    chosen += sorted([s for s in stocks if not s["ranks"] and s["signalType"] == "sell"],
+                     key=lambda s: s["upside"] if s["upside"] is not None else 0)
+    return chosen[:MAX_AI_EXPLAINED]
+
+
+def fetch_company_headlines(stocks: List[Dict[str, Any]]) -> None:
+    for s in stocks:
+        try:
+            items = yf.Ticker(s["ticker"]).news or []
+        except Exception:
+            items = []
+        titles = []
+        for item in items[:4]:
+            content = item.get("content", item) if isinstance(item, dict) else {}
+            title = content.get("title") or (item.get("title") if isinstance(item, dict) else None)
+            if title:
+                titles.append(title)
+        s["rawHeadlines"] = titles
+        time.sleep(0.2)
 
 
 def fr(x: float) -> str:
@@ -364,6 +451,7 @@ SYSTEM_INSTRUCTION = (
     "Ton explication doit être cohérente avec le signal ET avec le potentiel indiqué. "
     "3) Tu ne cites une actualité que si elle figure dans les titres fournis ; sinon tu écris qu'aucune "
     "actualité marquante n'a été relevée. 4) Pas de promesse de gain, pas d'injonction d'acheter ou de vendre. "
+    "5) Ne cite jamais un chiffre que 'dataWarnings' signale comme incertain ou à vérifier (par exemple un dividende). "
     "Réponds UNIQUEMENT en JSON valide : {'macroSummary': {'headline': str, 'summary': str}, "
     "'stocks': [{'id': str, 'simpleReason': str (2 phrases max), 'newsSentiment': entier de -2 à 2, "
     "'pressHeadline': str, 'pressDetails': str, 'catalysts': [str], 'risks': [str]}]}"
@@ -387,7 +475,7 @@ def explain_with_gemini(stocks: List[Dict[str, Any]], macro_headlines: List[str]
         "macro_headlines": macro_headlines,
         "stocks": [
             {k: s[k] for k in (
-                "id", "name", "sector", "price", "perf1M", "perf3M", "perf6M", "signalType",
+                "id", "name", "sector", "price", "perf1M", "perf3M", "perf6M", "signalType", "groupLabels",
                 "targetPrice", "targetLow", "targetHigh", "upside", "analystCount",
                 "ratingsBreakdown", "dividendYieldPct", "dataWarnings", "rawHeadlines",
             )}
@@ -430,19 +518,29 @@ def run_daily_pipeline() -> None:
         except Exception as e:
             logger.warning(f"Ancien data.json ignoré : {e}")
 
-    stocks = []
-    for meta in XTB_EUROPEAN_UNIVERSE:
-        logger.info(f"Données de marché : {meta['name']} ({meta['ticker']})")
-        d = fetch_stock_market_data(meta)
+    universe = load_universe()
+    logger.info(f"{len(universe)} actions dans {UNIVERSE_CSV_PATH}")
+    histories = download_histories([m["ticker"] for m in universe])
+    logger.info(f"Historiques reçus pour {len(histories)} actions")
+
+    stocks, missing = [], []
+    for meta in universe:
+        d = fetch_stock_market_data(meta, histories.get(meta["ticker"]))
         if d:
             stocks.append(d)
-        time.sleep(0.4)
+        else:
+            missing.append(meta["ticker"])
+        time.sleep(0.3)
     if not stocks:
         raise RuntimeError("Aucune donnée boursière collectée : data.json n'est pas modifié.")
+    if missing:
+        logger.warning(f"Sans données ({len(missing)}) : {', '.join(missing)}")
 
     compute_signals(stocks, previous)
+    to_explain = select_for_ai(stocks)
+    fetch_company_headlines(to_explain)
     macro_headlines = fetch_macro_headlines()
-    ai = explain_with_gemini(stocks, macro_headlines) or {}
+    ai = explain_with_gemini(to_explain, macro_headlines) or {}
     ai_by_id = {x.get("id"): x for x in ai.get("stocks", []) if isinstance(x, dict)}
 
     final = []
@@ -464,6 +562,9 @@ def run_daily_pipeline() -> None:
                 "risks": [r for r in a.get("risks", []) if isinstance(r, str)][:4],
             },
             "aiExplained": bool(a),
+            "peaEligible": s["peaEligible"],
+            "fractionalXTB": s["fractionalXTB"],
+            "verifiedInXTB": s["verifiedInXTB"],
         })
         final.append(out)
 
@@ -484,6 +585,8 @@ def run_daily_pipeline() -> None:
             "summary": "Les cours et les objectifs des analystes ont bien été mis à jour ; seule l'analyse de l'actualité par l'IA n'a pas pu être produite.",
         },
         "macroHeadlines": macro_headlines,
+        "missingTickers": missing,
+        "universeSize": len(universe),
         "stocks": final,
     }
     with open(OUTPUT_JSON_PATH, "w", encoding="utf-8") as f:
