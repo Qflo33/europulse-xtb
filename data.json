@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "15/12/2026 à 18:37 UTC",
-  "isoTimestamp": "2026-12-15T18:37:41.738142+00:00",
+  "updatedAt": "15/12/2026 à 18:39 UTC",
+  "isoTimestamp": "2026-12-15T18:39:30.348403+00:00",
   "rules": {
     "minAnalysts": 5,
     "fullConfidenceAnalysts": 10,
@@ -10,8 +10,8 @@
     "suspectUpsideMax": 50.0
   },
   "macroSummary": {
-    "headline": "Le CAC 40 en repli de 1,1%",
-    "summary": "Le CAC 40 termine en repli de 1,1%, plombé par le recul des valeurs du luxe et de TotalEnergies, ainsi que par des statistiques chinoises décevantes et des résultats mitigés d'Oracle. Par ailleurs, la Fed appelle à de nouvelles hausses de taux pour maîtriser l’inflation."
+    "headline": "Climat boursier et actualités économiques",
+    "summary": "Le CAC 40 a terminé en repli de 1,1 %, plombé notamment par le recul des valeurs du luxe et de TotalEnergies. Par ailleurs, la Fed appelle à de nouvelles hausses de taux pour maîtriser l’inflation."
   },
   "macroHeadlines": [
     "[BFM Bourse] CAC 40 : Plombé par le recul des valeurs du luxe et de Totalenergies, le CAC 40 termine en repli de 1,1%",
@@ -61,7 +61,7 @@
         "sell": 0
       },
       "analystSource": "Consensus publié par Yahoo Finance",
-      "dividendYieldPct": 0.78,
+      "dividendYieldPct": 0.77,
       "isSuspect": true,
       "dataWarnings": [
         "Objectif moyen à +75 % du cours : écart inhabituel, à vérifier"
@@ -97,11 +97,11 @@
       "signalSince": null,
       "streakDays": 0,
       "analystScore": null,
-      "simpleReason": "Cette entreprise liée aux puces électroniques et à l'IA est suivie de près par les analystes. Son cours actuel présente un potentiel d'évolution important selon le consensus.",
-      "newsSentiment": -1,
+      "simpleReason": "Cette entreprise est actuellement suivie de près par les analystes sur le marché des puces. Son cours évolue dans un contexte sectoriel marqué par l'attention portée au secteur de l'intelligence artificielle.",
+      "newsSentiment": 0,
       "pressAndRumors": {
-        "headline": "European chip stocks slide as Fed hike fears and AI funding worries bite",
-        "details": "Les actions de puces européennes reculent en raison des craintes liées aux taux de la Fed et aux inquiétudes sur le financement de l'IA.",
+        "headline": "European Chip Stocks Rise as AI Sentiment Steadies — Market Talk",
+        "details": "Aucune actualité marquante n'a été relevée directement pour cette action en dehors des tendances générales du secteur des semi-conducteurs.",
         "sources": [
           "European Chip Stocks Rise as AI Sentiment Steadies — Market Talk",
           "Argan And 2 AI Power Stocks To Watch",
@@ -111,11 +111,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Partenariat en Inde sur une usine de plaquettes de carbure de silicium"
+          "Demande continue liée aux technologies d'intelligence artificielle"
         ],
         "risks": [
-          "Inquiétudes sur le financement de l'IA",
-          "Craintes liées aux hausses de taux de la Fed"
+          "Inquiétudes sur le financement de l'intelligence artificielle et craintes de hausses de taux"
         ]
       },
       "aiExplained": true
@@ -187,11 +186,11 @@
       "signalSince": null,
       "streakDays": 0,
       "analystScore": 5.3,
-      "simpleReason": "Le géant de l'eau et des déchets affiche une dynamique neutre avec un suivi constant des analystes. L'entreprise poursuit son développement international avec de nouvelles acquisitions.",
+      "simpleReason": "Ce groupe bénéficie d'une attention particulière sur le secteur de l'eau et des déchets. Son activité continue d'attirer l'intérêt des investisseurs pour sa stabilité.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Veolia Buys Majority Stake in China’s N-Tech in $218 Million Deal",
-        "details": "Veolia achète une participation majoritaire dans l'entreprise chinoise N-Tech pour 218 millions de dollars.",
+        "headline": "Europe’s Water Crunch Is Creating Long Term Demand for Veolia Stock",
+        "details": "Veolia a annoncé l'achat d'une participation majoritaire dans la société chinoise N-Tech pour un montant de 218 millions de dollars et a mis en avant une accélération de ses revenus de 5 % au troisième trimestre.",
         "sources": [
           "Europe’s Water Crunch Is Creating Long Term Demand for Veolia Stock",
           "Water Technology Expansion Might Change The Case For Investing In Veolia (ENXTPA:VIE)",
@@ -201,11 +200,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Demande à long terme pour la technologie de l'eau",
-          "Accélération du chiffre d'affaires"
+          "Demande à long terme liée aux tensions sur l'eau en Europe",
+          "Expansion des technologies liées à l'eau"
         ],
         "risks": [
-          "Fluctuations du marché chinois"
+          "Aléas de la conjoncture internationale"
         ]
       },
       "aiExplained": true
@@ -242,7 +241,7 @@
         "sell": 0
       },
       "analystSource": "Consensus publié par Yahoo Finance",
-      "dividendYieldPct": 1.89,
+      "dividendYieldPct": 1.85,
       "isSuspect": false,
       "dataWarnings": [],
       "history6M": [
@@ -276,11 +275,11 @@
       "signalSince": "2026-12-15",
       "streakDays": 0,
       "analystScore": 41.5,
-      "simpleReason": "Schneider Electric fait partie des valeurs les mieux notées par les analystes dans le domaine des data centers et de l'électrification. L'action bénéficie d'un signal positif pour votre PEA chez XTB.",
+      "simpleReason": "Cette action fait partie des mieux notées par les analystes financiers. Elle profite d'un positionnement fort dans l'électrification et les infrastructures numériques.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Schneider Electric (ENXTPA:SU) Deepens AI Infrastructure Push With Two Global Partnerships",
-        "details": "Schneider Electric renforce son implication dans l'infrastructure IA grâce à deux partenariats mondiaux.",
+        "headline": "3 Stocks Retail Investors Are Watching for AI Data Center Power Demand",
+        "details": "Schneider Electric a approfondi sa poussée dans l'infrastructure d'intelligence artificielle grâce à deux partenariats mondiaux et participe à des projets d'efficacité énergétique.",
         "sources": [
           "3 Stocks Retail Investors Are Watching for AI Data Center Power Demand",
           "Nestlé sees 50% energy savings in Schneider air-handling pilot",
@@ -290,11 +289,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Forte demande en énergie pour les data centers IA",
-          "Nouveaux partenariats mondiaux"
+          "Demande énergétique croissante pour les centres de données d'intelligence artificielle"
         ],
         "risks": [
-          "Tensions sur les chaînes d'approvisionnement industrielles"
+          "Volatilité générale des marchés technologiques et industriels"
         ]
       },
       "aiExplained": true
@@ -332,9 +330,11 @@
         "sell": 2
       },
       "analystSource": "Consensus publié par Yahoo Finance",
-      "dividendYieldPct": 11.22,
+      "dividendYieldPct": 11.02,
       "isSuspect": false,
-      "dataWarnings": [],
+      "dataWarnings": [
+        "Rendement du dividende très élevé (11,0 %) : à vérifier"
+      ],
       "history6M": [
         {
           "month": "Juil",
@@ -366,11 +366,11 @@
       "signalSince": "2026-12-15",
       "streakDays": 0,
       "analystScore": 36.9,
-      "simpleReason": "Cette grande banque française fait partie des valeurs les mieux notées par les analystes. Son rendement en dividende est particulièrement élevé à 11,22%.",
+      "simpleReason": "Cette valeur bancaire figure parmi les mieux notées par les analystes. Elle offre un niveau de rendement très élevé qui attire l'attention.",
       "newsSentiment": 0,
       "pressAndRumors": {
-        "headline": "Credit Agricole considers Anima sale in BPM merger plan – report",
-        "details": "Crédit Agricole envisage la vente d'Anima dans le cadre d'un plan de fusion avec BPM selon un rapport.",
+        "headline": "3 Eurozone Bank Stocks With Rising Rate Leverage Under The ECB",
+        "details": "La banque étudie une vente potentielle d'Anima dans le cadre d'un plan de fusion avec BPM.",
         "sources": [
           "3 Eurozone Bank Stocks With Rising Rate Leverage Under The ECB",
           "3 Eurozone Bank Stocks Retail Investors Are Watching As ECB Policy Shifts",
@@ -380,11 +380,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Levier de la hausse des taux de la BCE",
-          "Dividende attractif"
+          "Politique de la BCE et levier sur les taux d'intérêt"
         ],
         "risks": [
-          "Incertitudes liées aux fusions et acquisitions bancaires"
+          "Évolution incertaine de la régulation bancaire et des fusions"
         ]
       },
       "aiExplained": true
@@ -456,11 +455,11 @@
       "signalSince": null,
       "streakDays": 0,
       "analystScore": 16.9,
-      "simpleReason": "Engie est suivie par la majorité des analystes dans le secteur des énergies et des renouvelables. Le titre offre une visibilité correcte avec un rendement de dividende de 5,15%.",
+      "simpleReason": "Cette entreprise énergétique est actuellement suivie par les analystes avec un consensus favorable. Ses activités s'inscrivent dans la transition vers le gaz et les renouvelables.",
       "newsSentiment": 0,
       "pressAndRumors": {
         "headline": "Engie to sell 30% stake in Storengy France to Caisse des Dépôts",
-        "details": "Engie prévoit de vendre une participation de 30% dans Storengy France à la Caisse des Dépôts.",
+        "details": "Engie a acté la vente d'une participation de 30 % dans Storengy France à la Caisse des Dépôts.",
         "sources": [
           "Engie to sell 30% stake in Storengy France to Caisse des Dépôts",
           "Why Engie Stock And Other France Inc. Names Could Be Mispriced Today",
@@ -470,11 +469,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Projets de stockage d'énergie",
-          "Rotation d'actifs stratégiques"
+          "Développement de projets de stockage d'énergie"
         ],
         "risks": [
-          "Volatilité des prix de l'énergie en Europe"
+          "Fluctuations des prix des marchés de l'énergie"
         ]
       },
       "aiExplained": true
@@ -546,11 +544,11 @@
       "signalSince": "2026-12-15",
       "streakDays": 0,
       "analystScore": 34.9,
-      "simpleReason": "Banco Santander obtient un signal d'achat fort de la part des analystes grâce à son envergure internationale. Son potentiel de progression estimé par le consensus est notable.",
+      "simpleReason": "Ce grand établissement bancaire est l'un des favoris des analystes. Il déploie sa stratégie en Europe et sur le continent américain.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Banco Santander (SAN): Acquisitions of TSB and Webster Financial Strengthen U.S. and UK Scale",
-        "details": "Les acquisitions de TSB et Webster Financial renforcent la présence de Santander aux États-Unis et au Royaume-Uni.",
+        "headline": "Santander and Amazon launch instalment payments in Ireland",
+        "details": "Banco Santander a renforcé sa présence aux États-Unis et au Royaume-Uni tout en nouant de nouveaux partenariats commerciaux.",
         "sources": [
           "Santander and Amazon launch instalment payments in Ireland",
           "Banco Santander (SAN): Acquisitions of TSB and Webster Financial Strengthen U.S. and UK Scale",
@@ -560,11 +558,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Expansion aux États-Unis et au Royaume-Uni",
-          "Partenariats de paiement innovants comme avec Amazon"
+          "Élargissement de la présence géographique et partenariats numériques"
         ],
         "risks": [
-          "Exposition aux fluctuations des taux mondiaux"
+          "Évolution des taux obligataires et de la conjoncture macroéconomique"
         ]
       },
       "aiExplained": true
@@ -636,11 +633,11 @@
       "signalSince": null,
       "streakDays": 0,
       "analystScore": 13.7,
-      "simpleReason": "L'opérateur historique Orange est suivi par les analystes avec un signal neutre et un rendement supérieur à 4,5%. Le titre maintient une stabilité appréciée dans les portefeuilles diversifiés.",
+      "simpleReason": "Cet opérateur télécoms fait l'objet d'un suivi attentif de la part des analystes. Sa position sur ses marchés historiques reste solide.",
       "newsSentiment": 0,
       "pressAndRumors": {
         "headline": "Orange (ENXTPA:ORA) Stock Still Looks Reasonable Despite New AI Security Launch",
-        "details": "L'action Orange reste raisonnable malgré le lancement d'une nouvelle solution de sécurité basée sur l'intelligence artificielle.",
+        "details": "Aucune actualité marquante n'a été relevée en dehors du lancement d'une nouvelle solution de sécurité liée à l'intelligence artificielle.",
         "sources": [
           "Orange (ENXTPA:ORA) Stock Still Looks Reasonable Despite New AI Security Launch",
           "AST SpaceMobile Stock Gets a New Catalyst. Wall Street Sees 93% Upside.",
@@ -650,58 +647,54 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Lancement de services de sécurité en IA",
-          "Résultats financiers solides"
+          "Stabilité des activités télécoms en France et en Afrique"
         ],
         "risks": [
-          "Concurrence accrue sur le marché des télécoms"
+          "Concurrence accrue sur le secteur des télécommunications"
         ]
       },
       "aiExplained": true
     },
     {
       "id": "stla",
-      "ticker": "STLAP.PA",
+      "ticker": "STLAM.MI",
+      "xtbCode": "STLAP.FR",
       "name": "Stellantis N.V.",
       "country": "NL",
       "sector": "Automobile (Peugeot, Fiat, Jeep)",
-      "xtbCode": "STLAP.FR",
       "category": [
         "eurozone",
         "under50"
       ],
       "currency": "EUR",
-      "price": 2.83,
-      "changeDay": -3.05,
-      "perf1M": -16.3,
-      "perf3M": -36.2,
-      "perf6M": -53.5,
-      "volatility": 49.0,
+      "price": 2.84,
+      "changeDay": -2.86,
+      "perf1M": -16.1,
+      "perf3M": -36.0,
+      "perf6M": -53.4,
+      "volatility": 48.8,
       "riskLevel": "Dynamique",
-      "targetPrice": 8.0,
-      "targetLow": 8.0,
+      "targetPrice": 4.24,
+      "targetLow": 2.0,
       "targetHigh": 8.0,
-      "upside": 182.5,
-      "upsideLow": 182.5,
-      "upsideHigh": 182.5,
-      "analystCount": 1,
-      "recommendationMean": null,
+      "upside": 49.4,
+      "upsideLow": -29.5,
+      "upsideHigh": 181.9,
+      "analystCount": 20,
+      "recommendationMean": 3.48,
       "ratingsBreakdown": {
         "buy": 1,
-        "hold": 0,
-        "sell": 0
+        "hold": 12,
+        "sell": 8
       },
       "analystSource": "Consensus publié par Yahoo Finance",
       "dividendYieldPct": null,
-      "isSuspect": true,
-      "dataWarnings": [
-        "Objectif moyen à +182 % du cours : écart inhabituel, à vérifier",
-        "Seulement 1 analyste(s) : consensus peu représentatif"
-      ],
+      "isSuspect": false,
+      "dataWarnings": [],
       "history6M": [
         {
           "month": "Juil",
-          "price": 4.97
+          "price": 4.96
         },
         {
           "month": "Août",
@@ -721,19 +714,19 @@
         },
         {
           "month": "Déc",
-          "price": 2.83
+          "price": 2.84
         }
       ],
-      "signalType": "neutral",
-      "topRank": null,
-      "signalSince": null,
+      "signalType": "sell",
+      "topRank": 2,
+      "signalSince": "2026-12-15",
       "streakDays": 0,
-      "analystScore": null,
-      "simpleReason": "Le constructeur automobile Stellantis traverse une période difficile en Bourse avec des performances récentes très négatives. L'avis des analystes est à manier avec précaution en raison d'un consensus très restreint.",
+      "analystScore": 49.4,
+      "simpleReason": "Cette action automobile fait l'objet d'un consensus prudent ou d'un cours supérieur à l'objectif de certains analystes, ce qui amène à la surveiller. Le titre traverse une période boursière délicate.",
       "newsSentiment": -1,
       "pressAndRumors": {
         "headline": "Stellantis Is Idling 9 North American Plants",
-        "details": "Stellantis met à l'arrêt neuf de ses usines en Amérique du Nord.",
+        "details": "Stellantis met à l'arrêt neuf usines en Amérique du Nord dans un contexte de repli des valeurs de consommation.",
         "sources": [
           "Sector Update: Consumer Stocks Decline in Afternoon Trading",
           "Stellantis Is Idling 9 North American Plants",
@@ -743,11 +736,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Stratégie de relance de la marque Maserati"
+          "Potentiel rebond lié aux lancements de nouveaux modèles et à la marque Maserati"
         ],
         "risks": [
-          "Ralentissement de la production en Amérique du Nord",
-          "Baisse marquée des volumes de ventes"
+          "Ralentissement de la production et difficultés sur le marché automobile nord-américain"
         ]
       },
       "aiExplained": true
@@ -784,7 +776,7 @@
         "sell": 4
       },
       "analystSource": "Consensus publié par Yahoo Finance",
-      "dividendYieldPct": 7.32,
+      "dividendYieldPct": 7.18,
       "isSuspect": false,
       "dataWarnings": [],
       "history6M": [
@@ -818,11 +810,11 @@
       "signalSince": "2026-12-15",
       "streakDays": 0,
       "analystScore": 19.0,
-      "simpleReason": "Teleperformance est une valeur à surveiller de près, car le consensus des analystes reste partagé et prudent. Le titre offre un rendement de dividende important de 7,32%.",
+      "simpleReason": "Ce titre est à surveiller en raison d'un consensus prudent des analystes. Le secteur des services clients fait face à des transformations technologiques.",
       "newsSentiment": 0,
       "pressAndRumors": {
         "headline": "Why Goldman Sachs Turned Bullish on SQM (SQM) After a 45% Slide",
-        "details": "Aucune actualité marquante propre à Teleperformance n'a été relevée dans les titres fournis.",
+        "details": "Aucune actualité marquante propre à l'entreprise n'a été relevée dans les titres fournis.",
         "sources": [
           "Why Goldman Sachs Turned Bullish on SQM (SQM) After a 45% Slide",
           "NICE (TASE:NICE) Lands EnBW AI Rollout, Is The 55% Discount Still Real?",
@@ -832,11 +824,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rendement du dividende élevé"
+          "Adaptation des centres d'appels aux nouveaux outils technologiques"
         ],
         "risks": [
-          "Concurrence des solutions d'intelligence artificielle dans la relation client",
-          "Avis partagés des analystes"
+          "Concurrence des solutions automatisées par l'intelligence artificielle"
         ]
       },
       "aiExplained": true
@@ -873,9 +864,11 @@
         "sell": 4
       },
       "analystSource": "Consensus publié par Yahoo Finance",
-      "dividendYieldPct": 1.84,
+      "dividendYieldPct": 1.07,
       "isSuspect": false,
-      "dataWarnings": [],
+      "dataWarnings": [
+        "Rendement du dividende incertain (1,1 % à 1,8 % selon la mesure)"
+      ],
       "history6M": [
         {
           "month": "Juil",
@@ -907,11 +900,11 @@
       "signalSince": null,
       "streakDays": 0,
       "analystScore": 40.3,
-      "simpleReason": "Le géant du luxe Kering fait face à un repli prononcé en Bourse, à l'image du secteur entier pénalisé sur la séance. Les analystes affichent majoritairement une position neutre.",
-      "newsSentiment": -1,
+      "simpleReason": "Ce géant du luxe est actuellement suivi par les analystes dans un marché marqué par le recul du secteur. L'action subit des variations notables en Bourse.",
+      "newsSentiment": 0,
       "pressAndRumors": {
-        "headline": "Biologique Recherche Naming New CEO, Sources Say",
-        "details": "Des sources indiquent la nomination d'un nouveau PDG pour Biologique Recherche, tandis que le secteur du luxe subit des pressions boursières.",
+        "headline": "Newsmaker of the Year 2026: Luca de Meo, CEO of Kering",
+        "details": "Aucune actualité financière majeure n'a été publiée ce jour concernant les résultats du groupe.",
         "sources": [
           "Biologique Recherche Naming New CEO, Sources Say",
           "Newsmaker of the Year 2026: Luca de Meo, CEO of Kering",
@@ -921,11 +914,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Initiatives écoresponsables et de mode circulaire"
+          "Stratégie de redressement des marques phares comme Gucci"
         ],
         "risks": [
-          "Ralentissement de la demande mondiale pour le luxe",
-          "Repli général des valeurs du secteur"
+          "Ralentissement de la demande mondiale pour les produits de luxe"
         ]
       },
       "aiExplained": true
@@ -996,11 +988,11 @@
       "signalSince": null,
       "streakDays": 0,
       "analystScore": 10.9,
-      "simpleReason": "Air Liquide est une valeur solide et suivie par de nombreux analystes pour son profil défensif. Le secteur profite de la demande liée aux gaz industriels et aux puces.",
-      "newsSentiment": 1,
+      "simpleReason": "Cette valeur des gaz industriels est suivie de près par les analystes. Son profil défensif et ses investissements technologiques retiennent l'attention.",
+      "newsSentiment": 0,
       "pressAndRumors": {
         "headline": "Air Liquide (ENXTPA:AI) Stock Gets Fair Value Bump After Mixed Analyst Calls",
-        "details": "L'action Air Liquide bénéficie d'une réévaluation de sa valeur juste après des avis d'analystes partagés.",
+        "details": "Air Liquide a poursuivi son expansion en Louisiane, portée par la demande des fabricants de puces et de produits chimiques.",
         "sources": [
           "Air Liquide (ENXTPA:AI) Stock Gets Fair Value Bump After Mixed Analyst Calls",
           "New Strong Sell Stocks for November 9th",
@@ -1010,11 +1002,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Expansion en Louisiane",
-          "Demande des fabricants de puces et de gaz industriels"
+          "Demande soutenue en provenance de l'industrie des semi-conducteurs"
         ],
         "risks": [
-          "Valorisation potentiellement déjà intégrée par le marché"
+          "Coûts énergétiques et ralentissement industriel global"
         ]
       },
       "aiExplained": true
@@ -1051,7 +1042,7 @@
         "sell": 1
       },
       "analystSource": "Consensus publié par Yahoo Finance",
-      "dividendYieldPct": 0.63,
+      "dividendYieldPct": 0.62,
       "isSuspect": true,
       "dataWarnings": [
         "Objectif moyen à +68 % du cours : écart inhabituel, à vérifier"
@@ -1087,11 +1078,11 @@
       "signalSince": null,
       "streakDays": 0,
       "analystScore": null,
-      "simpleReason": "ASML Holding est un acteur incontournable des machines pour puces électroniques, bénéficiant d'une notation largement favorable des analystes. Le potentiel estimé par le consensus est élevé.",
+      "simpleReason": "Ce fabricant d'équipements pour puces électroniques est très largement suivi et apprécié par les analystes. Son rôle dans la chaîne des semi-conducteurs est central.",
       "newsSentiment": -1,
       "pressAndRumors": {
         "headline": "ASML and Lam Research Stock Fall as Congress Moves to Curb Chip-Equipment Sales to China",
-        "details": "Les actions d'ASML et de Lam Research chutent alors que le Congrès américain s'oriente vers des restrictions sur les ventes d'équipements de puces à la Chine.",
+        "details": "Le Congrès américain envisage de restreindre davantage les ventes d'équipements de fabrication de puces vers la Chine.",
         "sources": [
           "5 Best 10x Stocks to Buy Now",
           "Applied Materials Is Up 16% in 2026 but 60% Off Its June High. Is It Time to Load Up?",
@@ -1101,11 +1092,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Carnets de commande bien remplis pour les technologies avancées"
+          "Carnet de commandes solide à long terme pour les technologies de pointe"
         ],
         "risks": [
-          "Restrictions géopolitiques sur les ventes à la Chine",
-          "Volatilité du secteur technologique"
+          "Tensions géopolitiques et restrictions potentielles sur les exportations vers la Chine"
         ]
       },
       "aiExplained": true
@@ -1142,7 +1132,7 @@
         "sell": 1
       },
       "analystSource": "Consensus publié par Yahoo Finance",
-      "dividendYieldPct": 4.87,
+      "dividendYieldPct": 4.74,
       "isSuspect": false,
       "dataWarnings": [],
       "history6M": [
@@ -1176,11 +1166,11 @@
       "signalSince": null,
       "streakDays": 0,
       "analystScore": 26.2,
-      "simpleReason": "TotalEnergies est l'une des principales capitalisations pétrolières suivies sur le marché français. L'action a été pénalisée lors de la dernière séance par le repli global du secteur énergétique.",
-      "newsSentiment": -1,
+      "simpleReason": "Cette grande valeur énergétique fait l'objet d'un suivi régulier sur les marchés. Son cours a récemment réagi à la baisse des valeurs pétrolières.",
+      "newsSentiment": 0,
       "pressAndRumors": {
         "headline": "TotalEnergies to sell 65% stake in Congo’s Yanga-Sendji offshore fields to Perenco",
-        "details": "TotalEnergies prévoit de céder une participation de 65% dans les champs offshore Yanga-Sendji au Congo à la société Perenco.",
+        "details": "TotalEnergies a annoncé la cession d'une participation de 65 % dans des champs offshore au Congo à la société Perenco.",
         "sources": [
           "Sintana Energy sees full 2027 catalyst slate with almost no capital required",
           "Sintana Energy sees full 2027 catalyst slate with almost no capital required",
@@ -1190,11 +1180,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rendement de dividende attractif à 4,87%"
+          "Optimisation du portefeuille d'actifs pétroliers et gaziers"
         ],
         "risks": [
-          "Fluctuations des cours du pétrole",
-          "Repli des valeurs énergétiques sur la séance"
+          "Volatilité des cours du pétrole et du gaz sur les marchés internationaux"
         ]
       },
       "aiExplained": true
@@ -1265,11 +1254,11 @@
       "signalSince": null,
       "streakDays": 0,
       "analystScore": 32.9,
-      "simpleReason": "SAP SE est un leader européen des logiciels et du cloud bénéficiant d'un fort soutien des analystes. La performance sur six mois reste positive malgré les récentes variations mensuelles.",
+      "simpleReason": "Cet éditeur de logiciels professionnels bénéficie d'un très large soutien de la part des analystes. Sa transition vers le cloud et l'intelligence artificielle est un axe fort.",
       "newsSentiment": 1,
       "pressAndRumors": {
         "headline": "SAP (XTRA:SAP) Moves 800,000 Payroll Records Onto Its S4HANA Private Cloud",
-        "details": "SAP transfère 800 000 dossiers de paie sur son cloud privé S4HANA, confirmant l'adoption de ses solutions.",
+        "details": "SAP a migré un grand nombre de dossiers de paie sur son cloud privé S4HANA, confirmant la dynamique de ses solutions logicielles.",
         "sources": [
           "SAP (XTRA:SAP) Moves 800,000 Payroll Records Onto Its S4HANA Private Cloud",
           "Stock Market Today, Dec. 14: Oracle's AI Revenue Surges 146%, but Massive Spending Raises Questions",
@@ -1279,11 +1268,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Migration réussie vers le cloud privé",
-          "Forte adoption des solutions professionnelles"
+          "Migration continue des entreprises clientes vers les solutions cloud"
         ],
         "risks": [
-          "Dépenses massives dans le secteur technologique et de l'IA"
+          "Dépenses d'investissement élevées dans le secteur technologique"
         ]
       },
       "aiExplained": true
