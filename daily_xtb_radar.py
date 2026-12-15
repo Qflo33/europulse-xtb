@@ -221,6 +221,34 @@ def analyze_with_gemini(
                 "id": s["id"],
                 "name": s["name"],
                 "ticker": s["ticker"],
+                "sector": s["sector"],
+                "price": s["price"],
+                "perf1M": s["perf1M"],
+                "perf3M": s["perf3M"],
+                "perf6M": s["perf6M"],
+                "targetPrice": s["targetPrice"],
+                "upside": s["upside"],
+                "analystCount": s["analystCount"],
+                "rawHeadlines": s["rawHeadlines"]
+            }
+            for s in stocks
+        ]
+    }
+
+    system_instruction = (
+        "Tu es un conseiller pédagogique en investissement européen pour débutants sur XTB. "
+        "Analyse les données fournies et réponds UNIQUEMENT en JSON valide sans texte autour, "
+        "avec les clés 'macroSummary' (headline, summary) et 'stocks' (liste d'objets contenant : "
+        "id, signalType ('buy', 'sell' ou 'neutral' - exactement 3 'buy' et 3 'sell'), "
+        "topRank (1, 2, 3 ou null), streakDays, riskLevel ('Tranquille', 'Équilibré' ou 'Dynamique'), "
+        "aiScore (0-100), simpleReason, simpleActionAdvice, catalysts (liste), risks (liste))."
+    )
+
+    user_prompt = (
+        "Analyse ces actions européennes du jour en français simple et sans jargon :\n"
+        + json.dumps(prompt_payload, ensure_ascii=False)
+    )
+
     # Liste des modèles Gemini 3.5 actifs + tentatives espacées en cas de pic d'affluence (erreur 503)
     candidate_models = [
         "gemini-3.5-flash-lite",
