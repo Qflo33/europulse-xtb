@@ -358,6 +358,10 @@ def fetch_stock_market_data(meta: Dict[str, Any], hist=None) -> Optional[Dict[st
             "dataWarnings": warnings,
             "history6M": history_6m,
             "rawHeadlines": [],
+            # Cours quotidiens (6 mois) pour les graphiques du site
+            "spark": [float(f"{float(v):.4g}") for v in closes.tail(130)],
+            "sparkStart": closes.index[-min(len(closes), 130)].date().isoformat(),
+            "sparkEnd": closes.index[-1].date().isoformat(),
             "mm20": r2(tech["mm20"]), "mm50": r2(tech["mm50"]), "rsi14": r1(tech["rsi14"]),
             "atr14": r2(tech["atr14"]), "perf5": r1(tech["perf5"]), "perf20": r1(tech["perf20"]),
             "perf60": r1(tech["perf60"]), "dailyValueMEUR": r1(tech["dailyValueMEUR"]),
@@ -954,9 +958,9 @@ def analyze_with_gemini(stocks: List[Dict[str, Any]], macro_news: List[Dict[str,
     }
     client = genai.Client(api_key=api_key)
     for model_name in ("gemini-3.5-flash", "gemini-3.5-flash-lite"):
-        for attempt in range(3):
+        for attempt in range(4):
             try:
-                logger.info(f"Analyse IA avec {model_name} (essai {attempt + 1}/3), {len(articles)} articles…")
+                logger.info(f"Analyse IA avec {model_name} (essai {attempt + 1}/4), {len(articles)} articles…")
                 resp = client.models.generate_content(
                     model=model_name,
                     contents="Données du jour :\n" + json.dumps(payload, ensure_ascii=False),
@@ -970,7 +974,8 @@ def analyze_with_gemini(stocks: List[Dict[str, Any]], macro_news: List[Dict[str,
                 result["_articles"] = articles
                 return result
             except Exception as e:
-                wait = 5 * (attempt + 1)
+                busy = any(code in str(e) for code in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED"))
+                wait = 15 * 2 ** attempt if busy else 5   # service saturé : 15 s, 30 s, 1 min, 2 min
                 logger.warning(f"{model_name} indisponible ({e}). Nouvel essai dans {wait}s…")
                 time.sleep(wait)
     logger.warning("IA indisponible : explications factuelles sans IA.")
