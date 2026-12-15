@@ -141,23 +141,24 @@
       <div class="flex items-center gap-2 flex-wrap" id="budget-buttons"></div>
     </section>
 
-    <!-- Choix de la vue -->
+    <!-- Choix de l'horizon et de la vue -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="horizon-tabs"></section>
     <section class="flex flex-wrap items-center gap-2" id="view-tabs"></section>
 
     <!-- Top 3 à Acheter & Top 3 à Vendre -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl bg-gradient-to-b from-emerald-950/35 to-term-panel border border-emerald-500/35 p-4 sm:p-5 space-y-4">
         <div class="border-b border-emerald-500/20 pb-3">
-          <h3 class="text-base sm:text-lg font-bold text-emerald-300">Les 3 mieux notées par les analystes <span id="top-view-label" class="text-slate-400 font-semibold text-sm"></span></h3>
-          <p class="text-xs text-slate-400">Plus fort potentiel moyen, avec au moins 5 analystes et un consensus à l'achat (potentiel réduit si moins de 10 analystes)</p>
+          <h3 class="text-base sm:text-lg font-bold text-emerald-300"><span id="buy-title">Les 3 mieux notées par les analystes</span> <span id="top-view-label" class="text-slate-400 font-semibold text-sm"></span></h3>
+          <p id="buy-sub" class="text-xs text-slate-400"></p>
         </div>
         <div id="top3-buy-grid" class="space-y-3.5"></div>
       </div>
 
       <div class="rounded-2xl bg-gradient-to-b from-rose-950/35 to-term-panel border border-rose-500/35 p-4 sm:p-5 space-y-4">
         <div class="border-b border-rose-500/20 pb-3">
-          <h3 class="text-base sm:text-lg font-bold text-rose-300">À surveiller <span id="avoid-view-label" class="text-slate-400 font-semibold text-sm"></span></h3>
-          <p class="text-xs text-slate-400">Cours au-dessus de l'objectif moyen des analystes, ou consensus « conserver » ou plus prudent</p>
+          <h3 class="text-base sm:text-lg font-bold text-rose-300"><span id="avoid-title">À surveiller</span> <span id="avoid-view-label" class="text-slate-400 font-semibold text-sm"></span></h3>
+          <p id="avoid-sub" class="text-xs text-slate-400"></p>
         </div>
         <div id="top3-sell-grid" class="space-y-3.5"></div>
       </div>
@@ -194,10 +195,10 @@
           <thead>
             <tr class="border-b border-term-border bg-term-card/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <th class="py-3 px-4">Entreprise</th>
-              <th class="py-3 px-4">Profil de risque</th>
+              <th id="th-col2" class="py-3 px-4">Profil de risque</th>
               <th class="py-3 px-4 text-right">Prix actuel</th>
-              <th class="py-3 px-4 text-right">Objectif analystes (12 mois)</th>
-              <th class="py-3 px-4 text-right">Dividende / an</th>
+              <th id="th-col4" class="py-3 px-4 text-right">Objectif analystes (12 mois)</th>
+              <th id="th-col5" class="py-3 px-4 text-right">Dividende / an</th>
               <th class="py-3 px-4 text-right">Détails</th>
             </tr>
           </thead>
@@ -232,6 +233,14 @@
           <div class="text-xs font-bold uppercase tracking-wider text-white mb-1">L'essentiel à retenir :</div>
           <p id="modal-reason" class="text-sm text-slate-100 leading-relaxed">--</p>
           <p id="modal-advice" class="text-xs text-slate-300 mt-2">--</p>
+        </div>
+
+        <!-- Lecture court terme -->
+        <div class="bg-term-card border border-term-border rounded-2xl p-4 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-violet-300">Lecture court terme (2 à 15 séances)</div>
+          <p id="modal-ct-reason" class="text-sm text-slate-100 leading-relaxed"></p>
+          <div id="modal-ct-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+          <p class="text-[11px] text-slate-500">Le niveau d'invalidation (cours moins 2 fois la variation quotidienne moyenne) indique où la tendance serait cassée. Ce n'est ni un ordre ni une garantie : un écart d'ouverture peut le dépasser.</p>
         </div>
 
         <!-- Mode d'emploi XTB 30 secondes -->
@@ -365,6 +374,7 @@
       data: FALLBACK_DATA,
       budget: 100,
       view: "under50",
+      horizon: "mt",
       search: "",
       selectedStockId: null,
       portfolio: []
@@ -435,6 +445,116 @@
       all: { label: "Toutes", test: s => true },
     };
 
+    const HORIZONS = {
+      mt: {
+        label: "Moyen terme", sub: "6 à 12 mois • avis des analystes",
+        buyTitle: "Les 3 mieux notées par les analystes",
+        buySub: "Plus fort potentiel moyen (au moins 5 analystes, consensus à l'achat ; potentiel réduit sous 10 analystes), corrigé de l'évolution de l'objectif sur 30 jours dès que l'historique le permet (±10 points maximum).",
+        avoidTitle: "À surveiller",
+        avoidSub: "Cours au-dessus de l'objectif moyen des analystes, ou consensus « conserver » ou plus prudent.",
+      },
+      ct: {
+        label: "Court terme", sub: "2 à 15 séances • tendance et élan",
+        buyTitle: "Les 3 meilleures tendances",
+        buySub: "Cours au-dessus de ses moyennes 20 et 50 séances, RSI entre 50 et 70, meilleure progression que l'Euro Stoxx 50 sur 20 séances, au moins 1 M€ échangé par jour. Une hausse de plus de 8 % en 5 séances est pénalisée (trop étirée).",
+        avoidTitle: "Tendances baissières",
+        avoidSub: "Cours sous ses moyennes 20 et 50 séances et moins bonne progression que l'Euro Stoxx 50 sur 20 séances.",
+      },
+    };
+
+    function setHorizon(h) {
+      state.horizon = h;
+      renderAll();
+    }
+
+    function ranksFor(s) {
+      const r = s.ranks || {};
+      if (r.mt || r.ct) return r[state.horizon] || {};
+      return state.horizon === "mt" ? r : {};  // anciennes données (avant l'étape 3)
+    }
+
+    function renderHorizonTabs() {
+      document.getElementById("horizon-tabs").innerHTML = Object.entries(HORIZONS).map(([key, h]) => `
+        <button type="button" onclick="setHorizon('${key}')"
+          class="text-left px-4 py-3 rounded-2xl border cursor-pointer ${state.horizon === key ? "bg-violet-600/25 border-violet-400/60" : "bg-term-panel border-term-border hover:border-violet-500/40"}">
+          <span class="block text-sm font-extrabold text-white">${h.label}</span>
+          <span class="block text-xs text-slate-400">${h.sub}</span>
+        </button>`).join("");
+      const h = HORIZONS[state.horizon];
+      document.getElementById("buy-title").textContent = h.buyTitle;
+      document.getElementById("buy-sub").textContent = h.buySub;
+      document.getElementById("avoid-title").textContent = h.avoidTitle;
+      document.getElementById("avoid-sub").textContent = h.avoidSub;
+      const ct = state.horizon === "ct";
+      document.getElementById("th-col2").textContent = ct ? "Tendance" : "Profil de risque";
+      document.getElementById("th-col4").textContent = ct ? "20 séances (vs indice)" : "Objectif analystes (12 mois)";
+      document.getElementById("th-col5").textContent = ct ? "RSI 14" : "Dividende / an";
+    }
+
+    function fmtRsi(s) {
+      if (s.rsi14 === null || s.rsi14 === undefined) return "N/C";
+      const v = String(s.rsi14).replace(".", ",");
+      if (s.rsi14 > 70) return `<span class="text-amber-300" title="Au-dessus de 70 : hausse très rapide, souvent suivie d'une pause">${v}</span>`;
+      if (s.rsi14 < 30) return `<span class="text-sky-300" title="Sous 30 : baisse très rapide">${v}</span>`;
+      return v;
+    }
+
+    function trendBadge(s) {
+      const cls = s.trend === "haussière" ? "bg-emerald-500/15 text-emerald-300" : s.trend === "baissière" ? "bg-rose-500/15 text-rose-300" : "bg-slate-800 text-slate-300";
+      return s.trend ? `<span class="text-xs px-2.5 py-1 rounded-full ${cls}">${esc(s.trend)}</span>` : `<span class="text-xs text-slate-500">N/C</span>`;
+    }
+
+    function benchPerf20() {
+      const b = state.data.benchmark || {};
+      return b.perf20 === null || b.perf20 === undefined ? null : b.perf20;
+    }
+
+    function ctCard(s, i, kind) {
+      const buy = kind === "buy";
+      const lossEur = s.ctStopPct !== null && s.ctStopPct !== undefined ? state.budget * (1 + s.ctStopPct / 100) : null;
+      return `
+        <div class="bg-term-bg/90 border border-term-border hover:border-${buy ? "emerald" : "rose"}-500/50 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md ${buy ? "bg-emerald-500 text-slate-950" : "bg-rose-500 text-white"} font-extrabold text-xs">${buy ? `N°${i + 1}` : "BAISSIÈRE"}</span>
+                <span class="font-bold text-white text-sm sm:text-base">${esc(s.name)}</span>
+                ${trendBadge(s)}
+              </div>
+              <div class="text-xs text-slate-400 mt-1">${esc(s.sector)} • <span class="${buy ? "text-emerald-300" : "text-rose-300"}">${(s.ctStreakDays || 0) === 0 ? "Signal apparu aujourd'hui" : `Signal depuis ${s.ctStreakDays} j`}</span></div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-white">${formatEur(s.price)}</div>
+              <div class="text-[11px] text-slate-400">5 séances ${fmtPct(s.perf5, 1)}</div>
+            </div>
+          </div>
+          <div class="${buy ? "bg-emerald-500/10 border-emerald-500/25" : "bg-rose-500/10 border-rose-500/25"} border rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+            ${esc(s.shortTermReason || "")}
+          </div>
+          <div class="grid grid-cols-2 gap-2 bg-term-card p-2.5 rounded-xl border border-term-border text-xs">
+            <div>
+              <span class="text-slate-400 block">20 séances</span>
+              <strong class="${pctClass(s.perf20)} text-sm">${fmtPct(s.perf20, 1)}</strong>
+              <span class="text-slate-400 block text-[11px]">Euro Stoxx 50 : ${fmtPct(benchPerf20(), 1)} • RSI ${fmtRsi(s)}</span>
+            </div>
+            ${buy ? `
+            <div>
+              <span class="text-slate-400 block">Niveau d'invalidation</span>
+              <strong class="text-slate-200">${s.ctStop ? `${formatEur(s.ctStop)} (${fmtPct(s.ctStopPct, 1)})` : "N/C"}</strong>
+              <span class="text-slate-400 block text-[11px]">${lossEur !== null ? `Vos ${state.budget} € vaudraient ≈ ${lossEur.toFixed(0)} € à ce niveau • ` : ""}durée max ${(state.data.rules || {}).ctMaxSessions || 15} séances</span>
+            </div>` : `
+            <div>
+              <span class="text-slate-400 block">Écart avec l'indice (20 séances)</span>
+              <strong class="${pctClass(s.rs20)} text-sm">${s.rs20 === null || s.rs20 === undefined ? "N/C" : `${s.rs20 >= 0 ? "+" : ""}${String(s.rs20).replace(".", ",")} pts`}</strong>
+            </div>`}
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" onclick="openDetailModal('${esc(s.id)}')" class="text-xs font-semibold text-sky-400 hover:text-sky-300 cursor-pointer">Détails →</button>
+            ${buy ? `<button type="button" onclick="quickAddPortfolio('${esc(s.id)}', ${state.budget})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">+ Suivre (${state.budget} €)</button>` : ""}
+          </div>
+        </div>`;
+    }
+
     function setView(v) {
       state.view = v;
       renderAll();
@@ -496,9 +616,16 @@
 
     function renderTop3() {
       const stocks = state.data.stocks || [];
-      const rankOf = (s, type) => { const r = (s.ranks || {})[state.view]; return r && r.type === type ? r.rank : null; };
+      const rankOf = (s, type) => { const r = ranksFor(s)[state.view]; return r && r.type === type ? r.rank : null; };
       const buys = stocks.filter(s => rankOf(s, "buy")).sort((a, b) => rankOf(a, "buy") - rankOf(b, "buy"));
       const sells = stocks.filter(s => rankOf(s, "sell")).sort((a, b) => rankOf(a, "sell") - rankOf(b, "sell"));
+      if (state.horizon === "ct") {
+        const none = `<p class="text-xs text-slate-400">Aucune valeur ne remplit les critères aujourd'hui${(state.data.benchmark || {}).perf20 === undefined ? " (données court terme pas encore disponibles)" : ""}.</p>`;
+        document.getElementById("top3-buy-grid").innerHTML = buys.length ? buys.map((s, i) => ctCard(s, i, "buy")).join("") +
+          `<p class="text-[11px] text-slate-500 leading-relaxed">Méthode court terme : une tendance passée ne prédit pas la suite. Ces signaux servent à appliquer une discipline (niveau d'invalidation et durée maximale fixés à l'avance), et leur efficacité réelle sera mesurée dans le bilan.</p>` : none;
+        document.getElementById("top3-sell-grid").innerHTML = sells.length ? sells.map((s, i) => ctCard(s, i, "sell")).join("") : none;
+        return;
+      }
 
       document.getElementById("top3-buy-grid").innerHTML = buys.length ? buys.map((s, i) => {
         const shares = state.budget / s.price;
@@ -528,7 +655,7 @@
               <div>
                 <span class="text-slate-400 block">Objectif moyen des analystes (12 mois)</span>
                 <strong class="${pctClass(s.upside)} text-sm">${fmtPct(s.upside)}</strong>
-                <span class="text-slate-400 block text-[11px]">${esc(rangeText(s))}${s.analystCount ? ` • ${s.analystCount} analystes` : ""}</span>
+                <span class="text-slate-400 block text-[11px]">${esc(rangeText(s))}${s.analystCount ? ` • ${s.analystCount} analystes` : ""}${s.targetRevision30d !== null && s.targetRevision30d !== undefined ? ` • objectif ${fmtPct(s.targetRevision30d, 1)} en ${s.targetRevisionDays} j` : ""}</span>
               </div>
               <div>
                 <span class="text-slate-400 block">Vos ${state.budget} € deviendraient :</span>
@@ -581,7 +708,10 @@
       const stocks = (state.data.stocks || [])
         .filter(VIEWS[state.view].test)
         .filter(s => !q || `${s.name} ${s.xtbCode || ""} ${s.ticker} ${s.sector}`.toLowerCase().includes(q))
-        .sort((a, b) => (b.analystScore ?? -999) - (a.analystScore ?? -999) || (b.upside ?? -999) - (a.upside ?? -999));
+        .sort(state.horizon === "ct"
+          ? (a, b) => (b.ctScore ?? -999) - (a.ctScore ?? -999) || (b.rs20 ?? -999) - (a.rs20 ?? -999)
+          : (a, b) => (b.analystScore ?? -999) - (a.analystScore ?? -999) || (b.upside ?? -999) - (a.upside ?? -999));
+      const ct = state.horizon === "ct";
       document.getElementById("table-count").textContent = `${stocks.length} action(s)`;
       document.getElementById("stocks-tbody").innerHTML = stocks.length ? stocks.map(s => `
         <tr onclick="openDetailModal('${esc(s.id)}')" class="hover:bg-term-cardHover transition cursor-pointer">
@@ -594,10 +724,13 @@
             <div class="text-xs text-slate-400">${esc(s.sector)} • Code XTB : ${esc(s.xtbCode || s.ticker)}${s.verifiedInXTB ? " ✓" : ""}</div>
             <div class="flex flex-wrap gap-1 mt-1">${(s.groupLabels || []).map(g => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20">${esc(g)}</span>`).join("")}</div>
           </td>
-          <td class="py-3.5 px-4">${s.riskLevel ? `<span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">${esc(s.riskLevel)}</span>` : `<span class="text-xs text-slate-500">N/C</span>`}</td>
+          <td class="py-3.5 px-4">${ct ? trendBadge(s) : (s.riskLevel ? `<span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">${esc(s.riskLevel)}</span>` : `<span class="text-xs text-slate-500">N/C</span>`)}</td>
           <td class="py-3.5 px-4 text-right font-bold text-white">${formatEur(s.price)}</td>
-          <td class="py-3.5 px-4 text-right font-bold ${pctClass(s.upside)}">${fmtPct(s.upside)}${s.analystCount ? `<span class="block text-[10px] font-normal text-slate-500">${s.analystCount} analystes</span>` : ""}</td>
-          <td class="py-3.5 px-4 text-right text-slate-300">${fmtDividend(s)}</td>
+          ${ct
+            ? `<td class="py-3.5 px-4 text-right font-bold ${pctClass(s.perf20)}">${fmtPct(s.perf20, 1)}<span class="block text-[10px] font-normal text-slate-500">${s.rs20 === null || s.rs20 === undefined ? "" : `${s.rs20 >= 0 ? "+" : ""}${String(s.rs20).replace(".", ",")} pts vs indice`}</span></td>
+               <td class="py-3.5 px-4 text-right text-slate-300">${fmtRsi(s)}</td>`
+            : `<td class="py-3.5 px-4 text-right font-bold ${pctClass(s.upside)}">${fmtPct(s.upside)}${s.analystCount ? `<span class="block text-[10px] font-normal text-slate-500">${s.analystCount} analystes${s.targetRevision30d !== null && s.targetRevision30d !== undefined ? ` • objectif ${fmtPct(s.targetRevision30d, 1)} en ${s.targetRevisionDays} j` : ""}</span>` : ""}</td>
+               <td class="py-3.5 px-4 text-right text-slate-300">${fmtDividend(s)}</td>`}
           <td class="py-3.5 px-4 text-right">
             <button type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600 text-xs font-semibold text-white">Voir</button>
           </td>
@@ -629,10 +762,24 @@
       const rb = stock.ratingsBreakdown;
       const parts = [];
       if (rb) parts.push(`Avis des analystes ce mois-ci : ${rb.buy} achat, ${rb.hold} conserver, ${rb.sell} vente.`);
+      if (stock.targetRevision30d !== null && stock.targetRevision30d !== undefined) parts.push(`Objectif moyen ${fmtPct(stock.targetRevision30d, 1)} en ${stock.targetRevisionDays} jours.`);
       if (stock.analystSource) parts.push(`Source : ${stock.analystSource}.`);
       parts.push(`PEA : ${stock.peaEligible === "oui" ? "siège dans l'UE (éligible en principe)" : "à vérifier"} • Fractions sur XTB : ${stock.fractionalXTB === "oui" ? "oui" : stock.fractionalXTB === "non" ? "non" : "à vérifier"}${stock.verifiedInXTB ? " • vérifié dans l'app" : " • code non encore vérifié dans l'app"}.`);
       (stock.dataWarnings || []).forEach(w => parts.push(`⚠ ${w}.`));
       document.getElementById("modal-advice").textContent = parts.join(" ");
+
+      document.getElementById("modal-ct-reason").textContent = stock.shortTermReason || "Pas de signal court terme net aujourd'hui.";
+      const cell = (label, value) => `<div class="bg-term-bg p-2 rounded-lg border border-term-border"><span class="text-slate-400 block">${label}</span><strong class="text-white">${value}</strong></div>`;
+      document.getElementById("modal-ct-grid").innerHTML = [
+        cell("Tendance", esc(stock.trend || "N/C")),
+        cell("Moyennes 20 / 50 séances", stock.mm20 && stock.mm50 ? `${formatEur(stock.mm20)} / ${formatEur(stock.mm50)}` : "N/C"),
+        cell("RSI 14", fmtRsi(stock)),
+        cell("5 / 20 / 60 séances", `${fmtPct(stock.perf5, 1)} / ${fmtPct(stock.perf20, 1)} / ${fmtPct(stock.perf60, 1)}`),
+        cell("vs Euro Stoxx 50 (20 séances)", stock.rs20 === null || stock.rs20 === undefined ? "N/C" : `${stock.rs20 >= 0 ? "+" : ""}${String(stock.rs20).replace(".", ",")} pts`),
+        cell("Niveau d'invalidation", stock.ctStop ? `${formatEur(stock.ctStop)} (${fmtPct(stock.ctStopPct, 1)})` : "N/C"),
+        cell("Échangé par jour", stock.dailyValueMEUR !== null && stock.dailyValueMEUR !== undefined ? `${String(stock.dailyValueMEUR).replace(".", ",")} M€` : "N/C"),
+        cell("Volatilité annuelle", stock.volatility ? `${String(stock.volatility).replace(".", ",")} %` : "N/C"),
+      ].join("");
 
       document.getElementById("modal-budget-input").value = state.budget;
       updateModalSimulation();
@@ -790,6 +937,7 @@
       document.getElementById("macro-summary").textContent = macro.summary || "";
 
       renderBudgetButtons();
+      renderHorizonTabs();
       renderViewTabs();
       renderTop3();
       renderTable();

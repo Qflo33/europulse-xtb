@@ -38,6 +38,21 @@ SUSPECT_UPSIDE_MAX = 50.0         # potentiel > +50 % : très rare sur une grand
 SUSPECT_UPSIDE_MIN = -60.0
 TOP_N = 3
 
+# Moyen terme : prise en compte de l'évolution de l'objectif moyen des analystes
+REVISION_MIN_DAYS, REVISION_TARGET_DAYS, REVISION_MAX_DAYS = 20, 30, 45
+REVISION_CAP = 10.0               # bonus/malus plafonné à ±10 points
+
+# Court terme (2 à 15 séances) : règles de tendance et d'élan
+BENCHMARK_TICKER = "^STOXX50E"    # Euro Stoxx 50, référence de comparaison
+CT_MIN_DAILY_VALUE_MEUR = 1.0     # au moins 1 M€ échangé par jour en moyenne (liquidité)
+CT_RSI_MIN, CT_RSI_MAX = 50.0, 70.0
+CT_OVEREXTENDED_PERF5 = 8.0       # au-delà de +8 % en 5 séances, la hausse est jugée trop étirée
+CT_STOP_ATR_MULT = 2.0            # niveau d'invalidation = cours - 2 x ATR(14)
+CT_MAX_SESSIONS = 15
+HISTORY_PATH = "history/daily.csv"
+HISTORY_FIELDS = ["date", "ticker", "price", "targetMean", "targetLow", "targetHigh", "analystCount",
+                  "recommendationMean", "mtScore", "ctScore", "mtRankAll", "ctRankAll", "signalType", "ctSignalType"]
+
 # Suffixes Yahoo -> suffixes utilisés dans l'application XTB (à confirmer dans l'app)
 YAHOO_TO_XTB_SUFFIX = {
     ".PA": ".FR", ".AS": ".NL", ".DE": ".DE", ".MC": ".ES",
@@ -58,7 +73,7 @@ VIEWS = {
     "estoxx50": lambda s: "ESTOXX50" in s["groups"],
     "all": lambda s: True,
 }
-MAX_AI_EXPLAINED = 30  # l'IA ne commente que les valeurs qui apparaissent dans un classement
+MAX_AI_EXPLAINED = 45  # l'IA ne commente que les valeurs qui apparaissent dans un classement
 
 
 def load_universe(path: str = UNIVERSE_CSV_PATH) -> List[Dict[str, Any]]:
@@ -167,18 +182,17 @@ def dividend_yield_pct(info: Dict[str, Any], price: float, warnings: List[str]) 
     return round(low, 2)
 
 
-def download_histories(symbols: List[str]) -> Dict[str, "pd.Series"]:
-    """Télécharge en une fois 6 mois de cours de clôture pour toutes les actions."""
+def download_histories(symbols: List[str]) -> Dict[str, Any]:
+    """Télécharge en une fois 6 mois de cours (ouverture, plus haut, plus bas, clôture, volume)."""
     out = {}
     try:
         df = yf.download(symbols, period="6mo", interval="1d", group_by="ticker",
                          auto_adjust=True, threads=True, progress=False)
         for sym in symbols:
             try:
-                col = df[sym]["Close"] if len(symbols) > 1 else df["Close"]
-                closes = col.dropna()
-                if len(closes) >= 25:
-                    out[sym] = closes
+                sub = (df[sym] if len(symbols) > 1 else df).dropna(subset=["Close"])
+                if len(sub) >= 25:
+                    out[sym] = sub
             except KeyError:
                 pass
     except Exception as e:
@@ -197,17 +211,45 @@ def get_info_with_retry(tk: "yf.Ticker", symbol: str, tries: int = 3) -> Dict[st
     return {}
 
 
-def fetch_stock_market_data(meta: Dict[str, Any], closes=None) -> Optional[Dict[str, Any]]:
+def technicals(df) -> Dict[str, Optional[float]]:
+    """Indicateurs de tendance et d'élan calculés sur les cours quotidiens."""
+    c = df["Close"].astype(float)
+    price = float(c.iloc[-1])
+
+    def perf(n):
+        return pct(price, float(c.iloc[-(n + 1)])) if len(c) > n else None
+
+    mm20 = float(c.tail(20).mean()) if len(c) >= 20 else None
+    mm50 = float(c.tail(50).mean()) if len(c) >= 50 else None
+    delta = c.diff()
+    gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
+    loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
+    rsi = float(100 - 100 / (1 + gain.iloc[-1] / loss.iloc[-1])) if loss.iloc[-1] > 0 else 100.0
+    atr = None
+    if {"High", "Low"} <= set(df.columns):
+        prev_c = c.shift(1)
+        tr = (df["High"] - df["Low"]).combine((df["High"] - prev_c).abs(), max).combine((df["Low"] - prev_c).abs(), max)
+        atr = float(tr.ewm(alpha=1 / 14, adjust=False).mean().iloc[-1])
+    value20 = None
+    if "Volume" in df.columns:
+        v = (c * df["Volume"].astype(float)).tail(20).mean()
+        value20 = float(v) / 1e6 if v == v else None
+    return {"price": price, "mm20": mm20, "mm50": mm50, "rsi14": rsi, "atr14": atr,
+            "perf5": perf(5), "perf20": perf(20), "perf60": perf(60), "dailyValueMEUR": value20}
+
+
+def fetch_stock_market_data(meta: Dict[str, Any], hist=None) -> Optional[Dict[str, Any]]:
     symbol = meta["ticker"]
     warnings: List[str] = []
     try:
         tk = yf.Ticker(symbol)
-        if closes is None:
+        if hist is None:
             hist = tk.history(period="6mo", interval="1d")
-            closes = hist["Close"].dropna() if not hist.empty else []
-        if len(closes) < 25:
+        if hist is None or len(hist) < 25:
             logger.warning(f"Historique insuffisant pour {symbol}")
             return None
+        closes = hist["Close"].dropna()
+        tech = technicals(hist)
 
         price = float(closes.iloc[-1])
         prev = float(closes.iloc[-2])
@@ -295,6 +337,9 @@ def fetch_stock_market_data(meta: Dict[str, Any], closes=None) -> Optional[Dict[
             "dataWarnings": warnings,
             "history6M": history_6m,
             "rawHeadlines": [],
+            "mm20": r2(tech["mm20"]), "mm50": r2(tech["mm50"]), "rsi14": r1(tech["rsi14"]),
+            "atr14": r2(tech["atr14"]), "perf5": r1(tech["perf5"]), "perf20": r1(tech["perf20"]),
+            "perf60": r1(tech["perf60"]), "dailyValueMEUR": r1(tech["dailyValueMEUR"]),
         }
     except Exception as e:
         logger.error(f"Erreur de récupération pour {symbol} : {e}")
@@ -329,60 +374,185 @@ def is_avoid_candidate(s: Dict[str, Any]) -> bool:
     return rankable(s) and (s["upside"] < 0 or (s["recommendationMean"] or 0) >= AVOID_MIN_RECO_MEAN)
 
 
-def compute_signals(stocks: List[Dict[str, Any]], previous: Optional[Dict[str, Any]]) -> None:
-    """
-    Pour chaque vue (moins de 50 €, CAC 40, Euro Stoxx 50, tout) :
-    - Top 3 = meilleur potentiel pondéré parmi les candidates à l'achat ;
-    - À surveiller = jusqu'à 3 valeurs au potentiel le plus faible parmi les candidates prudence.
-    signalType global : 'buy' si la valeur est dans au moins un Top 3, 'sell' si elle remplit
-    les critères de prudence (même hors Top 3, pour alerter le portefeuille), sinon 'neutral'.
-    """
-    today = date.today()
-    for s in stocks:
-        s["analystScore"] = round(analyst_score(s), 1) if rankable(s) else None
-        s["ranks"] = {}
+# ---------- Historique quotidien (sert aux révisions d'objectifs et, plus tard, au bilan)
+def load_history(path: str = HISTORY_PATH) -> List[Dict[str, str]]:
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
 
+
+def save_history(rows: List[Dict[str, str]], stocks: List[Dict[str, Any]], today: date,
+                 path: str = HISTORY_PATH) -> None:
+    """Ajoute l'instantané du jour (en remplaçant celui du même jour si le robot tourne deux fois)."""
+    iso = today.isoformat()
+    kept = [r for r in rows if r.get("date") != iso]
+    for s in stocks:
+        kept.append({
+            "date": iso, "ticker": s["ticker"], "price": s["price"], "targetMean": s["targetPrice"],
+            "targetLow": s["targetLow"], "targetHigh": s["targetHigh"], "analystCount": s["analystCount"],
+            "recommendationMean": s["recommendationMean"], "mtScore": s.get("mtScore"), "ctScore": s.get("ctScore"),
+            "mtRankAll": ((s["ranks"]["mt"].get("all") or {}).get("rank") if s["ranks"]["mt"].get("all", {}).get("type") == "buy" else None),
+            "ctRankAll": ((s["ranks"]["ct"].get("all") or {}).get("rank") if s["ranks"]["ct"].get("all", {}).get("type") == "buy" else None),
+            "signalType": s["signalType"], "ctSignalType": s["ctSignalType"],
+        })
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=HISTORY_FIELDS)
+        w.writeheader()
+        for r in kept:
+            w.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in HISTORY_FIELDS})
+
+
+def add_target_revisions(stocks: List[Dict[str, Any]], rows: List[Dict[str, str]], today: date) -> None:
+    """Évolution de l'objectif moyen des analystes depuis environ 30 jours (si l'historique le permet)."""
+    by_ticker: Dict[str, List[tuple]] = {}
+    for r in rows:
+        t = num(r.get("targetMean"))
+        try:
+            d = date.fromisoformat(r["date"])
+        except (KeyError, ValueError):
+            continue
+        if t:
+            by_ticker.setdefault(r["ticker"], []).append((d, t))
+    for s in stocks:
+        s["targetRevision30d"] = s["targetRevisionDays"] = None
+        if not s["targetPrice"]:
+            continue
+        candidates = [(abs((today - d).days - REVISION_TARGET_DAYS), d, t) for d, t in by_ticker.get(s["ticker"], [])
+                      if REVISION_MIN_DAYS <= (today - d).days <= REVISION_MAX_DAYS]
+        if candidates:
+            _, d, t = min(candidates)
+            s["targetRevision30d"] = round(pct(s["targetPrice"], t), 1)
+            s["targetRevisionDays"] = (today - d).days
+
+
+def mt_score(s: Dict[str, Any]) -> float:
+    rev = s.get("targetRevision30d")
+    bonus = max(-REVISION_CAP, min(REVISION_CAP, rev)) if rev is not None else 0.0
+    return analyst_score(s) + bonus
+
+
+# ---------- Court terme
+def relative(perf: Optional[float], bench: Optional[float]) -> Optional[float]:
+    return None if perf is None or bench is None else perf - bench
+
+
+def ct_ready(s: Dict[str, Any]) -> bool:
+    return (
+        s["mm20"] is not None and s["mm50"] is not None and s["rs20"] is not None
+        and (s["dailyValueMEUR"] or 0) >= CT_MIN_DAILY_VALUE_MEUR
+    )
+
+
+def is_ct_candidate(s: Dict[str, Any]) -> bool:
+    return (
+        ct_ready(s)
+        and s["price"] > s["mm50"] and s["mm20"] > s["mm50"]          # tendance haussière
+        and CT_RSI_MIN <= (s["rsi14"] or 0) <= CT_RSI_MAX              # élan, sans excès
+        and s["rs20"] > 0                                               # fait mieux que l'Euro Stoxx 50
+    )
+
+
+def is_ct_avoid(s: Dict[str, Any]) -> bool:
+    return ct_ready(s) and s["price"] < s["mm50"] and s["mm20"] < s["mm50"] and s["rs20"] < 0
+
+
+def ct_score(s: Dict[str, Any]) -> float:
+    score = s["rs20"] + 0.5 * (s["rs60"] or 0)
+    if (s["perf5"] or 0) > CT_OVEREXTENDED_PERF5:
+        score -= (s["perf5"] - CT_OVEREXTENDED_PERF5)
+    return score
+
+
+def add_short_term_fields(stocks: List[Dict[str, Any]], bench: Dict[str, Optional[float]]) -> None:
+    for s in stocks:
+        s["rs20"] = None if relative(s["perf20"], bench.get("perf20")) is None else round(relative(s["perf20"], bench.get("perf20")), 1)
+        s["rs60"] = None if relative(s["perf60"], bench.get("perf60")) is None else round(relative(s["perf60"], bench.get("perf60")), 1)
+        if s["mm20"] is None or s["mm50"] is None:
+            s["trend"] = None
+        elif s["price"] > s["mm50"] and s["mm20"] > s["mm50"]:
+            s["trend"] = "haussière"
+        elif s["price"] < s["mm50"] and s["mm20"] < s["mm50"]:
+            s["trend"] = "baissière"
+        else:
+            s["trend"] = "hésitante"
+        if s["atr14"]:
+            stop = s["price"] - CT_STOP_ATR_MULT * s["atr14"]
+            s["ctStop"] = round(stop, 2)
+            s["ctStopPct"] = round(pct(stop, s["price"]), 1)
+        else:
+            s["ctStop"] = s["ctStopPct"] = None
+
+
+def rank_views(stocks, buy_test, avoid_test, buy_key, avoid_key) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    ranks: Dict[str, Dict[str, Dict[str, Any]]] = {s["id"]: {} for s in stocks}
     for view, belongs in VIEWS.items():
         members = [s for s in stocks if belongs(s)]
-        buys = sorted([s for s in members if is_buy_candidate(s)], key=analyst_score, reverse=True)[:TOP_N]
-        avoids = sorted([s for s in members if is_avoid_candidate(s) and s not in buys],
-                        key=lambda s: s["upside"])[:TOP_N]
+        buys = sorted([s for s in members if buy_test(s)], key=buy_key, reverse=True)[:TOP_N]
+        avoids = sorted([s for s in members if avoid_test(s) and s not in buys], key=avoid_key)[:TOP_N]
         for i, s in enumerate(buys):
-            s["ranks"][view] = {"type": "buy", "rank": i + 1}
+            ranks[s["id"]][view] = {"type": "buy", "rank": i + 1}
         for i, s in enumerate(avoids):
-            s["ranks"][view] = {"type": "sell", "rank": i + 1}
+            ranks[s["id"]][view] = {"type": "sell", "rank": i + 1}
+    return ranks
+
+
+def carry_since(prev: Dict[str, Any], key_sig: str, key_since: str, sig: str, today: date):
+    since = prev.get(key_since) if prev.get(key_sig) == sig else None
+    try:
+        since_d = date.fromisoformat(since) if since else today
+    except ValueError:
+        since_d = today
+    if sig == "neutral":
+        return None, 0
+    return since_d.isoformat(), (today - since_d).days
+
+
+def compute_signals(stocks: List[Dict[str, Any]], previous: Optional[Dict[str, Any]], today: date) -> None:
+    """
+    Deux horizons, chacun avec un Top 3 et une liste « à surveiller » par vue :
+    - moyen terme (6-12 mois) : potentiel des analystes pondéré + évolution de leur objectif sur ~30 jours ;
+    - court terme (2-15 séances) : tendance, élan et force relative face à l'Euro Stoxx 50.
+    """
+    for s in stocks:
+        s["mtScore"] = round(mt_score(s), 1) if rankable(s) else None
+        s["analystScore"] = s["mtScore"]  # compatibilité avec le tri du tableau
+        s["ctScore"] = round(ct_score(s), 1) if ct_ready(s) else None
+
+    mt = rank_views(stocks, is_buy_candidate, is_avoid_candidate, mt_score, lambda s: s["upside"])
+    ct = rank_views(stocks, is_ct_candidate, is_ct_avoid, ct_score, lambda s: s["rs20"])
 
     prev_by_id = {}
     if previous and isinstance(previous.get("stocks"), list):
         prev_by_id = {p.get("id"): p for p in previous["stocks"]}
 
     for s in stocks:
-        in_top = any(r["type"] == "buy" for r in s["ranks"].values())
-        if in_top:
+        s["ranks"] = {"mt": mt[s["id"]], "ct": ct[s["id"]]}
+        if any(r["type"] == "buy" for r in mt[s["id"]].values()):
             sig = "buy"
         elif is_avoid_candidate(s):
             sig = "sell"
         else:
             sig = "neutral"
-        s["signalType"] = sig
-        s["topRank"] = (s["ranks"].get("all") or {}).get("rank")
-
-        p = prev_by_id.get(s["id"], {})
-        since = p.get("signalSince") if p.get("signalType") == sig else None
-        try:
-            since_d = date.fromisoformat(since) if since else today
-        except ValueError:
-            since_d = today
-        s["signalSince"] = since_d.isoformat() if sig != "neutral" else None
-        s["streakDays"] = (today - since_d).days if sig != "neutral" else 0
+        if any(r["type"] == "buy" for r in ct[s["id"]].values()):
+            ct_sig = "buy"
+        elif is_ct_avoid(s):
+            ct_sig = "sell"
+        else:
+            ct_sig = "neutral"
+        s["signalType"], s["ctSignalType"] = sig, ct_sig
+        s["topRank"] = (mt[s["id"]].get("all") or {}).get("rank")
+        prev = prev_by_id.get(s["id"], {})
+        s["signalSince"], s["streakDays"] = carry_since(prev, "signalType", "signalSince", sig, today)
+        s["ctSince"], s["ctStreakDays"] = carry_since(prev, "ctSignalType", "ctSince", ct_sig, today)
 
 
 def select_for_ai(stocks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Valeurs à faire commenter par l'IA : celles qui apparaissent dans un classement, puis les autres signaux."""
-    chosen = [s for s in stocks if s["ranks"]]
-    chosen += sorted([s for s in stocks if not s["ranks"] and s["signalType"] == "sell"],
-                     key=lambda s: s["upside"] if s["upside"] is not None else 0)
-    return chosen[:MAX_AI_EXPLAINED]
+    """Valeurs à faire commenter par l'IA : celles qui apparaissent dans un classement (moyen ou court terme)."""
+    ranked = [s for s in stocks if s["ranks"]["mt"] or s["ranks"]["ct"]]
+    ranked.sort(key=lambda s: min([r["rank"] for h in ("mt", "ct") for r in s["ranks"][h].values()] or [9]))
+    return ranked[:MAX_AI_EXPLAINED]
 
 
 def fetch_company_headlines(stocks: List[Dict[str, Any]]) -> None:
@@ -422,6 +592,18 @@ def fact_sentence(s: Dict[str, Any]) -> str:
     return txt
 
 
+def fact_sentence_ct(s: Dict[str, Any]) -> str:
+    """Phrase factuelle court terme utilisée si l'IA est indisponible."""
+    rs = f"{abs(s['rs20']):.1f}".replace(".", ",") if s.get("rs20") is not None else None
+    if s.get("ctSignalType") == "buy" and rs:
+        return ("Tendance haussière : le cours est au-dessus de ses moyennes sur 20 et 50 séances, "
+                f"et il a fait {rs} points de mieux que l'Euro Stoxx 50 sur les 20 dernières séances.")
+    if s.get("ctSignalType") == "sell" and rs:
+        return ("Tendance baissière : le cours est sous ses moyennes sur 20 et 50 séances, "
+                f"et il a fait {rs} points de moins que l'Euro Stoxx 50 sur les 20 dernières séances.")
+    return ""
+
+
 # ==============================================================================
 # 3. Actualités (flux RSS)
 # ==============================================================================
@@ -446,15 +628,17 @@ SYSTEM_INSTRUCTION = (
     "Tu rédiges des explications pédagogiques en français simple pour un investisseur débutant "
     "qui utilise un PEA chez XTB. Règles strictes : "
     "1) Tu n'inventes AUCUN chiffre : tu n'utilises que les nombres présents dans les données fournies. "
-    "2) Tu ne changes pas les signaux : 'buy' = parmi les mieux notées par les analystes, "
+    "2) Tu ne changes pas les signaux. Moyen terme ('signalType') : 'buy' = parmi les mieux notées par les analystes, "
     "'sell' = à surveiller (consensus prudent ou cours au-dessus de l'objectif), 'neutral' = suivie. "
-    "Ton explication doit être cohérente avec le signal ET avec le potentiel indiqué. "
+    "Court terme ('ctSignalType') : 'buy' = tendance haussière et meilleure que l'Euro Stoxx 50 sur 20 séances, "
+    "'sell' = tendance baissière et moins bonne que l'indice, 'neutral' = rien de net. "
     "3) Tu ne cites une actualité que si elle figure dans les titres fournis ; sinon tu écris qu'aucune "
     "actualité marquante n'a été relevée. 4) Pas de promesse de gain, pas d'injonction d'acheter ou de vendre. "
     "5) Ne cite jamais un chiffre que 'dataWarnings' signale comme incertain ou à vérifier (par exemple un dividende). "
     "Réponds UNIQUEMENT en JSON valide : {'macroSummary': {'headline': str, 'summary': str}, "
-    "'stocks': [{'id': str, 'simpleReason': str (2 phrases max), 'newsSentiment': entier de -2 à 2, "
-    "'pressHeadline': str, 'pressDetails': str, 'catalysts': [str], 'risks': [str]}]}"
+    "'stocks': [{'id': str, 'simpleReason': str (moyen terme, 2 phrases max), "
+    "'shortTermReason': str (court terme, 2 phrases max, chaîne vide si ctSignalType vaut 'neutral'), "
+    "'newsSentiment': entier de -2 à 2, 'pressHeadline': str, 'pressDetails': str, 'catalysts': [str], 'risks': [str]}]}"
 )
 
 
@@ -476,6 +660,7 @@ def explain_with_gemini(stocks: List[Dict[str, Any]], macro_headlines: List[str]
         "stocks": [
             {k: s[k] for k in (
                 "id", "name", "sector", "price", "perf1M", "perf3M", "perf6M", "signalType", "groupLabels",
+                "ctSignalType", "trend", "perf5", "perf20", "rs20", "rsi14", "targetRevision30d",
                 "targetPrice", "targetLow", "targetHigh", "upside", "analystCount",
                 "ratingsBreakdown", "dividendYieldPct", "dataWarnings", "rawHeadlines",
             )}
@@ -518,9 +703,13 @@ def run_daily_pipeline() -> None:
         except Exception as e:
             logger.warning(f"Ancien data.json ignoré : {e}")
 
+    today = date.today()
     universe = load_universe()
     logger.info(f"{len(universe)} actions dans {UNIVERSE_CSV_PATH}")
-    histories = download_histories([m["ticker"] for m in universe])
+    histories = download_histories([m["ticker"] for m in universe] + [BENCHMARK_TICKER])
+    bench = technicals(histories[BENCHMARK_TICKER]) if BENCHMARK_TICKER in histories else {}
+    if not bench:
+        logger.warning("Euro Stoxx 50 indisponible : pas de classement court terme aujourd'hui.")
     logger.info(f"Historiques reçus pour {len(histories)} actions")
 
     stocks, missing = [], []
@@ -536,7 +725,10 @@ def run_daily_pipeline() -> None:
     if missing:
         logger.warning(f"Sans données ({len(missing)}) : {', '.join(missing)}")
 
-    compute_signals(stocks, previous)
+    history_rows = load_history()
+    add_target_revisions(stocks, history_rows, today)
+    add_short_term_fields(stocks, bench)
+    compute_signals(stocks, previous, today)
     to_explain = select_for_ai(stocks)
     fetch_company_headlines(to_explain)
     macro_headlines = fetch_macro_headlines()
@@ -551,6 +743,7 @@ def run_daily_pipeline() -> None:
         out = {k: v for k, v in s.items() if k != "rawHeadlines"}
         out.update({
             "simpleReason": a.get("simpleReason") or fact_sentence(s),
+            "shortTermReason": a.get("shortTermReason") or fact_sentence_ct(s),
             "newsSentiment": sentiment,
             "pressAndRumors": {
                 "headline": a.get("pressHeadline") or (s["rawHeadlines"][0] if s["rawHeadlines"] else "Aucune actualité marquante relevée"),
@@ -568,9 +761,10 @@ def run_daily_pipeline() -> None:
         })
         final.append(out)
 
+    save_history(history_rows, stocks, today)
     now = datetime.now(timezone.utc)
     output = {
-        "schemaVersion": 2,
+        "schemaVersion": 3,
         "updatedAt": now.strftime("%d/%m/%Y à %H:%M UTC"),
         "isoTimestamp": now.isoformat(),
         "rules": {
@@ -579,7 +773,16 @@ def run_daily_pipeline() -> None:
             "buyMaxRecoMean": BUY_MAX_RECO_MEAN,
             "avoidMinRecoMean": AVOID_MIN_RECO_MEAN,
             "suspectUpsideMax": SUSPECT_UPSIDE_MAX,
+            "revisionDays": REVISION_TARGET_DAYS,
+            "revisionCap": REVISION_CAP,
+            "ctMinDailyValueMEUR": CT_MIN_DAILY_VALUE_MEUR,
+            "ctRsiMin": CT_RSI_MIN, "ctRsiMax": CT_RSI_MAX,
+            "ctStopAtrMult": CT_STOP_ATR_MULT, "ctMaxSessions": CT_MAX_SESSIONS,
         },
+        "benchmark": {"name": "Euro Stoxx 50", "perf5": bench.get("perf5") and round(bench["perf5"], 1),
+                      "perf20": bench.get("perf20") and round(bench["perf20"], 1),
+                      "perf60": bench.get("perf60") and round(bench["perf60"], 1)},
+        "historyDays": len({r.get("date") for r in history_rows} | {today.isoformat()}),
         "macroSummary": ai.get("macroSummary") or {
             "headline": "Synthèse de l'actualité indisponible aujourd'hui",
             "summary": "Les cours et les objectifs des analystes ont bien été mis à jour ; seule l'analyse de l'actualité par l'IA n'a pas pu être produite.",
