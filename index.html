@@ -174,6 +174,8 @@
       </div>
       <h2 id="macro-headline" class="text-base sm:text-lg font-bold text-white">--</h2>
       <p id="macro-summary" class="text-xs sm:text-sm text-slate-300 leading-relaxed">--</p>
+      <div id="macro-zones" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+      <div id="macro-sources" class="text-[11px] text-slate-500 space-y-0.5"></div>
     </section>
 
     <!-- Tableau complet -->
@@ -289,9 +291,10 @@
             <ul id="modal-risks" class="space-y-1.5 text-slate-300"></ul>
           </div>
           <div class="bg-term-card border border-term-border rounded-2xl p-4 space-y-2">
-            <div class="font-bold text-amber-300">Ce que disent les journaux spécialisés</div>
-            <p id="modal-press-headline" class="font-semibold text-white">--</p>
-            <p id="modal-press-details" class="text-slate-300 leading-relaxed">--</p>
+            <div class="font-bold text-amber-300">Ce que dit l'actualité récente</div>
+            <p id="modal-news-alert" class="hidden text-rose-300 font-semibold"></p>
+            <p id="modal-news-note" class="text-slate-200 leading-relaxed">--</p>
+            <ul id="modal-news-sources" class="space-y-1 text-slate-400"></ul>
           </div>
         </div>
       </div>
@@ -534,6 +537,7 @@
           <div class="${buy ? "bg-emerald-500/10 border-emerald-500/25" : "bg-rose-500/10 border-rose-500/25"} border rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
             ${esc(s.shortTermReason || "")}
           </div>
+          ${newsLine(s)}
           <div class="grid grid-cols-2 gap-2 bg-term-card p-2.5 rounded-xl border border-term-border text-xs">
             <div>
               <span class="text-slate-400 block">20 séances</span>
@@ -562,6 +566,31 @@
       if (!iso) return "";
       const [y, m, d] = String(iso).split("-");
       return d && m && y ? `${d}/${m}/${y}` : esc(iso);
+    }
+
+    function safeLink(url) {
+      return /^https?:\/\//i.test(url || "") ? url : null;
+    }
+
+    function sourceItem(it) {
+      const link = safeLink(it.link);
+      const title = esc(it.title);
+      return `<li>• ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">${title}</a>` : title}
+        <span class="text-slate-500">— ${esc(it.source || "")}${it.date ? `, ${fmtDate(it.date)}` : ""}</span></li>`;
+    }
+
+    function newsLine(s) {
+      const n = s.news || {};
+      if (n.alert) return `<div class="text-[11px] text-rose-300 font-semibold">⚠ Actualité défavorable : ${esc(n.alertReason || n.note || "")}</div>`;
+      if (!n.note) return "";
+      const cls = s.newsSentiment > 0 ? "text-emerald-300" : s.newsSentiment < 0 ? "text-amber-300" : "text-slate-400";
+      return `<div class="text-[11px] ${cls}"><strong>Actualité :</strong> ${esc(n.note)}</div>`;
+    }
+
+    function excludedNote() {
+      const ex = (state.data.stocks || []).filter(s => (s.news || {}).alert && VIEWS[state.view].test(s));
+      if (!ex.length) return "";
+      return `<p class="text-[11px] text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">Écartée(s) du classement aujourd'hui pour une mauvaise nouvelle grave : ${ex.map(s => `<strong>${esc(s.name)}</strong> (${esc(s.news.alertReason || "voir la fiche")})`).join(", ")}.</p>`;
     }
 
     function renderTrackRecord() {
@@ -694,7 +723,7 @@
       if (state.horizon === "ct") {
         const none = `<p class="text-xs text-slate-400">Aucune valeur ne remplit les critères aujourd'hui${(state.data.benchmark || {}).perf20 === undefined ? " (données court terme pas encore disponibles)" : ""}.</p>`;
         document.getElementById("top3-buy-grid").innerHTML = buys.length ? buys.map((s, i) => ctCard(s, i, "buy")).join("") +
-          `<p class="text-[11px] text-slate-500 leading-relaxed">Méthode court terme : une tendance passée ne prédit pas la suite. Ces signaux servent à appliquer une discipline (niveau d'invalidation et durée maximale fixés à l'avance), et leur efficacité réelle sera mesurée dans le bilan.</p>` : none;
+          excludedNote() + `<p class="text-[11px] text-slate-500 leading-relaxed">Méthode court terme : une tendance passée ne prédit pas la suite. Ces signaux servent à appliquer une discipline (niveau d'invalidation et durée maximale fixés à l'avance), et leur efficacité réelle sera mesurée dans le bilan.</p>` : none;
         document.getElementById("top3-sell-grid").innerHTML = sells.length ? sells.map((s, i) => ctCard(s, i, "sell")).join("") : none;
         return;
       }
@@ -723,6 +752,7 @@
               <strong class="text-emerald-300 block mb-0.5">Pourquoi elle ressort</strong>
               ${esc(s.simpleReason)}
             </div>
+            ${newsLine(s)}
             <div class="grid grid-cols-2 gap-2 bg-term-card p-2.5 rounded-xl border border-term-border text-xs">
               <div>
                 <span class="text-slate-400 block">Objectif moyen des analystes (12 mois)</span>
@@ -745,7 +775,7 @@
             </div>
           </div>
         `;
-      }).join("") : `<p class="text-xs text-slate-400">Aucune valeur ne remplit les critères aujourd'hui.</p>`;
+      }).join("") + excludedNote() : `<p class="text-xs text-slate-400">Aucune valeur ne remplit les critères aujourd'hui.</p>` + excludedNote();
 
       document.getElementById("top3-sell-grid").innerHTML = sells.length ? sells.map((s, i) => `
           <div class="bg-term-bg/90 border border-term-border hover:border-rose-500/50 rounded-2xl p-4 space-y-3">
@@ -765,6 +795,7 @@
               <strong class="text-rose-300 block mb-0.5">Pourquoi la prudence</strong>
               ${esc(s.simpleReason)}
             </div>
+            ${newsLine(s)}
             <div class="flex items-center justify-between bg-term-card p-2.5 rounded-xl border border-term-border text-xs">
               <span>Objectif moyen des analystes : <strong class="${pctClass(s.upside)}">${fmtPct(s.upside)}</strong>${s.analystCount ? ` (${s.analystCount} analystes)` : ""}</span>
               <button type="button" onclick="openDetailModal('${esc(s.id)}')" class="font-semibold text-sky-400 hover:text-sky-300 cursor-pointer">
@@ -791,6 +822,7 @@
             <div class="font-bold text-white flex items-center gap-2">
               <span>${esc(s.name)}</span>
               ${s.price < 50 ? `<span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">&lt; 50 €</span>` : ""}
+              ${(s.news || {}).alert ? `<span title="${esc(s.news.alertReason || "")}" class="text-[10px] px-2 py-0.5 rounded bg-rose-600/30 text-rose-200 border border-rose-500/50">⚠ actualité</span>` : ""}
               ${(s.dataWarnings || []).length ? `<span title="${esc(s.dataWarnings.join(" • "))}" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">donnée à vérifier</span>` : ""}
             </div>
             <div class="text-xs text-slate-400">${esc(s.sector)} • Code XTB : ${esc(s.xtbCode || s.ticker)}${s.verifiedInXTB ? " ✓" : ""}</div>
@@ -861,9 +893,15 @@
       document.getElementById("modal-catalysts").innerHTML = cats.length ? cats.map(c => `<li>✓ ${esc(c)}</li>`).join("") : `<li class="text-slate-500">Rien de particulier relevé.</li>`;
       document.getElementById("modal-risks").innerHTML = risks.length ? risks.map(r => `<li>! ${esc(r)}</li>`).join("") : `<li class="text-slate-500">Rien de particulier relevé.</li>`;
 
-      const press = stock.pressAndRumors || {};
-      document.getElementById("modal-press-headline").textContent = press.headline || "Aucune actualité marquante relevée";
-      document.getElementById("modal-press-details").textContent = press.details || "";
+      const news = stock.news || {};
+      const alertEl = document.getElementById("modal-news-alert");
+      alertEl.classList.toggle("hidden", !news.alert);
+      alertEl.textContent = news.alert ? `⚠ Écartée des classements aujourd'hui : ${news.alertReason || "mauvaise nouvelle grave"}` : "";
+      document.getElementById("modal-news-note").textContent = news.note
+        || (news.analyzed ? "Aucune synthèse d'actualité aujourd'hui." : "L'actualité n'est analysée que pour les valeurs proches des classements.");
+      document.getElementById("modal-news-sources").innerHTML = (news.sources || []).length
+        ? `<li class="text-slate-500">${news.sourcesCited ? "Sources citées :" : "Articles récents :"}</li>` + news.sources.map(sourceItem).join("")
+        : "";
 
       document.getElementById("detail-modal").classList.remove("hidden");
     }
@@ -1007,6 +1045,13 @@
       const macro = state.data.macroSummary || {};
       document.getElementById("macro-headline").textContent = macro.headline || "";
       document.getElementById("macro-summary").textContent = macro.summary || "";
+      document.getElementById("macro-zones").innerHTML = ["france", "europe", "monde"].filter(k => macro[k]).map(k => `
+        <div class="bg-term-card border border-term-border rounded-xl p-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1">${{ france: "France", europe: "Europe", monde: "Monde" }[k]}</div>
+          <p class="text-xs text-slate-300 leading-relaxed">${esc(macro[k])}</p>
+        </div>`).join("");
+      document.getElementById("macro-sources").innerHTML = (macro.sources || []).length
+        ? `<div class="text-slate-500">Sources :</div><ul class="space-y-0.5">${macro.sources.slice(0, 8).map(sourceItem).join("")}</ul>` : "";
 
       renderBudgetButtons();
       renderHorizonTabs();
