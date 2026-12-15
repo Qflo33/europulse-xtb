@@ -52,7 +52,8 @@ XTB_EUROPEAN_UNIVERSE = [
     {"id": "engi", "ticker": "ENGI.PA", "name": "Engie", "country": "FR", "sector": "Électricité, Gaz & Renouvelables"},
     {"id": "san", "ticker": "SAN.MC", "name": "Banco Santander", "country": "ES", "sector": "Banque (Espagne & Amérique latine)"},
     {"id": "ora", "ticker": "ORA.PA", "name": "Orange", "country": "FR", "sector": "Télécoms (France & Afrique)"},
-    {"id": "stla", "ticker": "STLAP.PA", "name": "Stellantis N.V.", "country": "NL", "sector": "Automobile (Peugeot, Fiat, Jeep)"},
+    # Données lues sur la cotation de Milan (bien mieux couverte par les analystes chez Yahoo) ; achat via la ligne de Paris
+    {"id": "stla", "ticker": "STLAM.MI", "xtbCode": "STLAP.FR", "name": "Stellantis N.V.", "country": "NL", "sector": "Automobile (Peugeot, Fiat, Jeep)"},
     {"id": "tep", "ticker": "TEP.PA", "name": "Teleperformance", "country": "FR", "sector": "Centres d'appels & Service client"},
     {"id": "ker", "ticker": "KER.PA", "name": "Kering", "country": "FR", "sector": "Luxe (Gucci, Saint Laurent)"},
     {"id": "ai", "ticker": "AI.PA", "name": "Air Liquide", "country": "FR", "sector": "Gaz industriels & Hydrogène"},
@@ -114,20 +115,33 @@ def read_ratings_breakdown(tk: "yf.Ticker") -> Optional[Dict[str, int]]:
         return None
 
 
-def dividend_yield_pct(info: Dict[str, Any], price: float) -> Optional[float]:
+def dividend_yield_pct(info: Dict[str, Any], price: float, warnings: List[str]) -> Optional[float]:
     """
-    Rendement en %. On part du dividende annuel en € (dividendRate) divisé par le cours :
-    c'est sans ambiguïté, alors que 'dividendYield' a changé d'unité chez Yahoo en 2025.
+    Rendement en %. On confronte trois mesures publiées par Yahoo :
+    - dividende annuel prévu (dividendRate) / cours ;
+    - dividendYield (exprimé en % depuis 2025) ;
+    - dividendes versés sur 12 mois (trailingAnnualDividendRate) / cours.
+    On retient la plus prudente (la plus basse) et on signale les écarts importants.
     """
+    candidates = []
     rate = num(info.get("dividendRate"))
-    if rate is not None and rate > 0 and price > 0:
-        y = rate / price * 100.0
-    else:
-        raw = num(info.get("dividendYield"))  # désormais déjà exprimé en %
-        y = raw if raw is not None and raw > 0 else None
-    if y is None or y > 20:  # au-delà de 20 %, la donnée est presque sûrement fausse
+    if rate and rate > 0 and price > 0:
+        candidates.append(rate / price * 100.0)
+    raw = num(info.get("dividendYield"))
+    if raw and raw > 0:
+        candidates.append(raw)
+    trailing = num(info.get("trailingAnnualDividendRate"))
+    if trailing and trailing > 0 and price > 0:
+        candidates.append(trailing / price * 100.0)
+    candidates = [c for c in candidates if c <= 20]  # au-delà, donnée presque sûrement fausse
+    if not candidates:
         return None
-    return round(y, 2)
+    low, high = min(candidates), max(candidates)
+    if high > low * 1.3:
+        warnings.append(f"Rendement du dividende incertain ({low:.1f} % à {high:.1f} % selon la mesure)".replace(".", ","))
+    elif low > 9:
+        warnings.append(f"Rendement du dividende très élevé ({low:.1f} %) : à vérifier".replace(".", ","))
+    return round(low, 2)
 
 
 def fetch_stock_market_data(meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -209,7 +223,7 @@ def fetch_stock_market_data(meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         r2 = lambda x: round(x, 2) if x is not None else None
         return {
             **meta,
-            "xtbCode": xtb_code(symbol),
+            "xtbCode": meta.get("xtbCode") or xtb_code(symbol),
             "category": categories,
             "currency": currency or "EUR",
             "price": round(price, 2),
@@ -229,7 +243,7 @@ def fetch_stock_market_data(meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             "recommendationMean": r2(reco_mean),
             "ratingsBreakdown": read_ratings_breakdown(tk),
             "analystSource": "Consensus publié par Yahoo Finance",
-            "dividendYieldPct": dividend_yield_pct(info, price),
+            "dividendYieldPct": dividend_yield_pct(info, price, warnings),
             "isSuspect": suspect,
             "dataWarnings": warnings,
             "history6M": history_6m,
