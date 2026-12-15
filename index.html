@@ -49,7 +49,7 @@
 
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none px-2 sm:px-0"></div>
 
-  <header class="sticky top-0 z-30 bg-term-panel/95 backdrop-blur border-b border-term-border">
+  <header class="md:sticky md:top-0 z-30 bg-term-panel/95 backdrop-blur border-b border-term-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shrink-0 shadow-lg">
@@ -120,6 +120,26 @@
           <p class="text-slate-300">L'écart entre le cours et le prix moyen visé par les analystes dans 12 mois. C'est une opinion, souvent trop optimiste, pas une promesse.</p>
         </div>
         <div class="bg-term-bg/80 p-3 rounded-xl border border-term-border">
+          <div class="font-bold text-white mb-1">Moyennes 20 et 50 séances</div>
+          <p class="text-slate-300">Le cours moyen des 20 (environ un mois) ou 50 dernières séances. Un cours au-dessus de ses moyennes, avec la courte au-dessus de la longue, indique une tendance haussière.</p>
+        </div>
+        <div class="bg-term-bg/80 p-3 rounded-xl border border-term-border">
+          <div class="font-bold text-white mb-1">RSI 14</div>
+          <p class="text-slate-300">Mesure de 0 à 100 de la vitesse des hausses et des baisses récentes. Entre 50 et 70 : élan sain. Au-dessus de 70 : hausse très rapide, souvent suivie d'une pause. Sous 30 : baisse très rapide.</p>
+        </div>
+        <div class="bg-term-bg/80 p-3 rounded-xl border border-term-border">
+          <div class="font-bold text-white mb-1">Force relative</div>
+          <p class="text-slate-300">L'écart, en points, entre la progression de l'action et celle de l'Euro Stoxx 50 sur la même période. Positif : l'action fait mieux que le marché.</p>
+        </div>
+        <div class="bg-term-bg/80 p-3 rounded-xl border border-term-border">
+          <div class="font-bold text-white mb-1">Niveau d'invalidation</div>
+          <p class="text-slate-300">Le cours en dessous duquel la tendance serait cassée (cours moins 2 fois la variation quotidienne moyenne). Le fixer avant d'acheter évite de laisser filer une perte.</p>
+        </div>
+        <div class="bg-term-bg/80 p-3 rounded-xl border border-term-border">
+          <div class="font-bold text-white mb-1">Bilan des signaux</div>
+          <p class="text-slate-300">Le suivi, avec des règles fixées à l'avance, de chaque signal du site comparé à l'Euro Stoxx 50. Il faut au moins 30 signaux clos avant d'en tirer une conclusion.</p>
+        </div>
+        <div class="bg-term-bg/80 p-3 rounded-xl border border-term-border">
           <div class="font-bold text-amber-300 mb-1">Attention : Action ≠ CFD</div>
           <p class="text-slate-300">Sur XTB, choisissez toujours "Action (Stocks)" et jamais "CFD" (risque de perte rapide).</p>
         </div>
@@ -135,8 +155,8 @@
     <!-- Barre de simulation budget -->
     <section class="bg-term-panel border border-term-border rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
-        <h2 class="text-sm sm:text-base font-bold text-white">Traduisez les objectifs des analystes en euros</h2>
-        <p class="text-xs text-slate-400 mt-0.5">Choisissez un montant test pour voir ce qu'il deviendrait si le cours atteignait les objectifs des analystes à 12 mois. Ce n'est pas une garantie.</p>
+        <h2 id="budget-title" class="text-sm sm:text-base font-bold text-white">Traduisez les objectifs des analystes en euros</h2>
+        <p id="budget-sub" class="text-xs text-slate-400 mt-0.5"></p>
       </div>
       <div class="flex items-center gap-2 flex-wrap" id="budget-buttons"></div>
     </section>
@@ -193,15 +213,16 @@
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[720px]">
+        <table class="w-full text-left border-collapse sm:min-w-[720px]">
           <thead>
             <tr class="border-b border-term-border bg-term-card/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <th class="py-3 px-4">Entreprise</th>
-              <th id="th-col2" class="py-3 px-4">Profil de risque</th>
+              <th class="py-3 px-4 hidden md:table-cell">3 mois</th>
+              <th id="th-col2" class="py-3 px-4 hidden sm:table-cell">Profil de risque</th>
               <th class="py-3 px-4 text-right">Prix actuel</th>
               <th id="th-col4" class="py-3 px-4 text-right">Objectif analystes (12 mois)</th>
-              <th id="th-col5" class="py-3 px-4 text-right">Dividende / an</th>
-              <th class="py-3 px-4 text-right">Détails</th>
+              <th id="th-col5" class="py-3 px-4 text-right hidden sm:table-cell">Dividende / an</th>
+              <th class="py-3 px-4 text-right hidden sm:table-cell">Détails</th>
             </tr>
           </thead>
           <tbody id="stocks-tbody" class="divide-y divide-term-border/60 text-xs sm:text-sm"></tbody>
@@ -219,8 +240,8 @@
   </main>
 
   <!-- Modale Fiche Détaillée & Mode d'emploi XTB -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" onclick="closeDetailModal()">
-    <div class="max-w-3xl mx-auto bg-term-panel border border-term-border rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-0 sm:p-6 overflow-y-auto" onclick="closeDetailModal()">
+    <div class="max-w-3xl mx-auto bg-term-panel border border-term-border sm:rounded-2xl min-h-full sm:min-h-0 overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
       <div class="px-5 py-4 border-b border-term-border flex items-start justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
@@ -238,6 +259,12 @@
           <div class="text-xs font-bold uppercase tracking-wider text-white mb-1">L'essentiel à retenir :</div>
           <p id="modal-reason" class="text-sm text-slate-100 leading-relaxed">--</p>
           <p id="modal-advice" class="text-xs text-slate-300 mt-2">--</p>
+        </div>
+
+        <!-- Graphique de cours -->
+        <div class="bg-term-card border border-term-border rounded-2xl p-4 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Cours sur 6 mois</div>
+          <div id="modal-chart"></div>
         </div>
 
         <!-- Lecture court terme -->
@@ -487,6 +514,12 @@
           <span class="block text-xs text-slate-400">${h.sub}</span>
         </button>`).join("");
       const h = HORIZONS[state.horizon];
+      document.getElementById("budget-title").textContent = state.horizon === "ct"
+        ? "Mesurez votre risque en euros avant d'acheter"
+        : "Traduisez les objectifs des analystes en euros";
+      document.getElementById("budget-sub").textContent = state.horizon === "ct"
+        ? "Choisissez un montant test pour voir ce qu'il vaudrait si le cours retombait au niveau d'invalidation. C'est la perte à accepter d'avance ; un écart d'ouverture peut la dépasser."
+        : "Choisissez un montant test pour voir ce qu'il deviendrait si le cours atteignait les objectifs des analystes à 12 mois. Ce n'est pas une garantie.";
       document.getElementById("buy-title").textContent = h.buyTitle;
       document.getElementById("buy-sub").textContent = h.buySub;
       document.getElementById("avoid-title").textContent = h.avoidTitle;
@@ -566,6 +599,64 @@
       if (!iso) return "";
       const [y, m, d] = String(iso).split("-");
       return d && m && y ? `${d}/${m}/${y}` : esc(iso);
+    }
+
+    function movingAverage(arr, n) {
+      return arr.map((_, i) => i + 1 < n ? null : arr.slice(i + 1 - n, i + 1).reduce((a, b) => a + b, 0) / n);
+    }
+
+    // Graphique de cours en SVG (sans bibliothèque) : cours, moyennes 20/50, niveaux horizontaux
+    function priceChart(stock, opts = {}) {
+      const closes = stock.spark || [];
+      if (closes.length < 10) return `<p class="text-xs text-slate-500">Courbe disponible à la prochaine mise à jour du robot.</p>`;
+      const W = opts.width || 640, H = opts.height || 200, padL = 8, padR = 64, padT = 10, padB = 18;
+      const show = Math.min(closes.length, opts.points || closes.length);
+      const ma20 = movingAverage(closes, 20).slice(-show), ma50 = movingAverage(closes, 50).slice(-show);
+      const data = closes.slice(-show);
+      const levels = (opts.levels || []).filter(l => l.value);
+      let lo = Math.min(...data), hi = Math.max(...data);
+      const off = [];
+      levels.forEach(l => {
+        if (l.value >= lo * 0.85 && l.value <= hi * 1.15) { lo = Math.min(lo, l.value); hi = Math.max(hi, l.value); }
+        else off.push(l);
+      });
+      const span = (hi - lo) || hi * 0.01;
+      lo -= span * 0.05; hi += span * 0.05;
+      const x = i => padL + (i / (show - 1)) * (W - padL - padR);
+      const y = v => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+      const path = arr => arr.map((v, i) => v === null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean).join(" L");
+      const up = data[data.length - 1] >= data[0];
+      const color = up ? "#34d399" : "#fb7185";
+      const lvl = levels.filter(l => !off.includes(l)).map(l => `
+        <line x1="${padL}" x2="${W - padR}" y1="${y(l.value).toFixed(1)}" y2="${y(l.value).toFixed(1)}" stroke="${l.color}" stroke-dasharray="4 4" stroke-width="1"/>
+        <text x="${W - padR + 4}" y="${(y(l.value) + 3).toFixed(1)}" fill="${l.color}" font-size="10">${esc(l.label)}</text>`).join("");
+      const last = data[data.length - 1];
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Cours de ${esc(stock.name)} sur ${show} séances">
+          <path d="M${path(ma50)}" fill="none" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <path d="M${path(ma20)}" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+          <path d="M${path(data)}" fill="none" stroke="${color}" stroke-width="2"/>
+          ${lvl}
+          <circle cx="${x(show - 1).toFixed(1)}" cy="${y(last).toFixed(1)}" r="3" fill="${color}"/>
+          <text x="${W - padR + 4}" y="${(y(last) + 3).toFixed(1)}" fill="#e6edf7" font-size="10" font-weight="700">${formatEur(last)}</text>
+          <text x="${padL}" y="${H - 4}" fill="#7c8ba6" font-size="10">${closes.length === show ? fmtDate(stock.sparkStart || "") : ""}</text>
+          <text x="${W - padR}" y="${H - 4}" fill="#7c8ba6" font-size="10" text-anchor="end">${fmtDate(stock.sparkEnd || "")}</text>
+        </svg>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-400 mt-1">
+          <span><span style="color:${color}">━</span> cours</span>
+          <span><span style="color:#38bdf8">━</span> moyenne 20 séances</span>
+          <span><span style="color:#a78bfa">┅</span> moyenne 50 séances</span>
+          ${levels.map(l => `<span><span style="color:${l.color}">┅</span> ${esc(l.label)}${off.includes(l) ? ` (${formatEur(l.value)}, hors graphique)` : ""}</span>`).join("")}
+        </div>`;
+    }
+
+    function sparkline(stock) {
+      const d = (stock.spark || []).slice(-60);
+      if (d.length < 5) return "";
+      const lo = Math.min(...d), hi = Math.max(...d), W = 90, H = 26;
+      const pts = d.map((v, i) => `${(i / (d.length - 1) * W).toFixed(1)},${(H - 2 - (v - lo) / ((hi - lo) || 1) * (H - 4)).toFixed(1)}`).join(" ");
+      const color = d[d.length - 1] >= d[0] ? "#34d399" : "#fb7185";
+      return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5"/></svg>`;
     }
 
     function safeLink(url) {
@@ -828,18 +919,19 @@
             <div class="text-xs text-slate-400">${esc(s.sector)} • Code XTB : ${esc(s.xtbCode || s.ticker)}${s.verifiedInXTB ? " ✓" : ""}</div>
             <div class="flex flex-wrap gap-1 mt-1">${(s.groupLabels || []).map(g => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20">${esc(g)}</span>`).join("")}</div>
           </td>
-          <td class="py-3.5 px-4">${ct ? trendBadge(s) : (s.riskLevel ? `<span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">${esc(s.riskLevel)}</span>` : `<span class="text-xs text-slate-500">N/C</span>`)}</td>
+          <td class="py-3.5 px-4 hidden md:table-cell">${sparkline(s)}</td>
+          <td class="py-3.5 px-4 hidden sm:table-cell">${ct ? trendBadge(s) : (s.riskLevel ? `<span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">${esc(s.riskLevel)}</span>` : `<span class="text-xs text-slate-500">N/C</span>`)}</td>
           <td class="py-3.5 px-4 text-right font-bold text-white">${formatEur(s.price)}</td>
           ${ct
             ? `<td class="py-3.5 px-4 text-right font-bold ${pctClass(s.perf20)}">${fmtPct(s.perf20, 1)}<span class="block text-[10px] font-normal text-slate-500">${s.rs20 === null || s.rs20 === undefined ? "" : `${s.rs20 >= 0 ? "+" : ""}${String(s.rs20).replace(".", ",")} pts vs indice`}</span></td>
-               <td class="py-3.5 px-4 text-right text-slate-300">${fmtRsi(s)}</td>`
+               <td class="py-3.5 px-4 text-right text-slate-300 hidden sm:table-cell">${fmtRsi(s)}</td>`
             : `<td class="py-3.5 px-4 text-right font-bold ${pctClass(s.upside)}">${fmtPct(s.upside)}${s.analystCount ? `<span class="block text-[10px] font-normal text-slate-500">${s.analystCount} analystes${s.targetRevision30d !== null && s.targetRevision30d !== undefined ? ` • objectif ${fmtPct(s.targetRevision30d, 1)} en ${s.targetRevisionDays} j` : ""}</span>` : ""}</td>
-               <td class="py-3.5 px-4 text-right text-slate-300">${fmtDividend(s)}</td>`}
-          <td class="py-3.5 px-4 text-right">
+               <td class="py-3.5 px-4 text-right text-slate-300 hidden sm:table-cell">${fmtDividend(s)}</td>`}
+          <td class="py-3.5 px-4 text-right hidden sm:table-cell">
             <button type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600 text-xs font-semibold text-white">Voir</button>
           </td>
         </tr>
-      `).join("") : `<tr><td colspan="6" class="py-6 text-center text-slate-400 text-xs">Aucune donnée chargée.</td></tr>`;
+      `).join("") : `<tr><td colspan="7" class="py-6 text-center text-slate-400 text-xs">Aucune donnée chargée.</td></tr>`;
     }
 
     function openDetailModal(id) {
@@ -872,6 +964,10 @@
       (stock.dataWarnings || []).forEach(w => parts.push(`⚠ ${w}.`));
       document.getElementById("modal-advice").textContent = parts.join(" ");
 
+      document.getElementById("modal-chart").innerHTML = priceChart(stock, { levels: [
+        { value: stock.ctStop, label: "invalidation", color: "#fb923c" },
+        { value: stock.targetPrice, label: "objectif analystes", color: "#facc15" },
+      ] });
       document.getElementById("modal-ct-reason").textContent = stock.shortTermReason || "Pas de signal court terme net aujourd'hui.";
       const cell = (label, value) => `<div class="bg-term-bg p-2 rounded-lg border border-term-border"><span class="text-slate-400 block">${label}</span><strong class="text-white">${value}</strong></div>`;
       document.getElementById("modal-ct-grid").innerHTML = [

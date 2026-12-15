@@ -358,6 +358,10 @@ def fetch_stock_market_data(meta: Dict[str, Any], hist=None) -> Optional[Dict[st
             "dataWarnings": warnings,
             "history6M": history_6m,
             "rawHeadlines": [],
+            # Cours quotidiens (6 mois) pour les graphiques du site
+            "spark": [float(f"{float(v):.4g}") for v in closes.tail(130)],
+            "sparkStart": closes.index[-min(len(closes), 130)].date().isoformat(),
+            "sparkEnd": closes.index[-1].date().isoformat(),
             "mm20": r2(tech["mm20"]), "mm50": r2(tech["mm50"]), "rsi14": r1(tech["rsi14"]),
             "atr14": r2(tech["atr14"]), "perf5": r1(tech["perf5"]), "perf20": r1(tech["perf20"]),
             "perf60": r1(tech["perf60"]), "dailyValueMEUR": r1(tech["dailyValueMEUR"]),
