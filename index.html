@@ -141,11 +141,14 @@
       <div class="flex items-center gap-2 flex-wrap" id="budget-buttons"></div>
     </section>
 
+    <!-- Choix de la vue -->
+    <section class="flex flex-wrap items-center gap-2" id="view-tabs"></section>
+
     <!-- Top 3 à Acheter & Top 3 à Vendre -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl bg-gradient-to-b from-emerald-950/35 to-term-panel border border-emerald-500/35 p-4 sm:p-5 space-y-4">
         <div class="border-b border-emerald-500/20 pb-3">
-          <h3 class="text-base sm:text-lg font-bold text-emerald-300">Les 3 mieux notées par les analystes</h3>
+          <h3 class="text-base sm:text-lg font-bold text-emerald-300">Les 3 mieux notées par les analystes <span id="top-view-label" class="text-slate-400 font-semibold text-sm"></span></h3>
           <p class="text-xs text-slate-400">Plus fort potentiel moyen, avec au moins 5 analystes et un consensus à l'achat (potentiel réduit si moins de 10 analystes)</p>
         </div>
         <div id="top3-buy-grid" class="space-y-3.5"></div>
@@ -153,7 +156,7 @@
 
       <div class="rounded-2xl bg-gradient-to-b from-rose-950/35 to-term-panel border border-rose-500/35 p-4 sm:p-5 space-y-4">
         <div class="border-b border-rose-500/20 pb-3">
-          <h3 class="text-base sm:text-lg font-bold text-rose-300">À surveiller</h3>
+          <h3 class="text-base sm:text-lg font-bold text-rose-300">À surveiller <span id="avoid-view-label" class="text-slate-400 font-semibold text-sm"></span></h3>
           <p class="text-xs text-slate-400">Cours au-dessus de l'objectif moyen des analystes, ou consensus « conserver » ou plus prudent</p>
         </div>
         <div id="top3-sell-grid" class="space-y-3.5"></div>
@@ -176,16 +179,13 @@
     <section class="bg-term-panel border border-term-border rounded-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-term-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">Toutes les actions européennes suivies</h2>
-          <p class="text-xs text-slate-400">Cliquez sur une ligne pour voir le mode d'emploi XTB en 30 secondes et les scénarios en euros</p>
+          <h2 class="text-sm sm:text-base font-bold text-white">Actions suivies <span id="table-view-label" class="text-slate-400 font-semibold"></span></h2>
+          <p class="text-xs text-slate-400">Triées par potentiel pondéré (les valeurs sans consensus fiable en dernier). Cliquez sur une ligne pour le détail.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="setCategoryFilter('under50')" id="cat-under50" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer">
-            Actions &lt; 50 €
-          </button>
-          <button type="button" onclick="setCategoryFilter('all')" id="cat-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-term-card text-slate-300 border border-term-border cursor-pointer">
-            Tout afficher
-          </button>
+          <input id="table-search" type="search" placeholder="Rechercher (nom ou code)…" oninput="state.search=this.value; renderTable()"
+            class="bg-term-card border border-term-border rounded-xl px-3 py-1.5 text-xs text-white w-56" />
+          <span id="table-count" class="text-xs text-slate-400"></span>
         </div>
       </div>
 
@@ -364,7 +364,8 @@
     let state = {
       data: FALLBACK_DATA,
       budget: 100,
-      category: "under50",
+      view: "under50",
+      search: "",
       selectedStockId: null,
       portfolio: []
     };
@@ -420,9 +421,28 @@
       renderAll();
     }
 
-    function setCategoryFilter(cat) {
-      state.category = cat;
+    const VIEWS = {
+      under50: { label: "Moins de 50 €", test: s => s.price < 50 },
+      cac40: { label: "CAC 40", test: s => (s.groups || []).includes("CAC40") },
+      estoxx50: { label: "Grandes valeurs zone euro (Euro Stoxx 50)", test: s => (s.groups || []).includes("ESTOXX50") },
+      all: { label: "Toutes", test: s => true },
+    };
+
+    function setView(v) {
+      state.view = v;
       renderAll();
+    }
+
+    function renderViewTabs() {
+      const stocks = state.data.stocks || [];
+      document.getElementById("view-tabs").innerHTML = `<span class="text-xs text-slate-400 mr-1">Afficher :</span>` +
+        Object.entries(VIEWS).map(([key, v]) => `
+          <button type="button" onclick="setView('${key}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${state.view === key ? "bg-emerald-600 text-white" : "bg-term-card text-slate-300 border border-term-border"}">
+            ${v.label} <span class="opacity-70">(${stocks.filter(v.test).length})</span>
+          </button>`).join("");
+      const lbl = `— ${VIEWS[state.view].label}`;
+      ["top-view-label", "avoid-view-label", "table-view-label"].forEach(id => document.getElementById(id).textContent = lbl);
     }
 
     function renderBudgetButtons() {
@@ -466,8 +486,9 @@
 
     function renderTop3() {
       const stocks = state.data.stocks || [];
-      const buys = stocks.filter(s => s.signalType === "buy").sort((a, b) => (a.topRank || 99) - (b.topRank || 99));
-      const sells = stocks.filter(s => s.signalType === "sell").sort((a, b) => (a.topRank || 99) - (b.topRank || 99));
+      const rankOf = (s, type) => { const r = (s.ranks || {})[state.view]; return r && r.type === type ? r.rank : null; };
+      const buys = stocks.filter(s => rankOf(s, "buy")).sort((a, b) => rankOf(a, "buy") - rankOf(b, "buy"));
+      const sells = stocks.filter(s => rankOf(s, "sell")).sort((a, b) => rankOf(a, "sell") - rankOf(b, "sell"));
 
       document.getElementById("top3-buy-grid").innerHTML = buys.length ? buys.map((s, i) => {
         const shares = state.budget / s.price;
@@ -546,14 +567,12 @@
     }
 
     function renderTable() {
-      const stocks = (state.data.stocks || []).filter(s => state.category === "all" || s.price < 50);
-      document.getElementById("cat-under50").className = state.category === "under50"
-        ? "px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer"
-        : "px-3 py-1.5 rounded-xl text-xs font-bold bg-term-card text-slate-300 border border-term-border cursor-pointer";
-      document.getElementById("cat-all").className = state.category === "all"
-        ? "px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer"
-        : "px-3 py-1.5 rounded-xl text-xs font-bold bg-term-card text-slate-300 border border-term-border cursor-pointer";
-
+      const q = (state.search || "").trim().toLowerCase();
+      const stocks = (state.data.stocks || [])
+        .filter(VIEWS[state.view].test)
+        .filter(s => !q || `${s.name} ${s.xtbCode || ""} ${s.ticker} ${s.sector}`.toLowerCase().includes(q))
+        .sort((a, b) => (b.analystScore ?? -999) - (a.analystScore ?? -999) || (b.upside ?? -999) - (a.upside ?? -999));
+      document.getElementById("table-count").textContent = `${stocks.length} action(s)`;
       document.getElementById("stocks-tbody").innerHTML = stocks.length ? stocks.map(s => `
         <tr onclick="openDetailModal('${esc(s.id)}')" class="hover:bg-term-cardHover transition cursor-pointer">
           <td class="py-3.5 px-4">
@@ -562,7 +581,8 @@
               ${s.price < 50 ? `<span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">&lt; 50 €</span>` : ""}
               ${(s.dataWarnings || []).length ? `<span title="${esc(s.dataWarnings.join(" • "))}" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">donnée à vérifier</span>` : ""}
             </div>
-            <div class="text-xs text-slate-400">${esc(s.sector)} • Code XTB : ${esc(s.xtbCode || s.ticker)}</div>
+            <div class="text-xs text-slate-400">${esc(s.sector)} • Code XTB : ${esc(s.xtbCode || s.ticker)}${s.verifiedInXTB ? " ✓" : ""}</div>
+            <div class="flex flex-wrap gap-1 mt-1">${(s.groupLabels || []).map(g => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20">${esc(g)}</span>`).join("")}</div>
           </td>
           <td class="py-3.5 px-4">${s.riskLevel ? `<span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">${esc(s.riskLevel)}</span>` : `<span class="text-xs text-slate-500">N/C</span>`}</td>
           <td class="py-3.5 px-4 text-right font-bold text-white">${formatEur(s.price)}</td>
@@ -600,6 +620,7 @@
       const parts = [];
       if (rb) parts.push(`Avis des analystes ce mois-ci : ${rb.buy} achat, ${rb.hold} conserver, ${rb.sell} vente.`);
       if (stock.analystSource) parts.push(`Source : ${stock.analystSource}.`);
+      parts.push(`PEA : ${stock.peaEligible === "oui" ? "siège dans l'UE (éligible en principe)" : "à vérifier"} • Fractions sur XTB : ${stock.fractionalXTB === "oui" ? "oui" : stock.fractionalXTB === "non" ? "non" : "à vérifier"}${stock.verifiedInXTB ? " • vérifié dans l'app" : " • code non encore vérifié dans l'app"}.`);
       (stock.dataWarnings || []).forEach(w => parts.push(`⚠ ${w}.`));
       document.getElementById("modal-advice").textContent = parts.join(" ");
 
@@ -753,12 +774,13 @@
     }
 
     function renderAll() {
-      document.getElementById("meta-updated-badge").textContent = `MAJ : ${state.data.updatedAt || "--"}`;
+      document.getElementById("meta-updated-badge").textContent = `MAJ : ${state.data.updatedAt || "--"} • ${(state.data.stocks || []).length} actions`;
       const macro = state.data.macroSummary || {};
       document.getElementById("macro-headline").textContent = macro.headline || "";
       document.getElementById("macro-summary").textContent = macro.summary || "";
 
       renderBudgetButtons();
+      renderViewTabs();
       renderTop3();
       renderTable();
 

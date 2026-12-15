@@ -1,0 +1,146 @@
+yahoo,code_xtb,nom,pays,secteur,groupes,eligible_pea,fractionnable_xtb,verifie_dans_xtb
+AC.PA,AC.FR,Accor,FR,Hôtellerie,CAC40,oui,a_verifier,non
+AI.PA,AI.FR,Air Liquide,FR,Gaz industriels,CAC40|ESTOXX50,oui,a_verifier,non
+AIR.PA,AIR.FR,Airbus,NL,Aéronautique,CAC40|ESTOXX50,oui,a_verifier,non
+MT.AS,MT.NL,ArcelorMittal,LU,Acier,CAC40,oui,a_verifier,non
+CS.PA,CS.FR,AXA,FR,Assurance,CAC40|ESTOXX50,oui,a_verifier,non
+BNP.PA,BNP.FR,BNP Paribas,FR,Banque,CAC40|ESTOXX50,oui,a_verifier,non
+EN.PA,EN.FR,Bouygues,FR,"Construction, télécoms & médias",CAC40,oui,a_verifier,non
+BVI.PA,BVI.FR,Bureau Veritas,FR,Tests & certification,CAC40,oui,a_verifier,non
+CAP.PA,CAP.FR,Capgemini,FR,Services informatiques,CAC40,oui,a_verifier,non
+CA.PA,CA.FR,Carrefour,FR,Distribution,CAC40,oui,a_verifier,non
+ACA.PA,ACA.FR,Crédit Agricole S.A.,FR,Banque,CAC40,oui,a_verifier,non
+BN.PA,BN.FR,Danone,FR,Alimentation,CAC40|ESTOXX50,oui,a_verifier,non
+DSY.PA,DSY.FR,Dassault Systèmes,FR,Logiciels,CAC40,oui,a_verifier,non
+FGR.PA,FGR.FR,Eiffage,FR,Construction & concessions,CAC40,oui,a_verifier,non
+ENGI.PA,ENGI.FR,Engie,FR,Électricité & gaz,CAC40|ESTOXX50,oui,a_verifier,non
+EL.PA,EL.FR,EssilorLuxottica,FR,Optique,CAC40|ESTOXX50,oui,a_verifier,non
+ERF.PA,ERF.FR,Eurofins Scientific,LU,Laboratoires d'analyse,CAC40,oui,a_verifier,non
+ENX.PA,ENX.FR,Euronext,NL,Bourses & marchés,CAC40,oui,a_verifier,non
+RMS.PA,RMS.FR,Hermès,FR,Luxe,CAC40|ESTOXX50,oui,a_verifier,non
+KER.PA,KER.FR,Kering,FR,Luxe,CAC40,oui,a_verifier,non
+OR.PA,OR.FR,L'Oréal,FR,Cosmétiques,CAC40|ESTOXX50,oui,a_verifier,non
+LR.PA,LR.FR,Legrand,FR,Équipements électriques,CAC40,oui,a_verifier,non
+MC.PA,MC.FR,LVMH,FR,Luxe,CAC40|ESTOXX50,oui,a_verifier,non
+ML.PA,ML.FR,Michelin,FR,Pneumatiques,CAC40,oui,a_verifier,non
+ORA.PA,ORA.FR,Orange,FR,Télécoms,CAC40,oui,a_verifier,non
+RI.PA,RI.FR,Pernod Ricard,FR,Vins & spiritueux,CAC40,oui,a_verifier,non
+PUB.PA,PUB.FR,Publicis Groupe,FR,Publicité & communication,CAC40,oui,a_verifier,non
+RNO.PA,RNO.FR,Renault,FR,Automobile,CAC40,oui,a_verifier,non
+SAF.PA,SAF.FR,Safran,FR,Aéronautique & défense,CAC40|ESTOXX50,oui,a_verifier,non
+SGO.PA,SGO.FR,Saint-Gobain,FR,Matériaux de construction,CAC40|ESTOXX50,oui,a_verifier,non
+SAN.PA,SAN.FR,Sanofi,FR,Santé & pharmacie,CAC40|ESTOXX50,oui,a_verifier,non
+SU.PA,SU.FR,Schneider Electric,FR,Électrification & automatismes,CAC40|ESTOXX50,oui,a_verifier,non
+GLE.PA,GLE.FR,Société Générale,FR,Banque,CAC40,oui,a_verifier,non
+STLAM.MI,STLAP.FR,Stellantis,NL,Automobile,CAC40,oui,a_verifier,non
+STMPA.PA,STMPA.FR,STMicroelectronics,NL,Semi-conducteurs,CAC40,oui,a_verifier,non
+HO.PA,HO.FR,Thales,FR,Défense & électronique,CAC40,oui,a_verifier,non
+TTE.PA,TTE.FR,TotalEnergies,FR,Énergie,CAC40|ESTOXX50,oui,a_verifier,non
+URW.PA,URW.FR,Unibail-Rodamco-Westfield,FR,Immobilier commercial,CAC40,oui,a_verifier,non
+VIE.PA,VIE.FR,Veolia Environnement,FR,"Eau, déchets & énergie",CAC40,oui,a_verifier,non
+DG.PA,DG.FR,Vinci,FR,Construction & concessions,CAC40|ESTOXX50,oui,a_verifier,non
+ABI.BR,ABI.BE,AB InBev,BE,Brasserie,ESTOXX50,oui,a_verifier,non
+ADS.DE,ADS.DE,Adidas,DE,Articles de sport,ESTOXX50,oui,a_verifier,non
+ADYEN.AS,ADYEN.NL,Adyen,NL,Paiements,ESTOXX50,oui,a_verifier,non
+AD.AS,AD.NL,Ahold Delhaize,NL,Distribution,ESTOXX50,oui,a_verifier,non
+ALV.DE,ALV.DE,Allianz,DE,Assurance,ESTOXX50,oui,a_verifier,non
+ARGX.BR,ARGX.BE,argenx,NL,Biotechnologie,ESTOXX50,oui,a_verifier,non
+ASML.AS,ASML.NL,ASML,NL,Machines pour puces,ESTOXX50,oui,a_verifier,non
+SAN.MC,SAN.ES,Banco Santander,ES,Banque,ESTOXX50,oui,a_verifier,non
+BAS.DE,BAS.DE,BASF,DE,Chimie,ESTOXX50,oui,a_verifier,non
+BAYN.DE,BAYN.DE,Bayer,DE,Santé & agrochimie,ESTOXX50,oui,a_verifier,non
+BBVA.MC,BBVA.ES,BBVA,ES,Banque,ESTOXX50,oui,a_verifier,non
+BMW.DE,BMW.DE,BMW,DE,Automobile,ESTOXX50,oui,a_verifier,non
+DBK.DE,DBK.DE,Deutsche Bank,DE,Banque,ESTOXX50,oui,a_verifier,non
+DB1.DE,DB1.DE,Deutsche Börse,DE,Bourses & marchés,ESTOXX50,oui,a_verifier,non
+DTE.DE,DTE.DE,Deutsche Telekom,DE,Télécoms,ESTOXX50,oui,a_verifier,non
+DHL.DE,DHL.DE,DHL Group,DE,Logistique,ESTOXX50,oui,a_verifier,non
+ENEL.MI,ENEL.IT,Enel,IT,Électricité,ESTOXX50,oui,a_verifier,non
+ENI.MI,ENI.IT,Eni,IT,Énergie,ESTOXX50,oui,a_verifier,non
+RACE.MI,RACE.IT,Ferrari,NL,Automobile de luxe,ESTOXX50,oui,a_verifier,non
+IBE.MC,IBE.ES,Iberdrola,ES,Électricité,ESTOXX50,oui,a_verifier,non
+ITX.MC,ITX.ES,Inditex,ES,Habillement,ESTOXX50,oui,a_verifier,non
+IFX.DE,IFX.DE,Infineon,DE,Semi-conducteurs,ESTOXX50,oui,a_verifier,non
+INGA.AS,INGA.NL,ING Group,NL,Banque,ESTOXX50,oui,a_verifier,non
+ISP.MI,ISP.IT,Intesa Sanpaolo,IT,Banque,ESTOXX50,oui,a_verifier,non
+MBG.DE,MBG.DE,Mercedes-Benz Group,DE,Automobile,ESTOXX50,oui,a_verifier,non
+MUV2.DE,MUV2.DE,Munich Re,DE,Réassurance,ESTOXX50,oui,a_verifier,non
+NOKIA.HE,NOKIA.FI,Nokia,FI,Équipements télécoms,ESTOXX50,oui,a_verifier,non
+NDA-FI.HE,NDA-FI.FI,Nordea,FI,Banque,ESTOXX50,oui,a_verifier,non
+PRX.AS,PRX.NL,Prosus,NL,Participations internet,ESTOXX50,oui,a_verifier,non
+RHM.DE,RHM.DE,Rheinmetall,DE,Défense,ESTOXX50,oui,a_verifier,non
+SAP.DE,SAP.DE,SAP,DE,Logiciels,ESTOXX50,oui,a_verifier,non
+SIE.DE,SIE.DE,Siemens,DE,Industrie & automatismes,ESTOXX50,oui,a_verifier,non
+ENR.DE,ENR.DE,Siemens Energy,DE,Équipements énergétiques,ESTOXX50,oui,a_verifier,non
+UCG.MI,UCG.IT,UniCredit,IT,Banque,ESTOXX50,oui,a_verifier,non
+AF.PA,AF.FR,Air France-KLM,FR,Transport aérien,MIDCAP_FR,oui,a_verifier,non
+ALO.PA,ALO.FR,Alstom,FR,Ferroviaire,MIDCAP_FR,oui,a_verifier,non
+ATE.PA,ATE.FR,Alten,FR,Ingénierie & conseil,MIDCAP_FR,oui,a_verifier,non
+AMUN.PA,AMUN.FR,Amundi,FR,Gestion d'actifs,MIDCAP_FR,oui,a_verifier,non
+AKE.PA,AKE.FR,Arkema,FR,Chimie,MIDCAP_FR,oui,a_verifier,non
+AYV.PA,AYV.FR,Ayvens,FR,Location de véhicules,MIDCAP_FR,oui,a_verifier,non
+ADP.PA,ADP.FR,Aéroports de Paris (ADP),FR,Aéroports,MIDCAP_FR,oui,a_verifier,non
+BIM.PA,BIM.FR,bioMérieux,FR,Diagnostic médical,MIDCAP_FR,oui,a_verifier,non
+BOL.PA,BOL.FR,Bolloré,FR,"Holding (médias, logistique)",MIDCAP_FR,oui,a_verifier,non
+COFA.PA,COFA.FR,Coface,FR,Assurance-crédit,MIDCAP_FR,oui,a_verifier,non
+COV.PA,COV.FR,Covivio,FR,Immobilier,MIDCAP_FR,oui,a_verifier,non
+AM.PA,AM.FR,Dassault Aviation,FR,Aéronautique & défense,MIDCAP_FR,oui,a_verifier,non
+EDEN.PA,EDEN.FR,Edenred,FR,Titres-restaurant & paiements,MIDCAP_FR,oui,a_verifier,non
+ELIS.PA,ELIS.FR,Elis,FR,Services aux entreprises,MIDCAP_FR,oui,a_verifier,non
+ERA.PA,ERA.FR,Eramet,FR,Métaux & mines,MIDCAP_FR,oui,a_verifier,non
+RF.PA,RF.FR,Eurazeo,FR,Capital-investissement,MIDCAP_FR,oui,a_verifier,non
+FDJU.PA,FDJU.FR,FDJ United,FR,Jeux,MIDCAP_FR,oui,a_verifier,non
+FRVIA.PA,FRVIA.FR,Forvia,FR,Équipementier automobile,MIDCAP_FR,oui,a_verifier,non
+GFC.PA,GFC.FR,Gecina,FR,Immobilier de bureaux,MIDCAP_FR,oui,a_verifier,non
+GET.PA,GET.FR,Getlink,FR,Concession (tunnel sous la Manche),MIDCAP_FR,oui,a_verifier,non
+GTT.PA,GTT.FR,GTT,FR,Technologies gaz naturel liquéfié,MIDCAP_FR,oui,a_verifier,non
+NK.PA,NK.FR,Imerys,FR,Minéraux industriels,MIDCAP_FR,oui,a_verifier,non
+ITP.PA,ITP.FR,Interparfums,FR,Parfums,MIDCAP_FR,oui,a_verifier,non
+IPN.PA,IPN.FR,Ipsen,FR,Pharmacie,MIDCAP_FR,oui,a_verifier,non
+IPS.PA,IPS.FR,Ipsos,FR,Études de marché,MIDCAP_FR,oui,a_verifier,non
+DEC.PA,DEC.FR,JCDecaux,FR,Publicité extérieure,MIDCAP_FR,oui,a_verifier,non
+LI.PA,LI.FR,Klépierre,FR,Immobilier commercial,MIDCAP_FR,oui,a_verifier,non
+MAU.PA,MAU.FR,Maurel & Prom,FR,Pétrole,MIDCAP_FR,oui,a_verifier,non
+NEX.PA,NEX.FR,Nexans,FR,Câbles électriques,MIDCAP_FR,oui,a_verifier,non
+OVH.PA,OVH.FR,OVHcloud,FR,Cloud & hébergement,MIDCAP_FR,oui,a_verifier,non
+PLX.PA,PLX.FR,Pluxee,FR,Titres-restaurant & avantages salariés,MIDCAP_FR,oui,a_verifier,non
+RXL.PA,RXL.FR,Rexel,FR,Distribution de matériel électrique,MIDCAP_FR,oui,a_verifier,non
+RUI.PA,RUI.FR,Rubis,FR,Distribution d'énergie,MIDCAP_FR,oui,a_verifier,non
+RCO.PA,RCO.FR,Rémy Cointreau,FR,Vins & spiritueux,MIDCAP_FR,oui,a_verifier,non
+DIM.PA,DIM.FR,Sartorius Stedim Biotech,FR,Équipements biotech,MIDCAP_FR,oui,a_verifier,non
+SCR.PA,SCR.FR,SCOR,FR,Réassurance,MIDCAP_FR,oui,a_verifier,non
+SK.PA,SK.FR,SEB,FR,Petit électroménager,MIDCAP_FR,oui,a_verifier,non
+SESG.PA,SESG.FR,SES,FR,Satellites,MIDCAP_FR,oui,a_verifier,non
+SW.PA,SW.FR,Sodexo,FR,Restauration collective,MIDCAP_FR,oui,a_verifier,non
+SOI.PA,SOI.FR,Soitec,FR,Semi-conducteurs,MIDCAP_FR,oui,a_verifier,non
+SOP.PA,SOP.FR,Sopra Steria,FR,Services informatiques,MIDCAP_FR,oui,a_verifier,non
+SPIE.PA,SPIE.FR,Spie,FR,Services techniques,MIDCAP_FR,oui,a_verifier,non
+TE.PA,TE.FR,Technip Energies,FR,Ingénierie énergétique,MIDCAP_FR,oui,a_verifier,non
+TEP.PA,TEP.FR,Teleperformance,FR,Centres de contacts,MIDCAP_FR,oui,a_verifier,non
+TFI.PA,TFI.FR,TF1,FR,Médias,MIDCAP_FR,oui,a_verifier,non
+UBI.PA,UBI.FR,Ubisoft,FR,Jeux vidéo,MIDCAP_FR,oui,a_verifier,non
+FR.PA,FR.FR,Valeo,FR,Équipementier automobile,MIDCAP_FR,oui,a_verifier,non
+VK.PA,VK.FR,Vallourec,FR,Tubes pour l'énergie,MIDCAP_FR,oui,a_verifier,non
+VCT.PA,VCT.FR,Vicat,FR,Ciment,MIDCAP_FR,oui,a_verifier,non
+VIRP.PA,VIRP.FR,Virbac,FR,Santé animale,MIDCAP_FR,oui,a_verifier,non
+VIRI.PA,VIRI.FR,Viridien,FR,Géosciences,MIDCAP_FR,oui,a_verifier,non
+VIV.PA,VIV.FR,Vivendi,FR,Médias,MIDCAP_FR,oui,a_verifier,non
+VU.PA,VU.FR,VusionGroup,FR,Étiquettes électroniques,MIDCAP_FR,oui,a_verifier,non
+MF.PA,MF.FR,Wendel,FR,Holding d'investissement,MIDCAP_FR,oui,a_verifier,non
+WLN.PA,WLN.FR,Worldline,FR,Paiements,MIDCAP_FR,oui,a_verifier,non
+ABN.AS,ABN.NL,ABN AMRO,NL,Banque,ZONE_EURO_SEL,oui,a_verifier,non
+AGN.AS,AGN.NL,Aegon,NL,Assurance,ZONE_EURO_SEL,oui,a_verifier,non
+BAMI.MI,BAMI.IT,Banco BPM,IT,Banque,ZONE_EURO_SEL,oui,a_verifier,non
+SAB.MC,SAB.ES,Banco Sabadell,ES,Banque,ZONE_EURO_SEL,oui,a_verifier,non
+CABK.MC,CABK.ES,CaixaBank,ES,Banque,ZONE_EURO_SEL,oui,a_verifier,non
+CBK.DE,CBK.DE,Commerzbank,DE,Banque,ZONE_EURO_SEL,oui,a_verifier,non
+EOAN.DE,EOAN.DE,E.ON,DE,Électricité,ZONE_EURO_SEL,oui,a_verifier,non
+KPN.AS,KPN.NL,KPN,NL,Télécoms,ZONE_EURO_SEL,oui,a_verifier,non
+LDO.MI,LDO.IT,Leonardo,IT,Défense & aéronautique,ZONE_EURO_SEL,oui,a_verifier,non
+LHA.DE,LHA.DE,Lufthansa,DE,Transport aérien,ZONE_EURO_SEL,oui,a_verifier,non
+PST.MI,PST.IT,Poste Italiane,IT,Services postaux & financiers,ZONE_EURO_SEL,oui,a_verifier,non
+REP.MC,REP.ES,Repsol,ES,Énergie,ZONE_EURO_SEL,oui,a_verifier,non
+RWE.DE,RWE.DE,RWE,DE,Électricité,ZONE_EURO_SEL,oui,a_verifier,non
+TEF.MC,TEF.ES,Telefónica,ES,Télécoms,ZONE_EURO_SEL,oui,a_verifier,non
+VOW3.DE,VOW3.DE,Volkswagen (préf.),DE,Automobile,ZONE_EURO_SEL,oui,a_verifier,non
+WKL.AS,WKL.NL,Wolters Kluwer,NL,Édition professionnelle,ZONE_EURO_SEL,oui,a_verifier,non
