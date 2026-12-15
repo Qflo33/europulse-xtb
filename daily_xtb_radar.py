@@ -451,6 +451,7 @@ SYSTEM_INSTRUCTION = (
     "Ton explication doit être cohérente avec le signal ET avec le potentiel indiqué. "
     "3) Tu ne cites une actualité que si elle figure dans les titres fournis ; sinon tu écris qu'aucune "
     "actualité marquante n'a été relevée. 4) Pas de promesse de gain, pas d'injonction d'acheter ou de vendre. "
+    "5) Ne cite jamais un chiffre que 'dataWarnings' signale comme incertain ou à vérifier (par exemple un dividende). "
     "Réponds UNIQUEMENT en JSON valide : {'macroSummary': {'headline': str, 'summary': str}, "
     "'stocks': [{'id': str, 'simpleReason': str (2 phrases max), 'newsSentiment': entier de -2 à 2, "
     "'pressHeadline': str, 'pressDetails': str, 'catalysts': [str], 'risks': [str]}]}"
