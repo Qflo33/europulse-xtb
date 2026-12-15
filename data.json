@@ -1,9 +1,9 @@
 {
-  "updatedAt": "15/12/2026 à 17:52 UTC",
-  "isoTimestamp": "2026-12-15T17:52:06.544038+00:00",
+  "updatedAt": "15/12/2026 à 18:31 UTC",
+  "isoTimestamp": "2026-12-15T18:31:57.180269+00:00",
   "macroSummary": {
-    "headline": "Marchés européens sous pression : le CAC 40 recule face aux doutes sur le luxe et l'énergie",
-    "summary": "La Bourse européenne traverse une séance difficile, pénalisée par la baisse des valeurs du luxe et des géants pétroliers comme TotalEnergies. Les investisseurs doutent également de la solidité des actions technologiques et bancaires à court terme, sur fond de statistiques économiques mitigées en provenance de Chine."
+    "headline": "Marché sous pression, prudence de mise",
+    "summary": "Le CAC 40 recule, plombé par le luxe et l'énergie, tandis que les craintes d'inflation et les discussions autour des taux de la Fed pèsent sur le moral des investisseurs européens."
   },
   "stocks": [
     {
@@ -144,18 +144,18 @@
       ],
       "isFractionalXTB": true,
       "signalType": "buy",
-      "topRank": 3,
-      "streakDays": 2,
+      "topRank": 1,
+      "streakDays": 3,
       "riskLevel": "Tranquille",
       "dividendYield": "413,0%",
-      "simpleReason": "Veolia profite d'une demande structurelle à long terme liée à la gestion de l'eau et des déchets, offrant une belle régularité.",
-      "simpleActionAdvice": "Idéal pour les investisseurs cherchant la stabilité et de bonnes performances défensives.",
+      "simpleReason": "La demande structurelle pour l'eau et les services essentiels offre une belle stabilité dans un marché incertain.",
+      "simpleActionAdvice": "Profiter de la solidité du secteur défensif pour investir progressivement.",
       "price": 36.38,
       "changeDay": 0.06,
       "perf1M": 4.5,
       "perf3M": 13.3,
       "perf6M": 2.2,
-      "aiScore": 78,
+      "aiScore": 82,
       "analystRating": "Achat",
       "analystCount": 18,
       "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
@@ -247,15 +247,16 @@
         }
       ],
       "aiAnalysis": {
-        "summary": "Veolia profite d'une demande structurelle à long terme liée à la gestion de l'eau et des déchets, offrant une belle régularité.",
+        "summary": "La demande structurelle pour l'eau et les services essentiels offre une belle stabilité dans un marché incertain.",
         "catalysts": [
-          "Expansion technologique dans le secteur de l'eau",
-          "Croissance solide du chiffre d'affaires et acquisitions ciblées"
+          "Demande mondiale d'eau en forte hausse",
+          "Croissance du chiffre d'affaires à 5%"
         ],
         "risks": [
-          "Sensibilité aux régulations environnementales et aux coûts énergétiques"
+          "Ralentissement économique global",
+          "Inflation des coûts opérationnels"
         ],
-        "xtbStrategy": "Idéal pour les investisseurs cherchant la stabilité et de bonnes performances défensives."
+        "xtbStrategy": "Profiter de la solidité du secteur défensif pour investir progressivement."
       }
     },
     {
@@ -269,19 +270,19 @@
         "eurozone"
       ],
       "isFractionalXTB": true,
-      "signalType": "buy",
-      "topRank": 2,
-      "streakDays": 3,
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
       "riskLevel": "Équilibré",
       "dividendYield": "185,0%",
-      "simpleReason": "Schneider Electric est idéalement positionné pour profiter de la construction massive de centres de données alimentés par l'intelligence artificielle.",
-      "simpleActionAdvice": "Un excellent choix pour miser sur la transition énergétique et l'infrastructure numérique à un prix redevenu attractif.",
+      "simpleReason": "Potentiel estimé à 41.5% par 23 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
       "price": 222.8,
       "changeDay": -1.96,
       "perf1M": -7.8,
       "perf3M": -22.4,
       "perf6M": -17.5,
-      "aiScore": 82,
+      "aiScore": 75,
       "analystRating": "Achat Fort",
       "analystCount": 23,
       "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
@@ -373,15 +374,14 @@
         }
       ],
       "aiAnalysis": {
-        "summary": "Schneider Electric est idéalement positionné pour profiter de la construction massive de centres de données alimentés par l'intelligence artificielle.",
+        "summary": "",
         "catalysts": [
-          "Besoins croissants en énergie pour les centres de données",
-          "Partenariats mondiaux renforcés dans l'infrastructure IA"
+          "Consensus analystes favorable"
         ],
         "risks": [
-          "Ralentissement économique mondial pouvant freiner la demande industrielle"
+          "Volatilité habituelle des marchés actions"
         ],
-        "xtbStrategy": "Un excellent choix pour miser sur la transition énergétique et l'infrastructure numérique à un prix redevenu attractif."
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
       }
     },
     {
@@ -900,17 +900,17 @@
       "isFractionalXTB": true,
       "signalType": "sell",
       "topRank": null,
-      "streakDays": 5,
+      "streakDays": 6,
       "riskLevel": "Dynamique",
       "dividendYield": "N/C",
-      "simpleReason": "Le constructeur automobile souffre énormément, avec la mise en pause de plusieurs usines en Amérique du Nord pour écouler ses stocks.",
-      "simpleActionAdvice": "Restez à l'écart tant que la visibilité sur la reprise des ventes automobiles reste faible.",
+      "simpleReason": "Le constructeur automobile souffre grandement avec la mise en pause de ses usines et un net recul en Bourse.",
+      "simpleActionAdvice": "Éviter d'acheter pour le moment en attendant des signes de reprise de la demande.",
       "price": 2.84,
       "changeDay": -2.86,
       "perf1M": -16.1,
       "perf3M": -36.0,
       "perf6M": -53.4,
-      "aiScore": 25,
+      "aiScore": 32,
       "analystRating": "Achat Fort",
       "analystCount": 20,
       "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
@@ -1002,13 +1002,16 @@
         }
       ],
       "aiAnalysis": {
-        "summary": "Le constructeur automobile souffre énormément, avec la mise en pause de plusieurs usines en Amérique du Nord pour écouler ses stocks.",
-        "catalysts": [],
-        "risks": [
-          "Ralentissement brutal des ventes de véhicules",
-          "Forte baisse du cours de l'action sur les derniers mois"
+        "summary": "Le constructeur automobile souffre grandement avec la mise en pause de ses usines et un net recul en Bourse.",
+        "catalysts": [
+          "Arrêt de production de plusieurs usines en Amérique du Nord",
+          "Niveau de stocks trop élevé"
         ],
-        "xtbStrategy": "Restez à l'écart tant que la visibilité sur la reprise des ventes automobiles reste faible."
+        "risks": [
+          "Concurrence féroce sur les véhicules électriques",
+          "Baisse des ventes globales"
+        ],
+        "xtbStrategy": "Éviter d'acheter pour le moment en attendant des signes de reprise de la demande."
       }
     },
     {
@@ -1024,17 +1027,17 @@
       "isFractionalXTB": true,
       "signalType": "sell",
       "topRank": null,
-      "streakDays": 2,
-      "riskLevel": "Équilibré",
+      "streakDays": 3,
+      "riskLevel": "Dynamique",
       "dividendYield": "718,0%",
-      "simpleReason": "Les centres d'appels traditionnels font face à de fortes incertitudes liées à l'automatisation par l'intelligence artificielle.",
-      "simpleActionAdvice": "Prudence recommandée, la valeur peine à retrouver une dynamique haussière durable.",
+      "simpleReason": "Les centres d'appels font face à des doutes sur leur modèle face à l'essor des outils d'intelligence artificielle.",
+      "simpleActionAdvice": "Préférer vendre ou patienter avant de s'intéresser au dossier.",
       "price": 61.46,
       "changeDay": -1.95,
       "perf1M": -15.0,
       "perf3M": -12.2,
       "perf6M": 10.7,
-      "aiScore": 38,
+      "aiScore": 40,
       "analystRating": "Achat Fort",
       "analystCount": 15,
       "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
@@ -1126,13 +1129,16 @@
         }
       ],
       "aiAnalysis": {
-        "summary": "Les centres d'appels traditionnels font face à de fortes incertitudes liées à l'automatisation par l'intelligence artificielle.",
-        "catalysts": [],
-        "risks": [
-          "Concurrence accrue des solutions d'intelligence artificielle conversationnelle",
-          "Baisse récente marquée du cours"
+        "summary": "Les centres d'appels font face à des doutes sur leur modèle face à l'essor des outils d'intelligence artificielle.",
+        "catalysts": [
+          "Pression concurrentielle de l'IA",
+          "Baisse récente du cours de l'action"
         ],
-        "xtbStrategy": "Prudence recommandée, la valeur peine à retrouver une dynamique haussière durable."
+        "risks": [
+          "Perte potentielle de contrats traditionnels",
+          "Transition technologique coûteuse"
+        ],
+        "xtbStrategy": "Préférer vendre ou patienter avant de s'intéresser au dossier."
       }
     },
     {
@@ -1148,17 +1154,17 @@
       "isFractionalXTB": true,
       "signalType": "sell",
       "topRank": null,
-      "streakDays": 3,
-      "riskLevel": "Dynamique",
+      "streakDays": 4,
+      "riskLevel": "Équilibré",
       "dividendYield": "180,0%",
-      "simpleReason": "Le secteur du luxe traverse une mauvaise passe, et les marques phares de Kering comme Gucci subissent un net recul en Bourse.",
-      "simpleActionAdvice": "Évitez d'acheter pour l'instant, le secteur cherchant encore un nouveau souffle.",
+      "simpleReason": "Le secteur du luxe traverse une passe difficile, pénalisé par le ralentissement de la demande mondiale.",
+      "simpleActionAdvice": "Rester à l'écart tant que la tendance baissière persiste.",
       "price": 162.9,
       "changeDay": -2.36,
       "perf1M": -11.9,
       "perf3M": -32.0,
       "perf6M": -38.0,
-      "aiScore": 31,
+      "aiScore": 38,
       "analystRating": "Achat Fort",
       "analystCount": 26,
       "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
@@ -1250,13 +1256,16 @@
         }
       ],
       "aiAnalysis": {
-        "summary": "Le secteur du luxe traverse une mauvaise passe, et les marques phares de Kering comme Gucci subissent un net recul en Bourse.",
-        "catalysts": [],
-        "risks": [
-          "Baisse de la demande pour les produits de luxe, notamment en Asie",
-          "Repli prononcé de la performance sur trois et six mois"
+        "summary": "Le secteur du luxe traverse une passe difficile, pénalisé par le ralentissement de la demande mondiale.",
+        "catalysts": [
+          "Ralentissement des dépenses dans le luxe",
+          "Performances trimestrielles décevantes"
         ],
-        "xtbStrategy": "Évitez d'acheter pour l'instant, le secteur cherchant encore un nouveau souffle."
+        "risks": [
+          "Faiblesse de la demande en Asie",
+          "Incertitudes macroéconomiques"
+        ],
+        "xtbStrategy": "Rester à l'écart tant que la tendance baissière persiste."
       }
     },
     {
@@ -1270,19 +1279,19 @@
         "eurozone"
       ],
       "isFractionalXTB": true,
-      "signalType": "neutral",
-      "topRank": null,
+      "signalType": "buy",
+      "topRank": 3,
       "streakDays": 1,
-      "riskLevel": "Équilibré",
+      "riskLevel": "Tranquille",
       "dividendYield": "182,0%",
-      "simpleReason": "Potentiel estimé à 10.9% par 20 analystes.",
-      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
+      "simpleReason": "Le géant des gaz industriels profite de la demande des usines et de l'intelligence artificielle avec un profil très rassurant.",
+      "simpleActionAdvice": "Conserver ou acheter par paliers pour le long terme.",
       "price": 184.58,
       "changeDay": -0.13,
       "perf1M": -4.5,
       "perf3M": 11.7,
       "perf6M": 11.3,
-      "aiScore": 75,
+      "aiScore": 78,
       "analystRating": "Achat",
       "analystCount": 20,
       "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
@@ -1374,14 +1383,16 @@
         }
       ],
       "aiAnalysis": {
-        "summary": "",
+        "summary": "Le géant des gaz industriels profite de la demande des usines et de l'intelligence artificielle avec un profil très rassurant.",
         "catalysts": [
-          "Consensus analystes favorable"
+          "Demande liée aux puces électroniques",
+          "Expansion continue aux États-Unis"
         ],
         "risks": [
-          "Volatilité habituelle des marchés actions"
+          "Ralentissement de l'industrie lourde",
+          "Coûts de l'énergie élevés"
         ],
-        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
+        "xtbStrategy": "Conserver ou acheter par paliers pour le long terme."
       }
     },
     {
@@ -1394,19 +1405,19 @@
         "eurozone"
       ],
       "isFractionalXTB": true,
-      "signalType": "buy",
-      "topRank": 1,
-      "streakDays": 4,
-      "riskLevel": "Dynamique",
+      "signalType": "neutral",
+      "topRank": null,
+      "streakDays": 1,
+      "riskLevel": "Équilibré",
       "dividendYield": "62,0%",
-      "simpleReason": "Le géant des machines pour puces électroniques affiche un potentiel de hausse immense et des carnets de commandes pleins grâce à l'intelligence artificielle.",
-      "simpleActionAdvice": "Profitez de la baisse récente pour accumuler progressivement des actions dans une optique de long terme.",
+      "simpleReason": "Potentiel estimé à 68.2% par 33 analystes.",
+      "simpleActionAdvice": "Accessible sur XTB en action entière ou fractionnée dès 10 €.",
       "price": 1197.4,
       "changeDay": -1.42,
       "perf1M": -8.4,
       "perf3M": -15.4,
       "perf6M": -26.0,
-      "aiScore": 89,
+      "aiScore": 75,
       "analystRating": "Achat Fort",
       "analystCount": 33,
       "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
@@ -1498,16 +1509,14 @@
         }
       ],
       "aiAnalysis": {
-        "summary": "Le géant des machines pour puces électroniques affiche un potentiel de hausse immense et des carnets de commandes pleins grâce à l'intelligence artificielle.",
+        "summary": "",
         "catalysts": [
-          "Forte demande pour les puces liées à l'IA",
-          "Potentiel de hausse estimé à plus de 68 % par les analystes"
+          "Consensus analystes favorable"
         ],
         "risks": [
-          "Tensions géopolitiques et restrictions sur les ventes vers la Chine",
-          "Forte volatilité à court terme"
+          "Volatilité habituelle des marchés actions"
         ],
-        "xtbStrategy": "Profitez de la baisse récente pour accumuler progressivement des actions dans une optique de long terme."
+        "xtbStrategy": "Investir progressivement sans dépasser 20% du budget."
       }
     },
     {
@@ -1537,7 +1546,7 @@
       "analystRating": "Achat Fort",
       "analystCount": 22,
       "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
-      "targetPrice": 93.28,
+      "targetPrice": 93.24,
       "upside": 26.2,
       "ratingsBreakdown": {
         "buy": 17,
@@ -1589,39 +1598,39 @@
         },
         {
           "month": "M+1",
-          "base": 77.14,
+          "base": 77.13,
           "bull": 79.0,
           "bear": 71.93
         },
         {
           "month": "M+2",
-          "base": 80.37,
-          "bull": 84.1,
+          "base": 80.35,
+          "bull": 84.08,
           "bear": 71.8
         },
         {
           "month": "M+3",
-          "base": 83.59,
-          "bull": 89.19,
-          "bear": 71.67
+          "base": 83.57,
+          "bull": 89.17,
+          "bear": 71.66
         },
         {
           "month": "M+4",
-          "base": 86.82,
-          "bull": 94.29,
-          "bear": 72.77
+          "base": 86.8,
+          "bull": 94.26,
+          "bear": 72.76
         },
         {
           "month": "M+5",
-          "base": 90.05,
-          "bull": 99.38,
-          "bear": 73.87
+          "base": 90.02,
+          "bull": 99.34,
+          "bear": 73.86
         },
         {
           "month": "M+6",
-          "base": 93.28,
-          "bull": 104.47,
-          "bear": 74.97
+          "base": 93.24,
+          "bull": 104.43,
+          "bear": 74.96
         }
       ],
       "aiAnalysis": {
