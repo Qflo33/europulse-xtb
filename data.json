@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "15/12/2026 à 19:35 UTC",
-  "isoTimestamp": "2026-12-15T19:35:23.635324+00:00",
+  "updatedAt": "15/12/2026 à 19:47 UTC",
+  "isoTimestamp": "2026-12-15T19:47:41.983931+00:00",
   "rules": {
     "minAnalysts": 5,
     "fullConfidenceAnalysts": 10,
@@ -24,8 +24,8 @@
   },
   "historyDays": 1,
   "macroSummary": {
-    "headline": "Le CAC 40 plissé par le repli du luxe et de l'énergie",
-    "summary": "Le CAC 40 a terminé en repli de 1,1 %, pénalisé par le recul des valeurs du luxe et de TotalEnergies, dans un contexte marqué par des statistiques chinoises décevantes et des incertitudes sur l'inflation américaine."
+    "headline": "Le CAC 40 en repli de 1,1%",
+    "summary": "Plombé par le recul des valeurs du luxe et de Totalenergies, le CAC 40 termine en repli de 1,1%. Par ailleurs, entre des statistiques chinoises décevantes et des résultats mitigés d'Oracle, le CAC 40 perd du terrain."
   },
   "macroHeadlines": [
     "[BFM Bourse] CAC 40 : Plombé par le recul des valeurs du luxe et de Totalenergies, le CAC 40 termine en repli de 1,1%",
@@ -34,14 +34,383 @@
     "[BFM Bourse] CAC 40 : Entre des statistiques chinoises décevantes et des résultats mitigés d&#039;Oracle, le CAC 40 perd du terrain",
     "[BFM Bourse] Des internautes s&#039;inquiètent du téflon sur ses plaques de cuisson, l&#039;action Chipotle plonge de 8% et le géant du burrito rétropédale sur sa façon de cuisiner",
     "[BFM Bourse] AIRBUS GROUP : Tout le monde a les yeux rivés sur l&#039;objectif de livraisons 2026 d&#039;Airbus mais c&#039;est en 2027 que tout se jouera selon Bank of America et Morgan Stanley, qui voient l&#039;action grimper de respectivement 30% et près de 50%",
-    "[Investing.com France] Les droits de douane ont pesé sur l’inflation américaine, selon Williams",
+    "[Investing.com France] L’inflation mensuelle en Argentine atteint son plus bas depuis Milei",
+    "[Investing.com France] La Fed : les droits de douane ont pesé sur l’inflation américaine",
     "[Investing.com France] Les rendements canadiens mitigés après les données IPP américains",
     "[Investing.com France] L’action Hub Group atteint un plus bas de 52 semaines à 19,56 USD",
     "[Investing.com France] L’action CeriBell Inc atteint un plus haut sur 52 semaines à 30,41 $",
-    "[Investing.com France] L’action Core & Main atteint un plus bas sur 52 semaines à 37,81 $",
-    "[Investing.com France] Les actions Triunfo progressent après la réinitialisation de Concebra au T3 2026"
+    "[Investing.com France] L’action Core & Main atteint un plus bas sur 52 semaines à 37,81 $"
   ],
   "missingTickers": [],
+  "trackRecord": {
+    "minTradesForConfidence": 30,
+    "horizons": {
+      "ct": {
+        "byView": {
+          "under50": {
+            "closed": {
+              "count": 0,
+              "measured": 0
+            },
+            "open": {
+              "count": 0,
+              "measured": 0
+            }
+          },
+          "cac40": {
+            "closed": {
+              "count": 0,
+              "measured": 0
+            },
+            "open": {
+              "count": 0,
+              "measured": 0
+            }
+          },
+          "estoxx50": {
+            "closed": {
+              "count": 0,
+              "measured": 0
+            },
+            "open": {
+              "count": 0,
+              "measured": 0
+            }
+          },
+          "all": {
+            "closed": {
+              "count": 0,
+              "measured": 0
+            },
+            "open": {
+              "count": 0,
+              "measured": 0
+            }
+          }
+        },
+        "trades": [
+          {
+            "id": "ct-BVI.PA-2026-12-15",
+            "ticker": "BVI.PA",
+            "name": "Bureau Veritas",
+            "views": "cac40|under50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": 31.49,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "ct-ERF.PA-2026-12-15",
+            "ticker": "ERF.PA",
+            "name": "Eurofins Scientific",
+            "views": "cac40",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": 87.54,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "ct-OR.PA-2026-12-15",
+            "ticker": "OR.PA",
+            "name": "L'Oréal",
+            "views": "estoxx50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": 446.75,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "ct-SAN.PA-2026-12-15",
+            "ticker": "SAN.PA",
+            "name": "Sanofi",
+            "views": "all|cac40|estoxx50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": 93.78,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "ct-VIE.PA-2026-12-15",
+            "ticker": "VIE.PA",
+            "name": "Veolia Environnement",
+            "views": "under50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": 35.32,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "ct-ARGX.BR-2026-12-15",
+            "ticker": "ARGX.BR",
+            "name": "argenx",
+            "views": "all|estoxx50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": 981.62,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "ct-SCR.PA-2026-12-15",
+            "ticker": "SCR.PA",
+            "name": "SCOR",
+            "views": "under50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": 36.1,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "ct-WKL.AS-2026-12-15",
+            "ticker": "WKL.AS",
+            "name": "Wolters Kluwer",
+            "views": "all",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": 90.96,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          }
+        ],
+        "pending": 8
+      },
+      "mt": {
+        "byView": {
+          "under50": {
+            "closed": {
+              "count": 0,
+              "measured": 0
+            },
+            "open": {
+              "count": 0,
+              "measured": 0
+            }
+          },
+          "cac40": {
+            "closed": {
+              "count": 0,
+              "measured": 0
+            },
+            "open": {
+              "count": 0,
+              "measured": 0
+            }
+          },
+          "estoxx50": {
+            "closed": {
+              "count": 0,
+              "measured": 0
+            },
+            "open": {
+              "count": 0,
+              "measured": 0
+            }
+          },
+          "all": {
+            "closed": {
+              "count": 0,
+              "measured": 0
+            },
+            "open": {
+              "count": 0,
+              "measured": 0
+            }
+          }
+        },
+        "trades": [
+          {
+            "id": "mt-ACA.PA-2026-12-15",
+            "ticker": "ACA.PA",
+            "name": "Crédit Agricole S.A.",
+            "views": "cac40|under50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": null,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "mt-SU.PA-2026-12-15",
+            "ticker": "SU.PA",
+            "name": "Schneider Electric",
+            "views": "all|cac40|estoxx50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": null,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "mt-GLE.PA-2026-12-15",
+            "ticker": "GLE.PA",
+            "name": "Société Générale",
+            "views": "cac40",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": null,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "mt-ISP.MI-2026-12-15",
+            "ticker": "ISP.MI",
+            "name": "Intesa Sanpaolo",
+            "views": "under50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": null,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "mt-NOKIA.HE-2026-12-15",
+            "ticker": "NOKIA.HE",
+            "name": "Nokia",
+            "views": "all|estoxx50|under50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": null,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "mt-RHM.DE-2026-12-15",
+            "ticker": "RHM.DE",
+            "name": "Rheinmetall",
+            "views": "estoxx50",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": null,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          },
+          {
+            "id": "mt-VOW3.DE-2026-12-15",
+            "ticker": "VOW3.DE",
+            "name": "Volkswagen (préf.)",
+            "views": "all",
+            "status": "attente",
+            "signalDate": "2026-12-15",
+            "entryDate": null,
+            "entryPrice": null,
+            "exitDate": null,
+            "exitPrice": null,
+            "exitReason": null,
+            "stop": null,
+            "lastPrice": null,
+            "sessions": 0,
+            "returnPct": null,
+            "benchPct": null
+          }
+        ],
+        "pending": 7
+      }
+    }
+  },
   "universeSize": 145,
   "stocks": [
     {
@@ -958,12 +1327,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Bureau Veritas est actuellement suivi de près par les analystes sans consigne marquée, avec une opinion neutre sur la période récente.",
-      "shortTermReason": "À court terme, l'action affiche une tendance haussière et surperforme l'indice Euro Stoxx 50 sur 20 séances.",
+      "simpleReason": "Bureau Veritas est actuellement une action suivie avec un consensus neutre et un potentiel de progression estimé par les analystes.",
+      "shortTermReason": "Le titre affiche une tendance haussière et de meilleures performances que l'indice Euro Stoxx 50 sur les 20 dernières séances.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Bureau Veritas (ENXTPA:BVI) Stock Looks Reasonable As Its 63% Run Continues",
-        "details": "L'actualité met en avant la poursuite du parcours boursier de l'entreprise et un intérêt autour de la conformité numérique des produits.",
+        "headline": "Bureau Veritas hits record high after report Advent weighs takeover bid",
+        "details": "Bureau Veritas (ENXTPA:BVI) Stock Looks Reasonable As Its 63% Run Continues, et Bureau Veritas hits record high after report Advent weighs takeover bid.",
         "sources": [
           "Texbase Doubles Down on Testing as Product Compliance Goes Digital",
           "Bureau Veritas (ENXTPA:BVI) Stock Looks Reasonable As Its 63% Run Continues",
@@ -973,12 +1342,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Demande soutenue pour la conformité numérique et le testing",
-          "Rumeurs récurrentes d'intérêt stratégique ou de rachat"
+          "Potentiel de progression vers l'objectif de 34,64"
         ],
         "risks": [
-          "Valorisation élevée après une longue période de progression",
-          "Sensibilité au climat macroéconomique global"
+          "RSI proche de la zone de surachat à 67.0"
         ]
       },
       "aiExplained": true
@@ -1321,12 +1688,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Crédit Agricole S.A. figure parmi les valeurs les mieux notées par les analystes, qui estiment son potentiel attractif.",
-      "shortTermReason": "À court terme, l'action présente une tendance hésitante et évolue de manière proche de l'indice sur 20 séances.",
+      "simpleReason": "Crédit Agricole S.A. est parmi les valeurs les mieux notées par les analystes avec un signal d'achat à moyen terme.",
+      "shortTermReason": "",
       "newsSentiment": 0,
       "pressAndRumors": {
-        "headline": "Credit Agricole considers Anima sale in BPM merger plan – report",
-        "details": "La banque étudie des ajustements stratégiques dans le cadre de mouvements de consolidation en cours.",
+        "headline": "3 Eurozone Bank Stocks With Rising Rate Leverage Under The ECB",
+        "details": "Crédit Agricole (ENXTPA:ACA) Stock Looks Fairly Valued At Current Levels, et Credit Agricole considers Anima sale in BPM merger plan – report.",
         "sources": [
           "3 Eurozone Bank Stocks With Rising Rate Leverage Under The ECB",
           "3 Eurozone Bank Stocks Retail Investors Are Watching As ECB Policy Shifts",
@@ -1336,12 +1703,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rendement du dividende très élevé (à vérifier selon la source)",
-          "Avis globalement favorables des analystes financiers"
+          "Potentiel de progression estimé à 36,9%"
         ],
         "risks": [
-          "Tendance de court terme hésitante",
-          "Complexité des opérations de rapprochement sectoriel"
+          "Repli récent de l'action à court terme"
         ]
       },
       "aiExplained": true
@@ -2035,12 +2400,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Eurofins Scientific fait l'objet d'un consensus prudent de la part des analystes, le cours actuel étant supérieur à l'objectif moyen.",
-      "shortTermReason": "À court terme, le titre présente une tendance haussière et surperforme l'indice de référence sur 20 séances.",
-      "newsSentiment": 0,
+      "simpleReason": "Eurofins Scientific est à surveiller avec un consensus prudent, le cours actuel étant supérieur à l'objectif moyen des analystes.",
+      "shortTermReason": "Le titre bénéficie d'une tendance haussière et surperforme l'Euro Stoxx 50 sur 20 séances.",
+      "newsSentiment": 1,
       "pressAndRumors": {
         "headline": "Why Eurofins Scientific (ENXTPA:ERF) Is Back In The Spotlight",
-        "details": "Les publications financières soulignent la position du groupe et son potentiel au regard de la génération de trésorerie.",
+        "details": "Eurofins Scientific (ENXTPA:ERF) Stock Could Trade At A Discount To Cash Flow, et Eurofins Scientific (ENXTPA:ERF) Stock May Be Undervalued Following Its 74% Run.",
         "sources": [
           "Why Eurofins Scientific (ENXTPA:ERF) Is Back In The Spotlight",
           "Eurofins Scientific (ENXTPA:ERF) Stock Could Trade At A Discount To Cash Flow",
@@ -2050,12 +2415,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel de valorisation lié aux flux de trésorerie",
-          "Attention renouvelée des investisseurs sur le secteur de la santé"
+          "Dynamique boursière récente positive"
         ],
         "risks": [
-          "Avis partagés des analystes avec plusieurs recommandations de vente",
-          "Volatilité inhérente au secteur des laboratoires d'analyse"
+          "Objectif de cours moyen inférieur au prix actuel"
         ]
       },
       "aiExplained": true
@@ -2397,12 +2760,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Kering fait l'objet d'un suivi neutre de la part des analystes, le secteur du luxe traversant une phase d'ajustement.",
-      "shortTermReason": "À court terme, le titre est orienté à la baisse et recule plus que l'indice sur 20 séances.",
+      "simpleReason": "Kering est une action suivie avec un consensus neutre et des avis d'analystes partagés.",
+      "shortTermReason": "Le titre est orienté à la baisse et sous-performe l'indice sur 20 séances.",
       "newsSentiment": 0,
       "pressAndRumors": {
         "headline": "Biologique Recherche Naming New CEO, Sources Say",
-        "details": "Les informations sectorielles mentionnent des mouvements de direction au sein des marques de luxe et cosmétiques.",
+        "details": "Newsmaker of the Year 2026: Luca de Meo, CEO of Kering, et From Pomegranate Waste to Fashion Resale, Five MENA Start-ups Win Kering Award.",
         "sources": [
           "Biologique Recherche Naming New CEO, Sources Say",
           "Newsmaker of the Year 2026: Luca de Meo, CEO of Kering",
@@ -2412,12 +2775,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel de rattrapage théorique important vers l'objectif moyen des analystes",
-          "Stratégie de redressement des marques phares"
+          "Objectif moyen des analystes à 228,49 offrant un potentiel théorique"
         ],
         "risks": [
-          "Ralentissement de la demande mondiale pour les produits de luxe",
-          "Tendance boursière de court terme défavorable"
+          "Baisse prononcée de 32,0% sur 3 mois et RSI bas à 26.9"
         ]
       },
       "aiExplained": true
@@ -2538,12 +2899,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "L'Oréal subit un consensus prudent des analystes, le cours actuel étant très proche de l'objectif de prix moyen.",
-      "shortTermReason": "À court terme, l'action présente une tendance haussière et devance l'Euro Stoxx 50 sur 20 séances.",
-      "newsSentiment": 0,
+      "simpleReason": "L'Oréal est à surveiller car le consensus des analystes demeure prudent et le cours est proche de l'objectif moyen.",
+      "shortTermReason": "Le titre affiche une tendance haussière et surperforme l'Euro Stoxx 50 à court terme.",
+      "newsSentiment": 1,
       "pressAndRumors": {
         "headline": "Deutsche Bank upgrades Nestle, L’Oreal and cuts Danone in EU Staples rejig",
-        "details": "Les analystes ajustent leurs recommandations sur les valeurs de consommation de base en Europe.",
+        "details": "Armani Group Stake Sale Could Happen This Week, et Italy’s Armani nears deal to sell initial 15% stake – report.",
         "sources": [
           "Deutsche Bank upgrades Nestle, L’Oreal and cuts Danone in EU Staples rejig",
           "Armani Group Stake Sale Could Happen This Week",
@@ -2553,12 +2914,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Positionnement de leader mondial sur le marché des cosmétiques",
-          "Dynamique commerciale soutenue"
+          "Hausse de 21,3% sur les 3 derniers mois"
         ],
         "risks": [
-          "Valorisation actuelle proche de l'objectif moyen du consensus",
-          "Ralentissement de la demande dans certaines zones géographiques"
+          "Potentiel de progression quasiment nul à -0,4%"
         ]
       },
       "aiExplained": true
@@ -3709,12 +4068,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Sanofi est une valeur suivie par le consensus avec une position majoritairement favorable parmi les analystes financiers.",
-      "shortTermReason": "À court terme, le titre s'inscrit dans une dynamique haussière et fait mieux que l'Euro Stoxx 50 sur 20 séances.",
+      "simpleReason": "Sanofi fait partie des valeurs suivies avec un consensus neutre et un avis favorable d'une majorité d'analystes.",
+      "shortTermReason": "Le titre est dans une dynamique haussière à court terme et surperforme l'indice de référence.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "MRNA's Flu Jab Gets CHMP Nod, Updates Data on Multiple Myeloma Therapy",
-        "details": "L'actualité sectorielle met en lumière des avancées réglementaires et thérapeutiques dans le domaine pharmaceutique.",
+        "headline": "5 Boring Stocks to Buy for a Steady Income",
+        "details": "MRNA's Flu Jab Gets CHMP Nod, Updates Data on Multiple Myeloma Therapy, et 3 European Pharma Giants Paying Dividends Backed by Blockbuster Drugs.",
         "sources": [
           "5 Boring Stocks to Buy for a Steady Income",
           "Goldman Sachs Sets Record With $134 Million Deal Fee",
@@ -3724,12 +4083,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Solide rendement du dividende",
-          "Développements cliniques et approbations de nouveaux traitements"
+          "Rendement du dividende de 4,17%",
+          "Potentiel de hausse de 11,7%"
         ],
         "risks": [
-          "Concurrence accrue sur les vaccins et les thérapies innovantes",
-          "Pression sur les prix des médicaments"
+          "RSI élevé à 68.6"
         ]
       },
       "aiExplained": true
@@ -3849,12 +4207,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Schneider Electric est parmi les valeurs les mieux notées par les analystes, qui entrevoient un potentiel de progression intéressant.",
-      "shortTermReason": "À court terme, le titre montre une tendance baissière et se montre moins performant que l'Euro Stoxx 50 sur 20 séances.",
+      "simpleReason": "Schneider Electric est parmi les valeurs les mieux notées par les analystes avec un signal positif à moyen terme.",
+      "shortTermReason": "La tendance est baissière à court terme avec des performances inférieures à l'Euro Stoxx 50 sur 20 séances.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Schneider Electric (ENXTPA:SU) Deepens AI Infrastructure Push With Two Global Partnerships",
-        "details": "Le groupe renforce son positionnement dans l'infrastructure pour centres de données et les partenariats énergétiques.",
+        "headline": "3 Stocks Retail Investors Are Watching for AI Data Center Power Demand",
+        "details": "Schneider Electric (ENXTPA:SU) Deepens AI Infrastructure Push With Two Global Partnerships, et Nestlé sees 50% energy savings in Schneider air-handling pilot.",
         "sources": [
           "3 Stocks Retail Investors Are Watching for AI Data Center Power Demand",
           "Nestlé sees 50% energy savings in Schneider air-handling pilot",
@@ -3864,12 +4222,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Demande structurelle liée à l'efficacité énergétique et aux centres de données",
-          "Solide soutien des analystes à moyen terme"
+          "Fort potentiel de progression de 41,5% vers l'objectif de 315,18"
         ],
         "risks": [
-          "Ralentissement passager de la dynamique boursière à court terme",
-          "Exposition aux cycles industriels mondiaux"
+          "Performances négatives récentes à court et moyen terme"
         ]
       },
       "aiExplained": true
@@ -3978,12 +4334,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Société Générale fait partie des valeurs les mieux notées par les analystes, qui anticipent un net potentiel de progression.",
+      "simpleReason": "Société Générale est parmi les valeurs les mieux notées par les analystes avec un signal d'achat à moyen terme.",
       "shortTermReason": "",
-      "newsSentiment": 1,
+      "newsSentiment": 0,
       "pressAndRumors": {
-        "headline": "Société Générale to close 148 branches by 2027 – report",
-        "details": "La banque poursuit ses projets de réorganisation et de rationalisation de son réseau en vue des prochaines années.",
+        "headline": "3 Eurozone Bank Stocks Retail Investors Are Watching As ECB Policy Shifts",
+        "details": "Societe Generale (ENXTPA:GLE) Stock May Trade At A Premium To Earnings, et Société Générale to close 148 branches by 2027 – report.",
         "sources": [
           "3 Eurozone Bank Stocks Retail Investors Are Watching As ECB Policy Shifts",
           "Societe Generale (ENXTPA:GLE) Stock May Trade At A Premium To Earnings",
@@ -3993,12 +4349,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Plans de réduction des coûts et restructuration du réseau d'agences",
-          "Avis globalement favorables des analystes"
+          "Objectif moyen des analystes fixé à 88,75"
         ],
         "risks": [
-          "Contexte sectoriel bancaire européen incertain",
-          "Hésitation de la tendance boursière à court terme"
+          "Baisse de 12,3% sur 3 mois et repli récent de 3,5% sur 1 mois"
         ]
       },
       "aiExplained": true
@@ -4113,12 +4467,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Stellantis fait face à un consensus prudent des analystes, le cours actuel évoluant sous l'objectif moyen estimé.",
-      "shortTermReason": "À court terme, l'action est dans une tendance baissière et recule plus vite que l'indice sur 20 séances.",
+      "simpleReason": "Stellantis est à surveiller en raison d'un consensus prudent des analystes et d'un nombre important d'avis vendeurs.",
+      "shortTermReason": "Le titre subit une tendance baissière marquée et sous-performe l'Euro Stoxx 50 sur 20 séances.",
       "newsSentiment": -1,
       "pressAndRumors": {
-        "headline": "Stellantis reveals plans to periodically idle 11 North America plants in Q1",
-        "details": "Le constructeur automobile ajuste sa production en Amérique du Nord pour faire face aux conditions de marché.",
+        "headline": "Stellantis Wants to Scale Back In Its Most Profitable Market",
+        "details": "Stellantis reveals plans to periodically idle 11 North America plants in Q1, et Stellantis Is Idling 9 North American Plants.",
         "sources": [
           "Stellantis Wants to Scale Back In Its Most Profitable Market",
           "Stellantis reveals plans to periodically idle 11 North America plants in Q1",
@@ -4128,12 +4482,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel de rebond technique au vu de l'écart avec les objectifs de cours",
-          "Plans de restructuration pour préserver les marges"
+          "Écart important avec l'objectif de cours moyen à 4,24"
         ],
         "risks": [
-          "Difficultés opérationnelles et arrêts temporaires d'usines",
-          "Concurrence intense sur le marché automobile mondial"
+          "Difficultés opérationnelles en Amérique du Nord et arrêts de usines"
         ]
       },
       "aiExplained": true
@@ -4480,12 +4832,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "TotalEnergies est suivie par les analystes avec une opinion neutre, le consensus restant globalement mesuré.",
-      "shortTermReason": "À court terme, le titre est dans une dynamique baissière et sous-performe l'indice sur 20 séances.",
+      "simpleReason": "TotalEnergies est une valeur suivie avec un consensus neutre et des avis d'analystes partagés.",
+      "shortTermReason": "Le titre est orienté à la baisse et sous-performe l'Euro Stoxx 50 sur 20 séances.",
       "newsSentiment": 0,
       "pressAndRumors": {
-        "headline": "TotalEnergies to sell 65% stake in Congo’s Yanga-Sendji offshore fields to Perenco",
-        "details": "La compagnie énergétique procède à des arbitrages dans son portefeuille d'actifs pétroliers en Afrique.",
+        "headline": "Sintana Energy sees full 2027 catalyst slate with almost no capital required",
+        "details": "TotalEnergies to sell 65% stake in Congo’s Yanga-Sendji offshore fields to Perenco, et 3 High-Yield Energy Stocks to Buy and Hold Forever.",
         "sources": [
           "Sintana Energy sees full 2027 catalyst slate with almost no capital required",
           "Sintana Energy sees full 2027 catalyst slate with almost no capital required",
@@ -4495,12 +4847,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rendement du dividende apprécié par les investisseurs de long terme",
-          "Optimisation du portefeuille d'actifs de production"
+          "Rendement du dividende de 4,74%",
+          "Potentiel de hausse de 26,2%"
         ],
         "risks": [
-          "Fluctuation des cours du pétrole et du gaz",
-          "Pression à court terme sur le parcours boursier"
+          "RSI bas à 30.9 et recul récent de 9,8% sur un mois"
         ]
       },
       "aiExplained": true
@@ -4723,12 +5074,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Veolia Environnement est suivie par les analystes avec un avis globalement constructif et majoritairement favorable.",
-      "shortTermReason": "À court terme, le titre affiche une tendance haussière et surperforme l'indice sur 20 séances.",
+      "simpleReason": "Veolia Environnement est une valeur suivie avec un consensus neutre et une majorité d'avis d'achat.",
+      "shortTermReason": "Le titre bénéficie d'une tendance haussière et surperforme l'indice à court terme.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Veolia Buys Majority Stake in China’s N-Tech in $218 Million Deal",
-        "details": "Le spécialiste des services à l'environnement renforce ses positions sur le marché chinois avec une nouvelle acquisition.",
+        "headline": "Europe’s Water Crunch Is Creating Long Term Demand for Veolia Stock",
+        "details": "Veolia Buys Majority Stake in China’s N-Tech in $218 Million Deal, et Veolia Environnement SA (VEOEF) Q3 2026 Earnings Call Highlights.",
         "sources": [
           "Europe’s Water Crunch Is Creating Long Term Demand for Veolia Stock",
           "Water Technology Expansion Might Change The Case For Investing In Veolia (ENXTPA:VIE)",
@@ -4738,12 +5089,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Expansion internationale ciblée dans les technologies de l'eau",
-          "Demande structurelle à long terme pour la gestion des déchets et de l'eau"
+          "Rendement du dividende de 4,12%",
+          "Expansion technologique dans l'eau"
         ],
         "risks": [
-          "Exposition aux aléas économiques en Asie",
-          "Valorisation qui se rapproche de l'objectif moyen des analystes"
+          "RSI élevé à 68.2"
         ]
       },
       "aiExplained": true
@@ -5540,12 +5890,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "argenx est suivie par les analystes avec un profil globalement neutre sur la période.",
-      "shortTermReason": "À court terme, le titre affiche une tendance haussière marquée et surperforme nettement l'Euro Stoxx 50 sur 20 séances.",
-      "newsSentiment": 0,
+      "simpleReason": "argenx est une action suivie avec un consensus neutre et un bon soutien de la part des analystes.",
+      "shortTermReason": "Le titre montre une tendance haussière solide et surperforme nettement l'Euro Stoxx 50 à court terme.",
+      "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "KMDA vs. ARGX: Which Stock Is the Better Value Option?",
-        "details": "Les analyses comparent la valeur et les perspectives de croissance de la biotech par rapport à ses concurrents.",
+        "headline": "European Equities Traded in the US as American Depositary Receipts Fall in Friday Trading",
+        "details": "KMDA vs. ARGX: Which Stock Is the Better Value Option?, et Dianthus challenges Argenx; Cytokinetics sinks on partnership deal.",
         "sources": [
           "European Equities Traded in the US as American Depositary Receipts Fall in Friday Trading, Shed Over 3% for Week",
           "KMDA vs. ARGX: Which Stock Is the Better Value Option?",
@@ -5555,12 +5905,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Dynamique boursière robuste et forte progression récente",
-          "Avancées dans le portefeuille de traitements biotechnologiques"
+          "Forte progression sur 1 mois et 3 mois"
         ],
         "risks": [
-          "Valorisation exigeante propre aux valeurs de biotechnologie",
-          "Dépendance aux résultats cliniques"
+          "RSI à 65.3 indiquant une forte pression acheteuse"
         ]
       },
       "aiExplained": true
@@ -6126,12 +6474,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "BBVA est suivie par les analystes sans consigne unanime, le consensus reflétant une approche prudente.",
-      "shortTermReason": "À court terme, le titre affiche une tendance baissière et recule par rapport à l'indice sur 20 séances.",
+      "simpleReason": "BBVA est une valeur suivie avec un consensus globalement neutre sur la période.",
+      "shortTermReason": "Le titre enregistre une tendance baissière et des performances inférieures à l'indice à court terme.",
       "newsSentiment": 0,
       "pressAndRumors": {
         "headline": "Higher Bond Yields Are Testing Royal Bank Of Canada Stock And Global Banks",
-        "details": "Les banques mondiales font face à la volatilité des rendements obligataires et aux ajustements de politique monétaire.",
+        "details": "Santander Goes Bigger in America, et CFOs On the Move: Week ending Dec. 4.",
         "sources": [
           "Higher Bond Yields Are Testing Royal Bank Of Canada Stock And Global Banks",
           "Santander Goes Bigger in America",
@@ -6141,12 +6489,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel de progression théorique vers l'objectif moyen des analystes",
-          "Rendement du dividende régulier"
+          "Rendement du dividende intéressant à 4,6%"
         ],
         "risks": [
-          "Impact de la volatilité des marchés obligataires sur le secteur",
-          "Concurrence et incertitudes économiques régionales"
+          "Baisse de 12,2% sur un mois et RSI à 33.7"
         ]
       },
       "aiExplained": true
@@ -7174,12 +7520,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Iberdrola récolte un avis prudent de la part du consensus, le cours actuel se situant légèrement au-dessus de l'objectif moyen des analystes.",
+      "simpleReason": "Iberdrola est à surveiller car le cours actuel dépasse l'objectif moyen fixé par les analystes.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "pressAndRumors": {
         "headline": "Iberdrola Wins 210 MW of Energy Storage Projects in Brazil",
-        "details": "Le géant de l'électricité développe ses capacités de stockage et poursuit ses investissements dans les énergies renouvelables.",
+        "details": "Iberdrola Stock And Other European Power Producers Worth Watching As Gas Supply Tightens, et BP & Iberdrola Start a 25-MW Green Hydrogen Plant in Spain.",
         "sources": [
           "Iberdrola Wins 210 MW of Energy Storage Projects in Brazil",
           "Iberdrola Stock And Other European Power Producers Worth Watching As Gas Supply Tightens",
@@ -7189,12 +7535,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Expansion continue dans le stockage et l'hydrogène vert",
-          "Activité résiliente liée aux services aux collectivités"
+          "Développement de projets de stockage d'énergie et d'hydrogène vert"
         ],
         "risks": [
-          "Cours de bourse proche ou supérieur de la cible moyenne des analystes",
-          "Risques réglementaires sur les marchés énergétiques"
+          "Upside négatif de -5,7% par rapport au cours cible"
         ]
       },
       "aiExplained": true
@@ -7537,12 +7881,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "ING Group est suivie par les analystes avec une opinion neutre, s'inscrivant dans le secteur bancaire européen.",
-      "shortTermReason": "À court terme, le titre accuse une tendance baissière et sous-performe l'indice de référence sur 20 séances.",
+      "simpleReason": "ING Group est une valeur suivie avec un consensus globalement neutre de la part des analystes.",
+      "shortTermReason": "La tendance de court terme est baissière avec des performances en retrait par rapport à l'indice.",
       "newsSentiment": 0,
       "pressAndRumors": {
-        "headline": "Is ING Groep (ENXTAM:INGA) Still Reasonable on Earnings After Its 219% Run?",
-        "details": "Les commentaires financiers s'interrogent sur la valorisation à long terme de la banque après sa forte progression historique.",
+        "headline": "From deposits to investments: Is Europe witnessing a lasting shift?",
+        "details": "Is ING Groep (ENXTAM:INGA) Still Reasonable on Earnings After Its 219% Run?, et The WSJ Dollar Index Rises 0.46% This Week to 99.96.",
         "sources": [
           "From deposits to investments: Is Europe witnessing a lasting shift?",
           "Is ING Groep (ENXTAM:INGA) Still Reasonable on Earnings After Its 219% Run?",
@@ -7552,12 +7896,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Niveau attractif du potentiel de progression vers la cible des analystes",
-          "Politique de distribution aux actionnaires"
+          "Potentiel de progression théorique de 33,3%"
         ],
         "risks": [
-          "Pression à court terme sur le secteur bancaire européen",
-          "Évolution des taux d'intérêt de la BCE"
+          "Baisse de 13,0% sur un mois et repli de l'indicateur RSI à 32.7"
         ]
       },
       "aiExplained": true
@@ -7667,12 +8009,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Intesa Sanpaolo compte parmi les valeurs les mieux notées par les analystes, qui affichent un avis majoritairement positif.",
-      "shortTermReason": "À court terme, l'action est orientée à la baisse et sous-performe l'Euro Stoxx 50 sur 20 séances.",
+      "simpleReason": "Intesa Sanpaolo fait partie des valeurs les mieux notées par les analystes avec un signal d'achat à moyen terme.",
+      "shortTermReason": "Le titre est dans une dynamique baissière à court terme par rapport à l'indice.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Intesa gains Italian antitrust clearance for Monte Paschi takeover",
-        "details": "La banque obtient des feux verts réglementaires importants pour son projet de consolidation sur le marché italien.",
+        "headline": "Eni-Backed Hergo Secures €70 Million for Italian Solar Projects",
+        "details": "Intesa gains Italian antitrust clearance for Monte Paschi takeover, et Italian antitrust clears Intesa Sanpaolo's takeover of Monte dei Paschi with strict conditions.",
         "sources": [
           "Eni-Backed Hergo Secures €70 Million for Italian Solar Projects",
           "Intesa gains Italian antitrust clearance for Monte Paschi takeover",
@@ -7682,12 +8024,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rendement de dividende élevé",
-          "Opportunités de consolidation et autorisations antitrust favorables"
+          "Rendement de dividende élevé"
         ],
         "risks": [
-          "Tendance boursière à court terme en repli",
-          "Complexité des opérations de fusion-acquisition"
+          "Repli de 9,5% sur un mois"
         ]
       },
       "aiExplained": true
@@ -7912,12 +8252,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Munich Re fait l'objet d'un consensus prudent de la part des analystes, le cours se situant légèrement au-dessus de l'objectif moyen.",
+      "simpleReason": "Munich Re est à surveiller en raison d'un consensus prudent et d'un nombre important d'avis de vente parmi les analystes.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Munich Re targets €6.4 bln profit in 2027 as earnings growth continues",
-        "details": "Le réassureur communique de solides ambitions financières à l'horizon 2027, soutenues par la croissance de ses bénéfices.",
+        "headline": "Financial Services Roundup: Market Talk",
+        "details": "Munich Re targets €6.4 bln profit in 2027 as earnings growth continues, et Munich Re Expects Net Profit to Fall Next Year.",
         "sources": [
           "Financial Services Roundup: Market Talk",
           "Munich Re targets €6.4 bln profit in 2027 as earnings growth continues",
@@ -7927,12 +8267,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Objectifs de bénéfices solides pour les prochaines années",
-          "Résilience du modèle économique de réassurance"
+          "Solide progression de 12,1% sur 3 mois"
         ],
         "risks": [
-          "Cours de bourse actuel proche des cibles estimées par les analystes",
-          "Exposition aux risques climatiques et catastrophes naturelles"
+          "Objectif de cours moyen légèrement inférieur au prix actuel (-1,3%)"
         ]
       },
       "aiExplained": true
@@ -8050,12 +8388,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Nokia figure parmi les titres les mieux notés par les analystes, qui soulignent un potentiel de progression significatif.",
+      "simpleReason": "Nokia fait partie des valeurs les mieux notées par les analystes avec un signal d'achat à moyen terme.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "pressAndRumors": {
         "headline": "Nokia Is Down 57% From Its June High. Jim Cramer Calls It “a Buy Right Here.” Is He Right?",
-        "details": "L'action fait l'objet de discussions sur son éventuel point bas et sa valorisation attractive au vu des sommets précédents.",
+        "details": "Top Stocks Under $20 to Buy and Hold, et Ciena Dropped 5% in a Week on an Inventory Charge.",
         "sources": [
           "Nokia Is Down 57% From Its June High. Jim Cramer Calls It “a Buy Right Here.” Is He Right?",
           "Top Stocks Under $20 to Buy and Hold",
@@ -8065,12 +8403,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Fort potentiel théorique d'appréciation vers l'objectif moyen",
-          "Soutien d'une partie des analystes financiers"
+          "Potentiel de hausse estimé à 45,2% vers l'objectif de 10,28"
         ],
         "risks": [
-          "Ralentissement persistant des dépenses dans les équipements télécoms",
-          "Volatilité du cours de l'action"
+          "Tendance globale de fond baissière"
         ]
       },
       "aiExplained": true
@@ -8409,12 +8745,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Rheinmetall est parmi les valeurs les mieux notées par le consensus des analystes, qui anticipent une poursuite de son attrait.",
-      "shortTermReason": "À court terme, le titre évolue dans une tendance de fond baissière malgré un rebond récent sur 20 séances.",
+      "simpleReason": "Rheinmetall fait partie des valeurs les mieux notées par les analystes avec un signal d'achat à moyen terme.",
+      "shortTermReason": "",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Rheinmetall bull-bear valuation split: Is it now time to buy this stock?",
-        "details": "Les analystes débattent de la valorisation de l'industriel de la défense au regard des budgets militaires européens.",
+        "headline": "Israel's Elbit Systems to receive share of EUR 8bn German military arms deal",
+        "details": "Rheinmetall bull-bear valuation split: Is it now time to buy this stock?, et J.P. Morgan turns cautious on Renk as battlefield technology shifts.",
         "sources": [
           "Israel's Elbit Systems to receive share of EUR 8bn German military arms deal",
           "J.P. Morgan turns cautious on Renk as battlefield technology shifts; stock down 5%",
@@ -8424,12 +8760,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Soutien structurel des dépenses de défense en Europe",
-          "Solide recommandation d'achat par la majorité des analystes"
+          "Objectif de cours moyen ambitieux à 1146,91"
         ],
         "risks": [
-          "Forte volatilité et tendance de fond contrastée",
-          "Attentes élevées déjà intégrées dans les cours"
+          "Tendance globale de fond baissière"
         ]
       },
       "aiExplained": true
@@ -8994,12 +9328,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Air France-KLM est suivie par les analystes avec un consensus prudent, le cours actuel dépassant l'objectif de prix moyen.",
+      "simpleReason": "Air France-KLM est à surveiller car son cours dépasse actuellement l'objectif moyen défini par les analystes.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "pressAndRumors": {
         "headline": "Air France-KLM (AFLYY) Upgraded to Buy: What Does It Mean for the Stock?",
-        "details": "Le transporteur aérien bénéficie d'une attention positive de certains courtiers après une nette progression de son cours.",
+        "details": "Air France-KLM SA (AFLYY) Soars to 52-Week High, Time to Cash Out?, et Are Transportation Stocks Lagging Air France-KLM (AFLYY) This Year?",
         "sources": [
           "Air France-KLM (AFLYY) Upgraded to Buy: What Does It Mean for the Stock?",
           "Air France-KLM SA (AFLYY) Soars to 52-Week High, Time to Cash Out?",
@@ -9009,12 +9343,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Forte dynamique boursière récente et atteinte de plus hauts",
-          "Revalorisation par certains analystes"
+          "Forte hausse de 39,7% sur les trois derniers mois"
         ],
         "risks": [
-          "Cours de l'action supérieur à l'objectif de cours moyen du consensus",
-          "Sensibilité aux coûts du carburant et à la conjoncture touristique"
+          "RSI élevé à 71.3 et objectif de cours moyen dépassé"
         ]
       },
       "aiExplained": true
@@ -9126,12 +9458,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Alstom fait l'objet d'un suivi neutre de la part des analystes, avec un objectif moyen affichant un écart important à vérifier.",
-      "shortTermReason": "À court terme, l'action est orientée à la baisse et sous-performe nettement l'indice sur 20 séances.",
+      "simpleReason": "Alstom est une valeur suivie avec un consensus neutre de la part des analystes.",
+      "shortTermReason": "Le titre évolue dans une tendance baissière prononcée et sous-performe l'indice de référence.",
       "newsSentiment": -1,
       "pressAndRumors": {
-        "headline": "Alstom Shares Drop After Train Maker Floats Possible Equity Raise",
-        "details": "Le fabricant de trains subit des tensions boursières après des indications relatives à une éventuelle augmentation de capital.",
+        "headline": "Alstom (ENXTPA:ALO) Stock Could Be A Bargain On Cash Flow",
+        "details": "Alstom restructures project development unit to restore execution - Bloomberg, et Alstom Shares Drop After Train Maker Floats Possible Equity Raise.",
         "sources": [
           "Alstom (ENXTPA:ALO) Stock Could Be A Bargain On Cash Flow",
           "Alstom restructures project development unit to restore execution - Bloomberg",
@@ -9141,12 +9473,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Important potentiel théorique de progression vers l'objectif moyen",
-          "Restructuration en cours de l'unité de développement de projets"
+          "Potentiel de progression théorique important"
         ],
         "risks": [
-          "Craintes d'une dilution potentielle pour les actionnaires",
-          "Nécessité de vérifier l'écart inhabituel de l'objectif de cours moyen"
+          "Chute de 46,0% sur 3 mois et difficultés d'exécution"
         ]
       },
       "aiExplained": true
@@ -11199,12 +11529,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Getlink est suivie par le consensus avec une opinion prudente, le cours actuel étant aligné sur l'objectif moyen des analystes.",
+      "simpleReason": "Getlink est à surveiller avec un consensus neutre, le cours étant proche de l'objectif moyen.",
       "shortTermReason": "",
-      "newsSentiment": 1,
+      "newsSentiment": 0,
       "pressAndRumors": {
         "headline": "Will Credit Upgrade Change Getlink Stock Narrative",
-        "details": "L'amélioration de la notation de crédit de l'entreprise suscite des discussions sur sa solidité financière.",
+        "details": "Is Getlink (ENXTPA:GET) Fully Valued As Its Shares Trade Around €20.40?, et Biometric Border Checks Might Change The Case For Investing In Getlink.",
         "sources": [
           "Will Credit Upgrade Change Getlink Stock Narrative",
           "Is Getlink (ENXTPA:GET) Fully Valued As Its Shares Trade Around €20.40?",
@@ -11214,12 +11544,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Amélioration de la notation financière et de crédit",
-          "Résilience du modèle de concession du tunnel sous la Manche"
+          "Rendement du dividende de 3,84%"
         ],
         "risks": [
-          "Cours actuel très proche de l'objectif de cours moyen",
-          "Évolution des contrôles aux frontières et de leur impact"
+          "Upside négatif de -3,1% par rapport au cours cible"
         ]
       },
       "aiExplained": true
@@ -12245,12 +12573,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Nexans est suivie par les analystes avec une opinion neutre, malgré un objectif moyen laissant supposer un fort potentiel.",
-      "shortTermReason": "À court terme, le titre accuse une tendance baissière marquée et sous-performe l'indice sur 20 séances.",
+      "simpleReason": "Nexans est une valeur suivie avec un consensus globalement neutre et des avis majoritairement positifs.",
+      "shortTermReason": "Le titre affiche une tendance baissière marquée à court terme avec des performances inférieures à l'Euro Stoxx 50.",
       "newsSentiment": -1,
       "pressAndRumors": {
-        "headline": "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable",
-        "details": "Le groupe de câbles électriques recule en Bourse à la suite de l'annonce de son acquisition majeure de Viakable.",
+        "headline": "Nexans to buy Viakable from Xignux in $4.4bn deal",
+        "details": "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable, et Nexans (ENXTPA:NEX) Stock May Be 39% Undervalued After Viakable Deal.",
         "sources": [
           "Nexans to buy Viakable from Xignux in $4.4bn deal",
           "Nexans to buy Viakable from Xignux in $4.4bn deal",
@@ -12260,12 +12588,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel théorique d'appréciation selon le consensus des analystes",
-          "Positionnement stratégique dans la transition énergétique et les réseaux"
+          "Objectif de cours moyen fixé à 156,83"
         ],
         "risks": [
-          "Réaction négative du marché face à l'ampleur de l'acquisition",
-          "Nécessité de vérifier la forte dispersion de l'objectif moyen"
+          "Baisse récente de 19,0% sur un mois suite à une acquisition majeure"
         ]
       },
       "aiExplained": true
@@ -12832,12 +13158,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Rémy Cointreau recueille un avis prudent du consensus, le cours actuel évoluant au-delà de l'objectif moyen des analystes.",
+      "simpleReason": "Rémy Cointreau est à surveiller avec un consensus prudent et une proportion notable d'avis vendeurs.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Rémy Cointreau’s China Hangover Is Finally Easing",
-        "details": "Les conditions de marché s'améliorent progressivement en Chine, offrant un répit bienvenu pour les exportateurs de spiritueux.",
+        "headline": "China Tariff Cuts Could Move Diageo Stock And Other Consumer Exporters",
+        "details": "Rémy Cointreau (ENXTPA:RCO) Stock Looks Fully Priced Despite Raised Guidance, et Rémy Cointreau’s China Hangover Is Finally Easing.",
         "sources": [
           "China Tariff Cuts Could Move Diageo Stock And Other Consumer Exporters",
           "Rémy Cointreau (ENXTPA:RCO) Stock Looks Fully Priced Despite Raised Guidance",
@@ -12847,12 +13173,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Allègement des pressions réglementaires et douanières en Chine",
-          "Amélioration de la visibilité sur les ventes"
+          "Hausse de 36,7% sur 3 mois et assouplissement en Chine"
         ],
         "risks": [
-          "Valorisation actuelle jugée pleinement valorisée par plusieurs analystes",
-          "Incertitudes persistantes sur la consommation asiatique"
+          "Cours actuel supérieur à l'objectif moyen des analystes"
         ]
       },
       "aiExplained": true
@@ -13075,12 +13399,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "SCOR est suivie par les analystes avec une opinion neutre, s'appuyant sur des bases financières solides.",
-      "shortTermReason": "À court terme, le titre montre une tendance haussière et surperforme l'indice de référence sur 20 séances.",
+      "simpleReason": "SCOR est une valeur suivie avec un consensus neutre et des avis d'analystes globalement équilibrés.",
+      "shortTermReason": "Le titre présente une tendance haussière et de meilleures performances que l'indice sur 20 séances.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "SCOR shares hit eight-week high as Q3 profit beats estimates despite decline",
-        "details": "Le réassureur a publié des résultats trimestriels supérieurs aux attentes, ce qui a soutenu son cours en Bourse.",
+        "headline": "Can SCOR (ENXTPA:SCR) Stay Reasonable On Earnings After Its Strong Run?",
+        "details": "SCOR shares hit eight-week high as Q3 profit beats estimates despite decline, et SCOR (ENXTPA:SCR) Stock Faces A Q3 Earnings Rethink After Profit Strength.",
         "sources": [
           "Can SCOR (ENXTPA:SCR) Stay Reasonable On Earnings After Its Strong Run?",
           "SCOR (ENXTPA:SCR) Stock Faces A Q3 Earnings Rethink After Profit Strength",
@@ -13090,12 +13414,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Résultats trimestriels supérieurs aux prévisions du marché",
-          "Rendement du dividende attractif"
+          "Rendement du dividende de 5,07%"
         ],
         "risks": [
-          "Exposition inhérente aux risques de sinistres majeurs en réassurance",
-          "Environnement concurrentiel exigeant"
+          "RSI à 63.4 signalant une approche de la zone de surachat"
         ]
       },
       "aiExplained": true
@@ -14467,12 +14789,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Vallourec est suivie par les analystes avec une posture neutre, malgré un objectif de cours moyen affichant un écart important.",
-      "shortTermReason": "À court terme, le titre est orienté à la baisse et recule davantage que l'indice sur 20 séances.",
+      "simpleReason": "Vallourec est une action suivie avec un consensus neutre malgré un nombre majoritaire d'avis d'achat.",
+      "shortTermReason": "Le titre traverse une phase baissière et sous-performe l'indice de référence sur les 20 dernières séances.",
       "newsSentiment": -1,
       "pressAndRumors": {
-        "headline": "Vallourec shares slide over 12% on weak Q4 core earnings outlook",
-        "details": "L'entreprise subit des pressions à la suite d'un avertissement sur ses perspectives de résultats du quatrième trimestre.",
+        "headline": "Is Vallourec (ENXTPA:VK) Reasonably Priced After A 121% Five Year Gain?",
+        "details": "Vallourec shares slide over 12% on weak Q4 core earnings outlook, et Vallourec (ENXTPA:VK) Stock May Trade At A Discount After Q3 Challenges.",
         "sources": [
           "Is Vallourec (ENXTPA:VK) Reasonably Priced After A 121% Five Year Gain?",
           "Vallourec (ENXTPA:VK) Stock May Trade At A Discount After Q3 Challenges",
@@ -14482,12 +14804,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel de rebond à moyen terme selon le consensus des analystes",
-          "Demande liée à la sécurité énergétique"
+          "Objectif de cours moyen attractif"
         ],
         "risks": [
-          "Perspectives de résultats décevantes pour la fin d'année",
-          "Attention requise sur les écarts atypiques d'objectifs de cours"
+          "Perspectives de résultats du quatrième trimestre jugées faibles"
         ]
       },
       "aiExplained": true
@@ -14745,12 +15065,12 @@
       "perf6M": 1.5,
       "volatility": 51.4,
       "riskLevel": "Dynamique",
-      "targetPrice": 146.01,
-      "targetLow": 104.15,
-      "targetHigh": 192.19,
+      "targetPrice": 145.99,
+      "targetLow": 104.14,
+      "targetHigh": 192.16,
       "upside": 46.6,
       "upsideLow": 4.6,
-      "upsideHigh": 93.0,
+      "upsideHigh": 92.9,
       "analystCount": 6,
       "recommendationMean": null,
       "ratingsBreakdown": {
@@ -14817,7 +15137,7 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "6 analystes visent en moyenne 146,01 € à 12 mois, soit +47 % par rapport au cours. Leurs objectifs vont de 104,15 € à 192,19 €.",
+      "simpleReason": "6 analystes visent en moyenne 145,99 € à 12 mois, soit +47 % par rapport au cours. Leurs objectifs vont de 104,14 € à 192,16 €.",
       "shortTermReason": "",
       "newsSentiment": null,
       "pressAndRumors": {
@@ -15968,12 +16288,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Commerzbank est suivie par les analystes dans le cadre d'un suivi régulier, avec une position globalement neutre.",
-      "shortTermReason": "À court terme, le titre s'inscrit dans une tendance baissière et sous-performe l'Euro Stoxx 50 sur 20 séances.",
+      "simpleReason": "Commerzbank est une valeur suivie avec un consensus neutre de la part des analystes.",
+      "shortTermReason": "Le titre subit une tendance baissière et sous-performe l'Euro Stoxx 50 sur 20 séances.",
       "newsSentiment": 0,
       "pressAndRumors": {
-        "headline": "European stocks edge higher as oil rebounds from four-month lows",
-        "details": "Les marchés européens réagissent aux mouvements des matières premières et aux indicateurs économiques récents.",
+        "headline": "Canadian Dollar Weakens as Cooling Inflation Lowers Expectations of Bank of Canada Hikes",
+        "details": "Commerzbank Says Treasuries Soften, US Equity Futures Higher, Oil Prices Range-Bound, et European stocks edge higher as oil rebounds from four-month lows.",
         "sources": [
           "Canadian Dollar Weakens as Cooling Inflation Lowers Expectations of Bank of Canada Hikes, Commerzbank Says",
           "Commerzbank Says Treasuries Soften, US Equity Futures Higher, Oil Prices Range-Bound",
@@ -15983,12 +16303,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel d'appréciation théorique vers la cible moyenne des analystes",
-          "Dynamique favorable du secteur bancaire sur le long terme"
+          "Potentiel de hausse de 27,2% selon l'objectif moyen"
         ],
         "risks": [
-          "Tendance technique baissière à court terme",
-          "Sensibilité aux décisions de politique monétaire de la BCE"
+          "Baisse de 19,8% sur un mois et RSI faible à 34.9"
         ]
       },
       "aiExplained": true
@@ -17007,12 +17325,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Volkswagen (préférentielles) est parmi les valeurs les mieux notées par les analystes, qui voient un potentiel de revalorisation.",
+      "simpleReason": "Volkswagen (préf.) est parmi les valeurs les mieux notées par les analystes avec un signal d'achat à moyen terme.",
       "shortTermReason": "",
       "newsSentiment": -1,
       "pressAndRumors": {
         "headline": "Volkswagen and workers fail to reach agreement in crunch talks as strikes near",
-        "details": "Les négociations sociales tendues et le risque de grèves pèsent sur le climat autour du constructeur automobile.",
+        "details": "Rivian's Latest Technology Breakthrough Comes With a $250 Million Payday, et Car finance compensation scheme abandoned over errors.",
         "sources": [
           "Volkswagen and workers fail to reach agreement in crunch talks as strikes near",
           "Rivian's Latest Technology Breakthrough Comes With a $250 Million Payday",
@@ -17022,12 +17340,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rendement du dividende élevé",
-          "Soutien majoritaire des analystes sur le moyen terme"
+          "Rendement de dividende élevé à 7,89%",
+          "Objectif moyen à 93,86"
         ],
         "risks": [
-          "Tensions sociales et risques de grèves dans les usines",
-          "Tendance de fond du secteur automobile européen"
+          "Tensions sociales et menaces de grève"
         ]
       },
       "aiExplained": true
@@ -17136,12 +17453,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 0,
-      "simpleReason": "Wolters Kluwer est suivie par les analystes avec une posture neutre, dans la continuité de ses performances récentes.",
-      "shortTermReason": "À court terme, le titre affiche une tendance haussière et surperforme l'indice de référence sur 20 séances.",
+      "simpleReason": "Wolters Kluwer est une action suivie avec un consensus neutre et un fort soutien des analystes.",
+      "shortTermReason": "Le titre montre une tendance haussière et surperforme l'Euro Stoxx 50 sur 20 séances.",
       "newsSentiment": 1,
       "pressAndRumors": {
-        "headline": "Wolters Kluwer (ENXTAM:WKL) Stock May Be Undervalued Despite Blue Chip IQ Launch",
-        "details": "L'éditeur professionnel continue d'innover avec le lancement de nouveaux outils, tout en suscitant l'intérêt sur sa valorisation.",
+        "headline": "Can Wolters Kluwer (ENXTAM:WKL) Justify Its Price On Earnings?",
+        "details": "Wolters Kluwer (ENXTAM:WKL) Stock May Be Undervalued Despite Blue Chip IQ Launch, et Wolters Kluwer (ENXTAM:WKL) Says Most Accountants Have Not Fully Integrated AI.",
         "sources": [
           "Can Wolters Kluwer (ENXTAM:WKL) Justify Its Price On Earnings?",
           "Wolters Kluwer (ENXTAM:WKL) Stock May Be Undervalued Despite Blue Chip IQ Launch",
@@ -17151,12 +17468,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Lancement de solutions innovantes intégrant l'intelligence artificielle",
-          "Dynamique boursière favorable à court terme"
+          "Solide progression de 35,8% sur 3 mois"
         ],
         "risks": [
-          "Exigence de rentabilité élevée inhérente aux valorisations de la tech et de l'édition",
-          "Adoption progressive des nouvelles technologies par les professionnels"
+          "RSI proche de la zone de surachat à 68.4"
         ]
       },
       "aiExplained": true
