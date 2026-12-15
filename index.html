@@ -70,7 +70,7 @@
             </span>
           </div>
           <p class="text-xs text-slate-400">
-            Mis à jour automatiquement chaque matin — Conseils clairs pour investir sur XTB sans jargon
+            Mis à jour automatiquement chaque matin de semaine — consensus des analystes et actualité expliqués simplement
           </p>
         </div>
       </div>
@@ -116,8 +116,8 @@
           <p class="text-slate-300">Si une action coûte 242 €, vous pouvez en acheter un morceau dès 10 € sur XTB.</p>
         </div>
         <div class="bg-term-bg/80 p-3 rounded-xl border border-term-border">
-          <div class="font-bold text-white mb-1">Gain potentiel (6-12M)</div>
-          <p class="text-slate-300">La hausse estimée par les experts des grandes banques européennes sur 6 à 12 mois.</p>
+          <div class="font-bold text-white mb-1">Objectif des analystes (12 mois)</div>
+          <p class="text-slate-300">L'écart entre le cours et le prix moyen visé par les analystes dans 12 mois. C'est une opinion, souvent trop optimiste, pas une promesse.</p>
         </div>
         <div class="bg-term-bg/80 p-3 rounded-xl border border-term-border">
           <div class="font-bold text-amber-300 mb-1">Attention : Action ≠ CFD</div>
@@ -135,8 +135,8 @@
     <!-- Barre de simulation budget -->
     <section class="bg-term-panel border border-term-border rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
-        <h2 class="text-sm sm:text-base font-bold text-white">Simulez vos gains en euros avant d'acheter sur XTB</h2>
-        <p class="text-xs text-slate-400 mt-0.5">Choisissez un montant test pour voir combien vous pouvez gagner ou perdre sur 6 à 12 mois.</p>
+        <h2 class="text-sm sm:text-base font-bold text-white">Traduisez les objectifs des analystes en euros</h2>
+        <p class="text-xs text-slate-400 mt-0.5">Choisissez un montant test pour voir ce qu'il deviendrait si le cours atteignait les objectifs des analystes à 12 mois. Ce n'est pas une garantie.</p>
       </div>
       <div class="flex items-center gap-2 flex-wrap" id="budget-buttons"></div>
     </section>
@@ -145,16 +145,16 @@
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="rounded-2xl bg-gradient-to-b from-emerald-950/35 to-term-panel border border-emerald-500/35 p-4 sm:p-5 space-y-4">
         <div class="border-b border-emerald-500/20 pb-3">
-          <h3 class="text-base sm:text-lg font-bold text-emerald-300">Les 3 Meilleures Actions à Acheter</h3>
-          <p class="text-xs text-slate-400">Sélectionnées pour leur solidité, l'actualité favorable et l'avis des experts</p>
+          <h3 class="text-base sm:text-lg font-bold text-emerald-300">Les 3 mieux notées par les analystes</h3>
+          <p class="text-xs text-slate-400">Plus fort potentiel moyen, avec au moins 5 analystes et un consensus à l'achat (potentiel réduit si moins de 10 analystes)</p>
         </div>
         <div id="top3-buy-grid" class="space-y-3.5"></div>
       </div>
 
       <div class="rounded-2xl bg-gradient-to-b from-rose-950/35 to-term-panel border border-rose-500/35 p-4 sm:p-5 space-y-4">
         <div class="border-b border-rose-500/20 pb-3">
-          <h3 class="text-base sm:text-lg font-bold text-rose-300">Les 3 Actions à Vendre ou Éviter</h3>
-          <p class="text-xs text-slate-400">Mauvaises nouvelles récentes ou risque élevé de baisse continue</p>
+          <h3 class="text-base sm:text-lg font-bold text-rose-300">À surveiller</h3>
+          <p class="text-xs text-slate-400">Cours au-dessus de l'objectif moyen des analystes, ou consensus « conserver » ou plus prudent</p>
         </div>
         <div id="top3-sell-grid" class="space-y-3.5"></div>
       </div>
@@ -165,7 +165,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Ce qu'il faut retenir de l'actualité aujourd'hui</span>
         <span class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
-          Statut : Gardez le cap sans racheter tous les jours
+          Synthèse rédigée par IA à partir des titres du jour
         </span>
       </div>
       <h2 id="macro-headline" class="text-base sm:text-lg font-bold text-white">--</h2>
@@ -196,7 +196,7 @@
               <th class="py-3 px-4">Entreprise</th>
               <th class="py-3 px-4">Profil de risque</th>
               <th class="py-3 px-4 text-right">Prix actuel</th>
-              <th class="py-3 px-4 text-right">Gain estimé (6-12M)</th>
+              <th class="py-3 px-4 text-right">Objectif analystes (12 mois)</th>
               <th class="py-3 px-4 text-right">Dividende / an</th>
               <th class="py-3 px-4 text-right">Détails</th>
             </tr>
@@ -205,6 +205,11 @@
         </table>
       </div>
     </section>
+    <p class="text-[11px] text-slate-500 leading-relaxed pb-4">
+      EuroPulse XTB est un outil personnel d'aide à la réflexion, pas un conseil en investissement. Les objectifs de cours proviennent du consensus publié par Yahoo Finance
+      et peuvent être incomplets ou en retard ; les textes explicatifs sont rédigés par une IA à partir de titres de presse et peuvent contenir des erreurs.
+      Les performances passées et les objectifs d'analystes ne préjugent pas des performances futures. Investir en actions comporte un risque de perte en capital.
+    </p>
   </main>
 
   <!-- Modale Fiche Détaillée & Mode d'emploi XTB -->
@@ -234,8 +239,8 @@
           <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Mode d'emploi XTB en 30 secondes (évitez les pièges)</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-200">
             <div class="bg-term-bg/80 p-2.5 rounded-xl border border-term-border">
-              <strong class="text-white block mb-0.5">1. Tapez le code exact</strong>
-              Cherchez <strong id="modal-xtb-code" class="text-sky-300">--</strong> sur l'appli XTB.
+              <strong class="text-white block mb-0.5">1. Cherchez le code</strong>
+              <strong id="modal-xtb-code" class="text-sky-300">--</strong> sur l'appli XTB (code probable : vérifiez le nom de la société).
             </div>
             <div class="bg-term-bg/80 p-2.5 rounded-xl border border-amber-500/40">
               <strong class="text-amber-300 block mb-0.5">2. Choisissez "Action" (Stocks)</strong>
@@ -251,7 +256,7 @@
         <!-- Simulateur concret -->
         <div class="bg-term-card border border-term-border rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-sm font-bold text-white">Simulateur sur 6 à 12 mois :</span>
+            <span class="text-sm font-bold text-white">Si le cours atteignait les objectifs à 12 mois :</span>
             <div class="flex items-center gap-2">
               <input id="modal-budget-input" type="number" min="10" step="10" value="100" oninput="updateModalSimulation()" class="w-24 bg-term-panel border border-term-border rounded-xl px-3 py-1.5 text-sm font-bold text-white" />
               <span class="text-xs text-slate-400">€</span>
@@ -345,84 +350,14 @@
   </div>
 
   <script>
+    // Aucune donnée inventée : tant que data.json n'est pas chargé, le site l'indique clairement.
     const FALLBACK_DATA = {
-      updatedAt: "Données intégrées (en attente de la 1ère MAJ robot)",
+      updatedAt: "données non chargées",
       macroSummary: {
-        headline: "L'intelligence artificielle et les services essentiels (eau, énergie) portent la Bourse européenne",
-        summary: "En résumé : la baisse progressive des taux d'intérêt favorise les entreprises solides qui versent des dividendes (Veolia, Crédit Agricole, Engie). En parallèle, les besoins en puces et électricité pour l'IA soutiennent Infineon et Schneider Electric. À l'inverse, prudence sur l'automobile (Stellantis) et le luxe (Kering)."
+        headline: "Chargement des données du jour…",
+        summary: "Si ce message reste affiché, le fichier data.json n'a pas pu être lu. Aucune donnée de démonstration n'est utilisée."
       },
-      stocks: [
-        {
-          id: "ifx", name: "Infineon Technologies", ticker: "IFX.DE", country: "DE", sector: "Puces électroniques & IA",
-          category: ["under50", "eurozone"], signalType: "buy", topRank: 1, streakDays: 4, riskLevel: "Dynamique",
-          dividendYield: "1,1%", price: 31.45, targetPrice: 41.50, upside: 31.9, analystCount: 24,
-          simpleReason: "Les géants de l'IA lui commandent massivement des composants pour leurs serveurs. Son prix est encore bas (< 32 €) par rapport à son potentiel.",
-          simpleActionAdvice: "Idéale pour miser une petite somme (ex. 31 € pour 1 action entière ou 50 €) et viser un rebond fort sur 6 à 12 mois.",
-          pressAndRumors: { headline: "Accélération des commandes de puces pour les centres de données IA", details: "Selon Handelsblatt, Infineon a signé un contrat pluriannuel majeur pour alimenter les serveurs IA." },
-          projections6M: [{ month: "M0", base: 31.45, bull: 31.45, bear: 31.45 }, { month: "M+6", base: 41.50, bull: 46.80, bear: 29.80 }],
-          aiAnalysis: { catalysts: ["Subventions européennes pour ses usines.", "Forte demande des serveurs IA."], risks: ["Ralentissement des ventes de voitures électriques."] }
-        },
-        {
-          id: "vie", name: "Veolia Environnement", ticker: "VIE.PA", country: "FR", sector: "Eau, Déchets & Énergie",
-          category: ["under50", "cac40"], signalType: "buy", topRank: 2, streakDays: 6, riskLevel: "Tranquille",
-          dividendYield: "4,8%", price: 29.84, targetPrice: 36.80, upside: 23.3, analystCount: 16,
-          simpleReason: "Une entreprise française solide dont tout le monde a besoin (eau, recyclage). Elle verse un beau dividende (~4,8%/an) et 13 experts sur 16 conseillent l'achat.",
-          simpleActionAdvice: "Parfaite pour débuter sereinement : action à moins de 30 €, peu agitée, avec +23% de potentiel.",
-          pressAndRumors: { headline: "Forte croissance des contrats eau aux États-Unis et en Espagne", details: "Les Échos soulignent la solidité des résultats et la régularité du dividende." },
-          projections6M: [{ month: "M0", base: 29.84, bull: 29.84, bear: 29.84 }, { month: "M+6", base: 36.80, bull: 39.80, bear: 28.90 }],
-          aiAnalysis: { catalysts: ["Revenus très stables sur l'eau et les déchets.", "Dividende attractif de ~4,8%."], risks: ["Sensibilité aux prix de l'énergie."] }
-        },
-        {
-          id: "su", name: "Schneider Electric", ticker: "SU.PA", country: "FR", sector: "Électrification & Data Centers IA",
-          category: ["cac40", "eurozone"], signalType: "buy", topRank: 3, streakDays: 3, riskLevel: "Équilibré",
-          dividendYield: "1,6%", price: 242.50, targetPrice: 282.00, upside: 16.3, analystCount: 22,
-          simpleReason: "Les centres de données IA consomment énormément d'électricité et ont besoin des équipements Schneider pour fonctionner.",
-          simpleActionAdvice: "L'action coûte 242 €, mais sur XTB vous pouvez acheter un morceau (fraction) dès 20 € ou 50 € !",
-          pressAndRumors: { headline: "Explosion des commandes de refroidissement pour data centers", details: "Le carnet de commandes dédié aux infrastructures IA croît de plus de 40% sur un an." },
-          projections6M: [{ month: "M0", base: 242.50, bull: 242.50, bear: 242.50 }, { month: "M+6", base: 282.00, bull: 312.00, bear: 230.00 }],
-          aiAnalysis: { catalysts: ["Carnet de commandes record.", "18 analystes sur 22 conseillent l'achat."], risks: ["Forte présence aux États-Unis."] }
-        },
-        {
-          id: "stlam", name: "Stellantis N.V.", ticker: "STLAM.MI", country: "EU", sector: "Automobile (Peugeot, Fiat, Jeep)",
-          category: ["under50", "cac40"], signalType: "sell", topRank: 1, streakDays: 5, riskLevel: "Dynamique",
-          dividendYield: "En baisse", price: 12.85, targetPrice: 11.20, upside: -12.8, analystCount: 25,
-          simpleReason: "Ne vous laissez pas piéger par son prix bas (12,85 €) : ses ventes reculent aux États-Unis et des rumeurs annoncent une forte baisse du dividende.",
-          simpleActionAdvice: "À éviter à l'achat pour le moment. Si vous en détenez, envisagez de vendre ou d'alléger.",
-          pressAndRumors: { headline: "Arrêts d'usines et risque de coupe du dividende", details: "La presse italienne évoque une baisse de plus de 35% du dividende l'an prochain." },
-          projections6M: [{ month: "M0", base: 12.85, bull: 12.85, bear: 12.85 }, { month: "M+6", base: 11.20, bull: 15.10, bear: 9.50 }],
-          aiAnalysis: { catalysts: ["Lancement de modèles électriques abordables."], risks: ["Concurrence chinoise et baisse des ventes US."] }
-        },
-        {
-          id: "tep", name: "Teleperformance", ticker: "TEP.PA", country: "FR", sector: "Centres d'appels & Service client",
-          category: ["cac40"], signalType: "sell", topRank: 2, streakDays: 3, riskLevel: "Dynamique",
-          dividendYield: "4,2%", price: 89.40, targetPrice: 78.00, upside: -12.7, analystCount: 16,
-          simpleReason: "Les investisseurs craignent que les robots vocaux IA remplacent progressivement une partie des centres d'appels.",
-          simpleActionAdvice: "Tendance baissière marquée : les experts estiment que le prix peut encore reculer vers 78 €.",
-          pressAndRumors: { headline: "Craintes d'automatisation du service client par l'IA", details: "Le Financial Times souligne la prudence des grands fonds sur le secteur." },
-          projections6M: [{ month: "M0", base: 89.40, bull: 89.40, bear: 89.40 }, { month: "M+6", base: 78.00, bull: 104.00, bear: 63.00 }],
-          aiAnalysis: { catalysts: ["Synergies avec Majorel."], risks: ["Remplacement progressif par l'IA générative."] }
-        },
-        {
-          id: "ker", name: "Kering", ticker: "KER.PA", country: "FR", sector: "Luxe (Gucci, Saint Laurent)",
-          category: ["cac40"], signalType: "sell", topRank: 3, streakDays: 2, riskLevel: "Dynamique",
-          dividendYield: "3,1%", price: 238.50, targetPrice: 208.00, upside: -12.8, analystCount: 24,
-          simpleReason: "Sa marque principale Gucci peine à relancer ses ventes, surtout en Asie.",
-          simpleActionAdvice: "Prudence : le redressement prend du temps, les banques abaissent leurs objectifs.",
-          pressAndRumors: { headline: "Fréquentation faible chez Gucci en Asie", details: "Les ventes restent sous pression malgré le changement de direction artistique." },
-          projections6M: [{ month: "M0", base: 238.50, bull: 238.50, bear: 238.50 }, { month: "M+6", base: 208.00, bull: 285.00, bear: 175.00 }],
-          aiAnalysis: { catalysts: ["Bonne tenue de Bottega Veneta."], risks: ["Recul des profits chez Gucci."] }
-        },
-        {
-          id: "aca", name: "Crédit Agricole S.A.", ticker: "ACA.PA", country: "FR", sector: "Banque & Assurance",
-          category: ["under50", "cac40"], signalType: "neutral", topRank: null, streakDays: 0, riskLevel: "Tranquille",
-          dividendYield: "7,4%", price: 14.12, targetPrice: 16.90, upside: 19.7, analystCount: 21,
-          simpleReason: "Une action à seulement 14,12 € qui verse l'un des plus gros dividendes du CAC 40 (~7,4%/an).",
-          simpleActionAdvice: "Très accessible avec un petit budget (ex. 3 actions pour ~42 €).",
-          pressAndRumors: { headline: "Renforcement stratégique en Italie", details: "La banque consolide ses partenariats en Italie, son 2e marché." },
-          projections6M: [{ month: "M0", base: 14.12, bull: 14.12, bear: 14.12 }, { month: "M+6", base: 16.90, bull: 18.40, bear: 13.40 }],
-          aiAnalysis: { catalysts: ["Dividende ~7,4%.", "Solidité financière."], risks: ["Fiscalité en France."] }
-        }
-      ]
+      stocks: []
     };
 
     const STORAGE_KEY = "europulse_xtb_portfolio_html_v1";
@@ -435,6 +370,11 @@
     };
 
     function formatEur(n) { return `${Number(n).toFixed(2).replace(".", ",")} €`; }
+
+    // Échappe le texte venant de data.json (actualités, IA) avant de l'insérer dans la page
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
 
     function showToast(msg) {
       const box = document.getElementById("toast-container");
@@ -463,10 +403,10 @@
         const json = await res.json();
         if (json && Array.isArray(json.stocks) && json.stocks.length > 0) {
           state.data = json;
-          if (manual) showToast("Données réelles du jour chargées depuis data.json !");
+          if (manual) showToast("Données du jour rechargées.");
         }
       } catch (e) {
-        if (manual) showToast("Fichier data.json non encore généré sur GitHub (mode démonstration actif).");
+        showToast("Impossible de lire data.json : aucune donnée affichée.");
       }
       renderAll();
     }
@@ -498,85 +438,111 @@
         `).join("");
     }
 
+    function fmtPct(v, digits = 0) {
+      if (v === null || v === undefined || !Number.isFinite(Number(v))) return "N/C";
+      const n = Number(v);
+      return `${n >= 0 ? "+" : ""}${n.toFixed(digits).replace(".", ",")} %`;
+    }
+
+    function pctClass(v) {
+      if (v === null || v === undefined) return "text-slate-400";
+      return Number(v) >= 0 ? "text-emerald-400" : "text-rose-400";
+    }
+
+    function fmtDividend(s) {
+      const y = s.dividendYieldPct;
+      return (y === null || y === undefined) ? "N/C" : `${Number(y).toFixed(1).replace(".", ",")} %`;
+    }
+
+    function sinceLabel(s, verb) {
+      const d = s.streakDays || 0;
+      return d === 0 ? `${verb} aujourd'hui` : `${verb} depuis ${d} j`;
+    }
+
+    function rangeText(s) {
+      if (s.upsideLow === null || s.upsideLow === undefined || s.upsideHigh === null || s.upsideHigh === undefined) return "";
+      return `fourchette ${fmtPct(s.upsideLow)} à ${fmtPct(s.upsideHigh)}`;
+    }
+
     function renderTop3() {
       const stocks = state.data.stocks || [];
       const buys = stocks.filter(s => s.signalType === "buy").sort((a, b) => (a.topRank || 99) - (b.topRank || 99));
       const sells = stocks.filter(s => s.signalType === "sell").sort((a, b) => (a.topRank || 99) - (b.topRank || 99));
 
-      document.getElementById("top3-buy-grid").innerHTML = buys.map((s, i) => {
-        const gainEur = (state.budget * s.upside) / 100;
+      document.getElementById("top3-buy-grid").innerHTML = buys.length ? buys.map((s, i) => {
         const shares = state.budget / s.price;
+        const lowEur = s.targetLow ? shares * s.targetLow : null;
+        const highEur = s.targetHigh ? shares * s.targetHigh : null;
         return `
           <div class="bg-term-bg/90 border border-term-border hover:border-emerald-500/50 rounded-2xl p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-extrabold text-xs">N°${i + 1} À ACHETER</span>
-                  <span class="font-bold text-white text-sm sm:text-base">${s.name}</span>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${s.riskLevel || "Équilibré"}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-extrabold text-xs">N°${i + 1}</span>
+                  <span class="font-bold text-white text-sm sm:text-base">${esc(s.name)}</span>
+                  ${s.riskLevel ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${esc(s.riskLevel)}</span>` : ""}
                 </div>
-                <div class="text-xs text-slate-400 mt-1">${s.sector} • <span class="text-emerald-300">Conseillée depuis ${s.streakDays || 1} j</span></div>
+                <div class="text-xs text-slate-400 mt-1">${esc(s.sector)} • <span class="text-emerald-300">${sinceLabel(s, "Repérée")}</span></div>
               </div>
               <div class="text-right shrink-0">
                 <div class="text-base sm:text-lg font-extrabold text-white">${formatEur(s.price)}</div>
-                <div class="text-[11px] text-slate-400">1 action</div>
+                <div class="text-[11px] text-slate-400">cours d'1 action</div>
               </div>
             </div>
             <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
-              <strong class="text-emerald-300 block mb-0.5">Pourquoi l'acheter ?</strong>
-              ${s.simpleReason}
+              <strong class="text-emerald-300 block mb-0.5">Pourquoi elle ressort</strong>
+              ${esc(s.simpleReason)}
             </div>
             <div class="grid grid-cols-2 gap-2 bg-term-card p-2.5 rounded-xl border border-term-border text-xs">
               <div>
-                <span class="text-slate-400 block">Gain estimé (6-12M) :</span>
-                <strong class="text-emerald-400 text-sm">+${gainEur.toFixed(0)} € (+${Number(s.upside).toFixed(0)}%)</strong>
+                <span class="text-slate-400 block">Objectif moyen des analystes (12 mois)</span>
+                <strong class="${pctClass(s.upside)} text-sm">${fmtPct(s.upside)}</strong>
+                <span class="text-slate-400 block text-[11px]">${esc(rangeText(s))}${s.analystCount ? ` • ${s.analystCount} analystes` : ""}</span>
               </div>
               <div>
-                <span class="text-slate-400 block">Sur XTB avec ${state.budget} € :</span>
-                <strong class="text-slate-200">${s.price <= state.budget ? `≈ ${shares.toFixed(2)} action(s)` : `Fraction ${shares.toFixed(2)}`}</strong>
+                <span class="text-slate-400 block">Vos ${state.budget} € deviendraient :</span>
+                <strong class="text-slate-200">${lowEur !== null && highEur !== null ? `${lowEur.toFixed(0)} € à ${highEur.toFixed(0)} €` : "N/C"}</strong>
+                <span class="text-slate-400 block text-[11px]">si le cours atteignait l'objectif le plus bas / le plus haut</span>
               </div>
             </div>
             <div class="flex items-center justify-between pt-1">
-              <button type="button" onclick="openDetailModal('${s.id}')" class="text-xs font-semibold text-sky-400 hover:text-sky-300 cursor-pointer">
-                Mode d'emploi XTB & détails →
+              <button type="button" onclick="openDetailModal('${esc(s.id)}')" class="text-xs font-semibold text-sky-400 hover:text-sky-300 cursor-pointer">
+                Détails & mode d'emploi XTB →
               </button>
-              <button type="button" onclick="quickAddPortfolio('${s.id}', ${state.budget})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+              <button type="button" onclick="quickAddPortfolio('${esc(s.id)}', ${state.budget})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
                 + Suivre (${state.budget} €)
               </button>
             </div>
           </div>
         `;
-      }).join("");
+      }).join("") : `<p class="text-xs text-slate-400">Aucune valeur ne remplit les critères aujourd'hui.</p>`;
 
-      document.getElementById("top3-sell-grid").innerHTML = sells.map((s, i) => {
-        const lossEur = (state.budget * Math.abs(s.upside)) / 100;
-        return `
+      document.getElementById("top3-sell-grid").innerHTML = sells.length ? sells.map((s, i) => `
           <div class="bg-term-bg/90 border border-term-border hover:border-rose-500/50 rounded-2xl p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white font-extrabold text-xs">N°${i + 1} À ÉVITER / VENDRE</span>
-                  <span class="font-bold text-white text-sm sm:text-base">${s.name}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white font-extrabold text-xs">À SURVEILLER</span>
+                  <span class="font-bold text-white text-sm sm:text-base">${esc(s.name)}</span>
                 </div>
-                <div class="text-xs text-slate-400 mt-1">${s.sector} • <span class="text-rose-300">Alerte depuis ${s.streakDays || 1} j</span></div>
+                <div class="text-xs text-slate-400 mt-1">${esc(s.sector)} • <span class="text-rose-300">${sinceLabel(s, "Signalée")}</span></div>
               </div>
               <div class="text-right shrink-0">
                 <div class="text-base sm:text-lg font-extrabold text-white">${formatEur(s.price)}</div>
               </div>
             </div>
             <div class="bg-rose-500/10 border border-rose-500/25 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
-              <strong class="text-rose-300 block mb-0.5">Pourquoi l'éviter ou la vendre ?</strong>
-              ${s.simpleReason}
+              <strong class="text-rose-300 block mb-0.5">Pourquoi la prudence</strong>
+              ${esc(s.simpleReason)}
             </div>
             <div class="flex items-center justify-between bg-term-card p-2.5 rounded-xl border border-term-border text-xs">
-              <span>Risque estimé sur ${state.budget} € : <strong class="text-rose-400">-${lossEur.toFixed(0)} € (${Number(s.upside).toFixed(0)}%)</strong></span>
-              <button type="button" onclick="openDetailModal('${s.id}')" class="font-semibold text-sky-400 hover:text-sky-300 cursor-pointer">
-                Voir les risques →
+              <span>Objectif moyen des analystes : <strong class="${pctClass(s.upside)}">${fmtPct(s.upside)}</strong>${s.analystCount ? ` (${s.analystCount} analystes)` : ""}</span>
+              <button type="button" onclick="openDetailModal('${esc(s.id)}')" class="font-semibold text-sky-400 hover:text-sky-300 cursor-pointer">
+                Voir les détails →
               </button>
             </div>
           </div>
-        `;
-      }).join("");
+        `).join("") : `<p class="text-xs text-slate-400">Aucune valeur suivie ne remplit les critères de prudence aujourd'hui.</p>`;
     }
 
     function renderTable() {
@@ -588,24 +554,25 @@
         ? "px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer"
         : "px-3 py-1.5 rounded-xl text-xs font-bold bg-term-card text-slate-300 border border-term-border cursor-pointer";
 
-      document.getElementById("stocks-tbody").innerHTML = stocks.map(s => `
-        <tr onclick="openDetailModal('${s.id}')" class="hover:bg-term-cardHover transition cursor-pointer">
+      document.getElementById("stocks-tbody").innerHTML = stocks.length ? stocks.map(s => `
+        <tr onclick="openDetailModal('${esc(s.id)}')" class="hover:bg-term-cardHover transition cursor-pointer">
           <td class="py-3.5 px-4">
             <div class="font-bold text-white flex items-center gap-2">
-              <span>${s.name}</span>
+              <span>${esc(s.name)}</span>
               ${s.price < 50 ? `<span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">&lt; 50 €</span>` : ""}
+              ${(s.dataWarnings || []).length ? `<span title="${esc(s.dataWarnings.join(" • "))}" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">donnée à vérifier</span>` : ""}
             </div>
-            <div class="text-xs text-slate-400">${s.sector} • Code XTB : ${s.ticker}</div>
+            <div class="text-xs text-slate-400">${esc(s.sector)} • Code XTB : ${esc(s.xtbCode || s.ticker)}</div>
           </td>
-          <td class="py-3.5 px-4"><span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">${s.riskLevel || "Équilibré"}</span></td>
+          <td class="py-3.5 px-4">${s.riskLevel ? `<span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">${esc(s.riskLevel)}</span>` : `<span class="text-xs text-slate-500">N/C</span>`}</td>
           <td class="py-3.5 px-4 text-right font-bold text-white">${formatEur(s.price)}</td>
-          <td class="py-3.5 px-4 text-right font-bold ${s.upside >= 0 ? "text-emerald-400" : "text-rose-400"}">${s.upside >= 0 ? "+" : ""}${Number(s.upside).toFixed(0)}%</td>
-          <td class="py-3.5 px-4 text-right text-slate-300">${s.dividendYield || "N/C"}</td>
+          <td class="py-3.5 px-4 text-right font-bold ${pctClass(s.upside)}">${fmtPct(s.upside)}${s.analystCount ? `<span class="block text-[10px] font-normal text-slate-500">${s.analystCount} analystes</span>` : ""}</td>
+          <td class="py-3.5 px-4 text-right text-slate-300">${fmtDividend(s)}</td>
           <td class="py-3.5 px-4 text-right">
-            <button type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600 text-xs font-semibold text-white">Voir l'avis</button>
+            <button type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600 text-xs font-semibold text-white">Voir</button>
           </td>
         </tr>
-      `).join("");
+      `).join("") : `<tr><td colspan="6" class="py-6 text-center text-slate-400 text-xs">Aucune donnée chargée.</td></tr>`;
     }
 
     function openDetailModal(id) {
@@ -615,28 +582,37 @@
 
       document.getElementById("modal-name").textContent = stock.name;
       document.getElementById("modal-ticker").textContent = stock.ticker;
-      document.getElementById("modal-xtb-code").textContent = stock.ticker;
-      document.getElementById("modal-risk").textContent = stock.riskLevel || "Équilibré";
+      document.getElementById("modal-xtb-code").textContent = stock.xtbCode || stock.ticker;
+      document.getElementById("modal-risk").textContent = stock.riskLevel
+        ? `${stock.riskLevel}${stock.volatility ? ` (volatilité ${String(stock.volatility).replace(".", ",")} %/an)` : ""}`
+        : "Risque N/C";
       document.getElementById("modal-risk").className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30";
-      document.getElementById("modal-sector").textContent = `${stock.sector} • Prix actuel : ${formatEur(stock.price)}`;
+      document.getElementById("modal-sector").textContent =
+        `${stock.sector} • Cours : ${formatEur(stock.price)} • 1 mois ${fmtPct(stock.perf1M, 1)} • 3 mois ${fmtPct(stock.perf3M, 1)} • 6 mois ${fmtPct(stock.perf6M, 1)}`;
 
       const reasonBox = document.getElementById("modal-reason-box");
       reasonBox.className = stock.signalType === "sell"
         ? "p-4 rounded-2xl border bg-rose-950/30 border-rose-500/40"
         : "p-4 rounded-2xl border bg-emerald-950/30 border-emerald-500/40";
-      document.getElementById("modal-reason").textContent = stock.simpleReason;
-      document.getElementById("modal-advice").textContent = `Conseil pratique : ${stock.simpleActionAdvice || ""}`;
+      document.getElementById("modal-reason").textContent = stock.simpleReason || "";
+
+      const rb = stock.ratingsBreakdown;
+      const parts = [];
+      if (rb) parts.push(`Avis des analystes ce mois-ci : ${rb.buy} achat, ${rb.hold} conserver, ${rb.sell} vente.`);
+      if (stock.analystSource) parts.push(`Source : ${stock.analystSource}.`);
+      (stock.dataWarnings || []).forEach(w => parts.push(`⚠ ${w}.`));
+      document.getElementById("modal-advice").textContent = parts.join(" ");
 
       document.getElementById("modal-budget-input").value = state.budget;
       updateModalSimulation();
 
       const cats = (stock.aiAnalysis && stock.aiAnalysis.catalysts) || [];
       const risks = (stock.aiAnalysis && stock.aiAnalysis.risks) || [];
-      document.getElementById("modal-catalysts").innerHTML = cats.map(c => `<li>✓ ${c}</li>`).join("");
-      document.getElementById("modal-risks").innerHTML = risks.map(r => `<li>! ${r}</li>`).join("");
+      document.getElementById("modal-catalysts").innerHTML = cats.length ? cats.map(c => `<li>✓ ${esc(c)}</li>`).join("") : `<li class="text-slate-500">Rien de particulier relevé.</li>`;
+      document.getElementById("modal-risks").innerHTML = risks.length ? risks.map(r => `<li>! ${esc(r)}</li>`).join("") : `<li class="text-slate-500">Rien de particulier relevé.</li>`;
 
       const press = stock.pressAndRumors || {};
-      document.getElementById("modal-press-headline").textContent = press.headline || "Suivi quotidien des actualités";
+      document.getElementById("modal-press-headline").textContent = press.headline || "Aucune actualité marquante relevée";
       document.getElementById("modal-press-details").textContent = press.details || "";
 
       document.getElementById("detail-modal").classList.remove("hidden");
@@ -651,25 +627,29 @@
       if (!stock) return;
       const budget = Math.max(1, parseFloat(document.getElementById("modal-budget-input").value) || 100);
       const shares = budget / stock.price;
-      const projs = stock.projections6M || [];
-      const last = projs[projs.length - 1] || { base: stock.targetPrice, bull: stock.targetPrice * 1.1, bear: stock.price * 0.92 };
+      const grid = document.getElementById("modal-scenarios-grid");
 
+      if (!stock.targetPrice) {
+        grid.innerHTML = `<p class="text-slate-400 sm:col-span-3">Pas d'objectif d'analystes disponible pour cette action : aucune projection n'est affichée.</p>`;
+        return;
+      }
       const cards = [
-        { label: "Si ça se passe moins bien (Prudent)", val: shares * last.bear, highlight: false },
-        { label: "Scénario le plus probable (Experts)", val: shares * last.base, highlight: true },
-        { label: "Si tout va très bien (Optimiste)", val: shares * last.bull, highlight: false }
+        { label: "Objectif le plus bas des analystes", target: stock.targetLow, highlight: false },
+        { label: "Objectif moyen des analystes", target: stock.targetPrice, highlight: true },
+        { label: "Objectif le plus haut des analystes", target: stock.targetHigh, highlight: false }
       ];
-
-      document.getElementById("modal-scenarios-grid").innerHTML = cards.map(c => {
-        const diff = c.val - budget;
+      grid.innerHTML = cards.map(c => {
+        if (!c.target) return `<div class="p-3 rounded-xl border bg-term-bg border-term-border"><span class="text-slate-400 block">${c.label}</span><strong class="text-white">N/C</strong></div>`;
+        const val = shares * c.target;
+        const diff = val - budget;
         return `
           <div class="p-3 rounded-xl border ${c.highlight ? "bg-emerald-950/30 border-emerald-500/40" : "bg-term-bg border-term-border"}">
-            <span class="text-slate-400 block">${c.label}</span>
-            <strong class="text-base text-white block mt-1">${c.val.toFixed(0)} €</strong>
+            <span class="text-slate-400 block">${c.label} (${formatEur(c.target)})</span>
+            <strong class="text-base text-white block mt-1">${val.toFixed(0)} €</strong>
             <span class="font-bold ${diff >= 0 ? "text-emerald-400" : "text-rose-400"}">${diff >= 0 ? "+" : ""}${diff.toFixed(0)} € sur ${budget} €</span>
           </div>
         `;
-      }).join("");
+      }).join("") + `<p class="text-[11px] text-slate-500 sm:col-span-3">Ce sont des objectifs d'analystes à 12 mois, pas des prévisions garanties : le cours peut aussi finir en dessous de l'objectif le plus bas.</p>`;
     }
 
     function quickAddPortfolio(id, amount, customPru = null) {
@@ -700,7 +680,7 @@
 
     function openPortfolioModal() {
       const sel = document.getElementById("pf-stock-select");
-      sel.innerHTML = (state.data.stocks || []).map(s => `<option value="${s.id}">${s.name} (${formatEur(s.price)})</option>`).join("");
+      sel.innerHTML = (state.data.stocks || []).map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${formatEur(s.price)})</option>`).join("");
       renderPortfolioModal();
       document.getElementById("portfolio-modal").classList.remove("hidden");
     }
@@ -744,17 +724,17 @@
           totalVal += curVal;
 
           let badge = `<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px]">Conserver</span>`;
-          if (gainPct >= 20 || s.price >= s.targetPrice * 0.95) {
-            badge = `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Objectif atteint : sécurisez vos gains</span>`;
+          if (s.targetPrice && s.price >= s.targetPrice * 0.95) {
+            badge = `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Proche de l'objectif moyen des analystes</span>`;
           } else if (s.signalType === "sell") {
-            badge = `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold">Conseillé de vendre</span>`;
+            badge = `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold">Sous surveillance</span>`;
           } else if (s.signalType === "buy") {
-            badge = `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Bon moment pour renforcer</span>`;
+            badge = `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Parmi les mieux notées</span>`;
           }
 
           return `
             <tr>
-              <td class="py-3 px-3"><div class="font-bold text-white">${s.name}</div><div class="mt-1">${badge}</div></td>
+              <td class="py-3 px-3"><div class="font-bold text-white">${esc(s.name)}</div><div class="mt-1">${badge}</div></td>
               <td class="py-3 px-3 text-right font-mono">${p.shares.toFixed(3)}</td>
               <td class="py-3 px-3 text-right">${formatEur(p.pru)}</td>
               <td class="py-3 px-3 text-right font-bold ${gain >= 0 ? "text-emerald-400" : "text-rose-400"}">${gain >= 0 ? "+" : ""}${formatEur(gain)} (${gainPct.toFixed(1)}%)</td>
@@ -800,7 +780,7 @@
           <div class="bg-rose-950/80 border-2 border-rose-500/60 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs sm:text-sm text-white">
               <strong class="text-rose-300 uppercase">Attention sur votre portefeuille :</strong>
-              Vous détenez <strong>${sellAlerts.join(", ")}</strong> qui passe en conseil de vente/allègement aujourd'hui.
+              Vous détenez <strong>${esc(sellAlerts.join(", "))}</strong>, qui figure aujourd'hui dans les valeurs à surveiller.
             </div>
             <button type="button" onclick="openPortfolioModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer">
               Vérifier mon portefeuille

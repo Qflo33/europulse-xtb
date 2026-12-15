@@ -1,449 +1,480 @@
+"""
+EuroPulse XTB — mise à jour quotidienne de data.json
+
+Principes (étape 1 « données fiables ») :
+- Aucun chiffre inventé : si une donnée manque, elle vaut None et le site affiche « N/C ».
+- Les signaux (mieux notées / à surveiller) sont calculés par le code, de façon transparente.
+- L'IA (Gemini) n'écrit que des explications à partir des chiffres et des titres fournis ;
+  elle ne choisit pas les signaux et ne fournit aucun chiffre.
+"""
 import os
 import json
 import time
+import math
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
 from typing import List, Dict, Any, Optional
 
 import yfinance as yf
 import feedparser
-from google import genai
-from google.genai import types
 
-# ==============================================================================
-# CONFIGURATION & LOGGING
-# ==============================================================================
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S"
+    datefmt="%Y-%m-%d %H:%M:%S",
 )
 logger = logging.getLogger("EuroPulseXTB")
 
 OUTPUT_JSON_PATH = "data.json"
 MAX_PRICE_PRIORITY_EUR = 50.0
 
-# Univers d'actions européennes suivies sur XTB (Tickers Yahoo Finance compatibles)
-# Inclut des valeurs < 50 € et des grandes valeurs CAC 40 / Zone Euro fractionnables sur XTB
+# Règles de sélection (affichées aussi sur le site, pour que tout soit vérifiable)
+MIN_ANALYSTS_FOR_RANKING = 5      # en dessous, le consensus est jugé trop mince
+FULL_CONFIDENCE_ANALYSTS = 10     # à partir de là, le potentiel compte à 100 %
+BUY_MAX_RECO_MEAN = 2.5           # échelle Yahoo : 1 = achat fort … 5 = vente
+AVOID_MIN_RECO_MEAN = 3.0         # consensus « conserver » ou pire
+SUSPECT_UPSIDE_MAX = 50.0         # potentiel > +50 % : très rare sur une grande valeur, à vérifier
+SUSPECT_UPSIDE_MIN = -60.0
+TOP_N = 3
+
+# Suffixes Yahoo -> suffixes utilisés dans l'application XTB (à confirmer dans l'app)
+YAHOO_TO_XTB_SUFFIX = {
+    ".PA": ".FR", ".AS": ".NL", ".DE": ".DE", ".MC": ".ES",
+    ".MI": ".IT", ".BR": ".BE", ".LS": ".PT", ".HE": ".FI",
+}
+
+# Univers provisoire (l'étape 2 le déplacera dans universe.csv et l'élargira)
 XTB_EUROPEAN_UNIVERSE = [
-    {"id": "ifx", "ticker": "IFX.DE", "name": "Infineon Technologies", "country": "DE", "sector": "Puces électroniques & IA", "isFractionalXTB": True},
-    {"id": "vie", "ticker": "VIE.PA", "name": "Veolia Environnement", "country": "FR", "sector": "Eau, Déchets & Énergie", "isFractionalXTB": True},
-    {"id": "su", "ticker": "SU.PA", "name": "Schneider Electric", "country": "FR", "sector": "Électrification & Data Centers IA", "isFractionalXTB": True},
-    {"id": "aca", "ticker": "ACA.PA", "name": "Crédit Agricole S.A.", "country": "FR", "sector": "Banque & Assurance", "isFractionalXTB": True},
-    {"id": "engi", "ticker": "ENGI.PA", "name": "Engie", "country": "FR", "sector": "Électricité, Gaz & Renouvelables", "isFractionalXTB": True},
-    {"id": "san", "ticker": "SAN.MC", "name": "Banco Santander", "country": "ES", "sector": "Banque (Espagne & Amérique Latine)", "isFractionalXTB": True},
-    {"id": "ora", "ticker": "ORA.PA", "name": "Orange", "country": "FR", "sector": "Télécoms (France & Afrique)", "isFractionalXTB": True},
-    {"id": "stlam", "ticker": "STLAM.MI", "name": "Stellantis N.V.", "country": "EU", "sector": "Automobile (Peugeot, Fiat, Jeep)", "isFractionalXTB": True},
-    {"id": "tep", "ticker": "TEP.PA", "name": "Teleperformance", "country": "FR", "sector": "Centres d'appels & Service client", "isFractionalXTB": True},
-    {"id": "ker", "ticker": "KER.PA", "name": "Kering", "country": "FR", "sector": "Luxe (Gucci, Saint Laurent)", "isFractionalXTB": True},
-    {"id": "ai", "ticker": "AI.PA", "name": "Air Liquide", "country": "FR", "sector": "Gaz Industriels & Hydrogène", "isFractionalXTB": True},
-    {"id": "asml", "ticker": "ASML.AS", "name": "ASML Holding", "country": "NL", "sector": "Machines pour puces IA", "isFractionalXTB": True},
-    {"id": "tte", "ticker": "TTE.PA", "name": "TotalEnergies", "country": "FR", "sector": "Énergie & Renouvelables", "isFractionalXTB": True},
-    {"id": "sap", "ticker": "SAP.DE", "name": "SAP SE", "country": "DE", "sector": "Logiciels & Cloud IA", "isFractionalXTB": True},
+    {"id": "ifx", "ticker": "IFX.DE", "name": "Infineon Technologies", "country": "DE", "sector": "Puces électroniques & IA"},
+    {"id": "vie", "ticker": "VIE.PA", "name": "Veolia Environnement", "country": "FR", "sector": "Eau, Déchets & Énergie"},
+    {"id": "su", "ticker": "SU.PA", "name": "Schneider Electric", "country": "FR", "sector": "Électrification & Data Centers"},
+    {"id": "aca", "ticker": "ACA.PA", "name": "Crédit Agricole S.A.", "country": "FR", "sector": "Banque & Assurance"},
+    {"id": "engi", "ticker": "ENGI.PA", "name": "Engie", "country": "FR", "sector": "Électricité, Gaz & Renouvelables"},
+    {"id": "san", "ticker": "SAN.MC", "name": "Banco Santander", "country": "ES", "sector": "Banque (Espagne & Amérique latine)"},
+    {"id": "ora", "ticker": "ORA.PA", "name": "Orange", "country": "FR", "sector": "Télécoms (France & Afrique)"},
+    {"id": "stla", "ticker": "STLAP.PA", "name": "Stellantis N.V.", "country": "NL", "sector": "Automobile (Peugeot, Fiat, Jeep)"},
+    {"id": "tep", "ticker": "TEP.PA", "name": "Teleperformance", "country": "FR", "sector": "Centres d'appels & Service client"},
+    {"id": "ker", "ticker": "KER.PA", "name": "Kering", "country": "FR", "sector": "Luxe (Gucci, Saint Laurent)"},
+    {"id": "ai", "ticker": "AI.PA", "name": "Air Liquide", "country": "FR", "sector": "Gaz industriels & Hydrogène"},
+    {"id": "asml", "ticker": "ASML.AS", "name": "ASML Holding", "country": "NL", "sector": "Machines pour puces"},
+    {"id": "tte", "ticker": "TTE.PA", "name": "TotalEnergies", "country": "FR", "sector": "Énergie"},
+    {"id": "sap", "ticker": "SAP.DE", "name": "SAP SE", "country": "DE", "sector": "Logiciels & Cloud"},
 ]
 
-# Flux RSS financiers français, européens et mondiaux
 RSS_FEEDS = [
     ("Les Échos - Bourse", "https://syndication.lesechos.fr/rss/rss_bourse.xml"),
     ("BFM Bourse", "https://www.tradingsat.com/rssbourse.xml"),
-    ("Zonebourse Actualités", "https://www.zonebourse.com/rss/FeedNews.php"),
+    ("Zonebourse", "https://www.zonebourse.com/rss/FeedNews.php"),
     ("Investing.com France", "https://fr.investing.com/rss/news.rss"),
 ]
 
 
 # ==============================================================================
-# 1. COLLECTE DES DONNÉES BOURSIÈRES & CONSENSUS (YAHOO FINANCE)
+# Utilitaires
 # ==============================================================================
-def fetch_stock_market_data(stock_meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """
-    Récupère les cours, historiques 6M, performances et objectifs analystes
-    pour un ticker européen donné via yfinance.
-    """
-    ticker_symbol = stock_meta["ticker"]
+def num(value: Any) -> Optional[float]:
+    """Convertit en float, ou None si absent / invalide / NaN."""
     try:
-        tk = yf.Ticker(ticker_symbol)
-        hist = tk.history(period="6mo", interval="1d")
+        f = float(value)
+    except (TypeError, ValueError):
+        return None
+    return None if math.isnan(f) or math.isinf(f) else f
 
+
+def xtb_code(ticker: str) -> str:
+    for ysuf, xsuf in YAHOO_TO_XTB_SUFFIX.items():
+        if ticker.endswith(ysuf):
+            return ticker[: -len(ysuf)] + xsuf
+    return ticker
+
+
+def pct(a: float, b: float) -> float:
+    return (a - b) / b * 100.0
+
+
+# ==============================================================================
+# 1. Données de marché et consensus (Yahoo Finance)
+# ==============================================================================
+def read_ratings_breakdown(tk: "yf.Ticker") -> Optional[Dict[str, int]]:
+    """Vraie répartition des avis du mois en cours (période '0m'), sinon None."""
+    try:
+        rec = tk.recommendations
+        if rec is None or rec.empty or "period" not in rec.columns:
+            return None
+        row = rec[rec["period"] == "0m"]
+        if row.empty:
+            return None
+        r = row.iloc[0]
+        buy = int((num(r.get("strongBuy")) or 0) + (num(r.get("buy")) or 0))
+        hold = int(num(r.get("hold")) or 0)
+        sell = int((num(r.get("sell")) or 0) + (num(r.get("strongSell")) or 0))
+        return {"buy": buy, "hold": hold, "sell": sell} if buy + hold + sell > 0 else None
+    except Exception as e:
+        logger.info(f"Répartition des avis indisponible : {e}")
+        return None
+
+
+def dividend_yield_pct(info: Dict[str, Any], price: float) -> Optional[float]:
+    """
+    Rendement en %. On part du dividende annuel en € (dividendRate) divisé par le cours :
+    c'est sans ambiguïté, alors que 'dividendYield' a changé d'unité chez Yahoo en 2025.
+    """
+    rate = num(info.get("dividendRate"))
+    if rate is not None and rate > 0 and price > 0:
+        y = rate / price * 100.0
+    else:
+        raw = num(info.get("dividendYield"))  # désormais déjà exprimé en %
+        y = raw if raw is not None and raw > 0 else None
+    if y is None or y > 20:  # au-delà de 20 %, la donnée est presque sûrement fausse
+        return None
+    return round(y, 2)
+
+
+def fetch_stock_market_data(meta: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    symbol = meta["ticker"]
+    warnings: List[str] = []
+    try:
+        tk = yf.Ticker(symbol)
+        hist = tk.history(period="6mo", interval="1d")
         if hist.empty or len(hist) < 25:
-            logger.warning(f"Historique insuffisant pour {ticker_symbol}")
+            logger.warning(f"Historique insuffisant pour {symbol}")
             return None
 
         closes = hist["Close"].dropna()
-        current_price = float(closes.iloc[-1])
-        prev_close = float(closes.iloc[-2])
-        change_day = ((current_price - prev_close) / prev_close) * 100.0
+        price = float(closes.iloc[-1])
+        prev = float(closes.iloc[-2])
 
-        # Calcul des performances passées (21 jours ~ 1M, 63 jours ~ 3M, début 6M)
-        price_1m = float(closes.iloc[-22]) if len(closes) >= 22 else float(closes.iloc[0])
-        price_3m = float(closes.iloc[-64]) if len(closes) >= 64 else float(closes.iloc[0])
-        price_6m = float(closes.iloc[0])
+        def back(n: int) -> float:
+            return float(closes.iloc[-(n + 1)]) if len(closes) > n else float(closes.iloc[0])
 
-        perf_1m = ((current_price - price_1m) / price_1m) * 100.0
-        perf_3m = ((current_price - price_3m) / price_3m) * 100.0
-        perf_6m = ((current_price - price_6m) / price_6m) * 100.0
+        perf_1m, perf_3m, perf_6m = pct(price, back(21)), pct(price, back(63)), pct(price, float(closes.iloc[0]))
 
-        # Récupération des fondamentaux & objectifs analystes
+        # Volatilité annualisée sur 6 mois -> profil de risque factuel
+        rets = closes.pct_change().dropna()
+        vol = float(rets.std() * math.sqrt(252) * 100.0) if len(rets) > 10 else None
+        if vol is None:
+            risk_level = None
+        elif vol < 20:
+            risk_level = "Tranquille"
+        elif vol < 35:
+            risk_level = "Équilibré"
+        else:
+            risk_level = "Dynamique"
+
         info = tk.info or {}
-        target_price = info.get("targetMeanPrice")
-        if not target_price or float(target_price) <= 0:
-            target_price = round(current_price * 1.08, 2)
+        currency = info.get("currency")
+        if currency and currency != "EUR":
+            warnings.append(f"Cotation en {currency}, pas en euros")
+
+        n_analysts = info.get("numberOfAnalystOpinions")
+        n_analysts = int(n_analysts) if num(n_analysts) else None
+        t_mean = num(info.get("targetMeanPrice"))
+        t_low = num(info.get("targetLowPrice"))
+        t_high = num(info.get("targetHighPrice"))
+        reco_mean = num(info.get("recommendationMean"))
+
+        upside = upside_low = upside_high = None
+        suspect = False
+        if t_mean and t_mean > 0:
+            upside = pct(t_mean, price)
+            upside_low = pct(t_low, price) if t_low else None
+            upside_high = pct(t_high, price) if t_high else None
+            if upside > SUSPECT_UPSIDE_MAX or upside < SUSPECT_UPSIDE_MIN:
+                suspect = True
+                warnings.append(f"Objectif moyen à {upside:+.0f} % du cours : écart inhabituel, à vérifier")
         else:
-            target_price = float(target_price)
+            warnings.append("Pas d'objectif de cours des analystes disponible")
 
-        upside = ((target_price - current_price) / current_price) * 100.0
-        analyst_count = int(info.get("numberOfAnalystOpinions") or 12)
-        dividend_yield_raw = info.get("dividendYield")
-        dividend_yield = (
-            f"{(float(dividend_yield_raw) * 100):.1f}%".replace(".", ",")
-            if dividend_yield_raw
-            else "N/C"
-        )
+        if n_analysts is not None and n_analysts < MIN_ANALYSTS_FOR_RANKING:
+            warnings.append(f"Seulement {n_analysts} analyste(s) : consensus peu représentatif")
 
-        # Répartition indicative des avis analystes
-        rec_mean = float(info.get("recommendationMean") or 2.2)  # 1 = Strong Buy, 5 = Sell
-        if rec_mean <= 2.0:
-            buy_cnt = max(1, int(round(analyst_count * 0.78)))
-            sell_cnt = max(0, int(round(analyst_count * 0.05)))
-        elif rec_mean <= 2.8:
-            buy_cnt = max(1, int(round(analyst_count * 0.55)))
-            sell_cnt = max(0, int(round(analyst_count * 0.12)))
-        else:
-            buy_cnt = max(1, int(round(analyst_count * 0.20)))
-            sell_cnt = max(1, int(round(analyst_count * 0.35)))
-        hold_cnt = max(0, analyst_count - buy_cnt - sell_cnt)
+        # Courbe mensuelle sur 6 mois pour le graphique
+        months_fr = ["Jan", "Fév", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"]
+        monthly = closes.resample("ME").last().tail(6)
+        history_6m = [{"month": months_fr[d.month - 1], "price": round(float(v), 2)} for d, v in monthly.items()]
 
-        # Historique mensuel simplifié sur 6 mois pour le graphique web
-        monthly_closes = closes.resample("ME").last().tail(6)
-        month_names_fr = ["Jan", "Fév", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"]
-        history_6m = []
-        for dt, val in monthly_closes.items():
-            m_label = month_names_fr[dt.month - 1]
-            history_6m.append({"month": m_label, "price": round(float(val), 2)})
-
-        # Actualités spécifiques au titre via yfinance
-        raw_news = tk.news or []
-        company_headlines = []
-        for item in raw_news[:4]:
+        headlines = []
+        for item in (tk.news or [])[:4]:
             content = item.get("content", item)
             title = content.get("title") or item.get("title")
             if title:
-                company_headlines.append(title)
+                headlines.append(title)
 
-        # Catégories pour les filtres du tableau de bord
-        categories = []
-        if current_price < MAX_PRICE_PRIORITY_EUR:
+        categories = ["eurozone"]
+        if price < MAX_PRICE_PRIORITY_EUR:
             categories.append("under50")
-        if ticker_symbol.endswith(".PA"):
-            categories.append("cac40")
-        if any(ticker_symbol.endswith(ext) for ext in [".DE", ".AS", ".MC", ".MI", ".PA"]):
-            categories.append("eurozone")
+        # NB : l'appartenance au CAC 40 sera une colonne de universe.csv (étape 2).
 
+        r1 = lambda x: round(x, 1) if x is not None else None
+        r2 = lambda x: round(x, 2) if x is not None else None
         return {
-            **stock_meta,
+            **meta,
+            "xtbCode": xtb_code(symbol),
             "category": categories,
-            "price": round(current_price, 2),
-            "changeDay": round(change_day, 2),
-            "perf1M": round(perf_1m, 1),
-            "perf3M": round(perf_3m, 1),
-            "perf6M": round(perf_6m, 1),
-            "targetPrice": round(target_price, 2),
-            "upside": round(upside, 1),
-            "analystCount": analyst_count,
-            "analystSource": "Consensus Analystes (Yahoo Finance / Refinitiv)",
-            "dividendYield": dividend_yield,
-            "ratingsBreakdown": {"buy": buy_cnt, "hold": hold_cnt, "sell": sell_cnt},
+            "currency": currency or "EUR",
+            "price": round(price, 2),
+            "changeDay": round(pct(price, prev), 2),
+            "perf1M": r1(perf_1m),
+            "perf3M": r1(perf_3m),
+            "perf6M": r1(perf_6m),
+            "volatility": r1(vol),
+            "riskLevel": risk_level,
+            "targetPrice": r2(t_mean),
+            "targetLow": r2(t_low),
+            "targetHigh": r2(t_high),
+            "upside": r1(upside),
+            "upsideLow": r1(upside_low),
+            "upsideHigh": r1(upside_high),
+            "analystCount": n_analysts,
+            "recommendationMean": r2(reco_mean),
+            "ratingsBreakdown": read_ratings_breakdown(tk),
+            "analystSource": "Consensus publié par Yahoo Finance",
+            "dividendYieldPct": dividend_yield_pct(info, price),
+            "isSuspect": suspect,
+            "dataWarnings": warnings,
             "history6M": history_6m,
-            "rawHeadlines": company_headlines,
+            "rawHeadlines": headlines,
         }
     except Exception as e:
-        logger.error(f"Erreur récupération données pour {ticker_symbol}: {e}")
+        logger.error(f"Erreur de récupération pour {symbol} : {e}")
         return None
 
 
 # ==============================================================================
-# 2. COLLECTE DES ACTUALITÉS MACRO FR / EUROPE / MONDE (FLUX RSS)
+# 2. Signaux calculés par le code (règles transparentes)
 # ==============================================================================
-def fetch_macro_headlines(limit_per_feed: int = 5) -> List[str]:
-    """Récupère les grands titres boursiers du jour via les flux RSS spécialisés."""
+def analyst_score(s: Dict[str, Any]) -> float:
+    """Potentiel moyen des analystes, réduit quand peu d'analystes suivent la valeur."""
+    confidence = min(1.0, (s["analystCount"] or 0) / FULL_CONFIDENCE_ANALYSTS)
+    return s["upside"] * confidence
+
+
+def compute_signals(stocks: List[Dict[str, Any]], previous: Optional[Dict[str, Any]]) -> None:
+    today = date.today()
+
+    def rankable(s):
+        return (
+            s["upside"] is not None
+            and not s["isSuspect"]
+            and (s["analystCount"] or 0) >= MIN_ANALYSTS_FOR_RANKING
+        )
+
+    buy_pool = [
+        s for s in stocks
+        if rankable(s) and s["upside"] > 0
+        and (s["recommendationMean"] is None or s["recommendationMean"] <= BUY_MAX_RECO_MEAN)
+    ]
+    buy_pool.sort(key=analyst_score, reverse=True)
+    buys = {s["id"]: i + 1 for i, s in enumerate(buy_pool[:TOP_N])}
+
+    avoid_pool = [
+        s for s in stocks
+        if rankable(s) and s["id"] not in buys
+        and (s["upside"] < 0 or (s["recommendationMean"] or 0) >= AVOID_MIN_RECO_MEAN)
+    ]
+    avoid_pool.sort(key=lambda s: s["upside"])
+    avoids = {s["id"]: i + 1 for i, s in enumerate(avoid_pool[:TOP_N])}
+
+    prev_by_id = {}
+    if previous and isinstance(previous.get("stocks"), list):
+        prev_by_id = {p.get("id"): p for p in previous["stocks"]}
+
+    for s in stocks:
+        if s["id"] in buys:
+            sig, rank = "buy", buys[s["id"]]
+        elif s["id"] in avoids:
+            sig, rank = "sell", avoids[s["id"]]
+        else:
+            sig, rank = "neutral", None
+        s["signalType"], s["topRank"] = sig, rank
+
+        # Date de début du signal : conservée tant que le signal ne change pas
+        p = prev_by_id.get(s["id"], {})
+        since = p.get("signalSince") if p.get("signalType") == sig else None
+        try:
+            since_d = date.fromisoformat(since) if since else today
+        except ValueError:
+            since_d = today
+        s["signalSince"] = since_d.isoformat() if sig != "neutral" else None
+        s["streakDays"] = (today - since_d).days if sig != "neutral" else 0
+        s["analystScore"] = round(analyst_score(s), 1) if rankable(s) else None
+
+
+def fr(x: float) -> str:
+    return f"{x:.2f}".replace(".", ",")
+
+
+def fact_sentence(s: Dict[str, Any]) -> str:
+    """Phrase factuelle utilisée si l'IA est indisponible."""
+    if s["upside"] is None:
+        return "Pas d'objectif de cours des analystes disponible aujourd'hui."
+    n = s["analystCount"]
+    who = f"{n} analystes" if n else "Les analystes"
+    txt = f"{who} visent en moyenne {fr(s['targetPrice'])} € à 12 mois, soit {s['upside']:+.0f} % par rapport au cours."
+    if s["targetLow"] and s["targetHigh"]:
+        txt += f" Leurs objectifs vont de {fr(s['targetLow'])} € à {fr(s['targetHigh'])} €."
+    if s.get("signalType") == "sell":
+        if s["upside"] < 0:
+            txt += " Le cours dépasse déjà cet objectif moyen."
+        elif s["recommendationMean"] is not None:
+            txt += f" Mais leur avis global reste prudent (note {s['recommendationMean']:.1f} sur une échelle de 1 = achat fort à 5 = vente)."
+    return txt
+
+
+# ==============================================================================
+# 3. Actualités (flux RSS)
+# ==============================================================================
+def fetch_macro_headlines(limit_per_feed: int = 6) -> List[str]:
     headlines = []
-    for source_name, url in RSS_FEEDS:
+    for source, url in RSS_FEEDS:
         try:
             feed = feedparser.parse(url)
             for entry in feed.entries[:limit_per_feed]:
                 title = getattr(entry, "title", "").strip()
                 if title:
-                    headlines.append(f"[{source_name}] {title}")
+                    headlines.append(f"[{source}] {title}")
         except Exception as e:
-            logger.warning(f"Impossible de lire le flux RSS {source_name}: {e}")
-    return headlines[:20]
+            logger.warning(f"Flux RSS illisible ({source}) : {e}")
+    return headlines[:24]
 
 
 # ==============================================================================
-# 3. ANALYSE PÉDAGOGIQUE & SCORING IA VIA L'API GEMINI
+# 4. Explications par l'IA (Gemini) — commentaires uniquement
 # ==============================================================================
-def analyze_with_gemini(
-    stocks: List[Dict[str, Any]],
-    macro_headlines: List[str],
-    previous_data: Optional[Dict[str, Any]]
-) -> Dict[str, Any]:
-    """
-    Envoie les données chiffrées et les actualités à Gemini pour produire :
-    - Un résumé macro en français simple
-    - Pour chaque action : explication débutant sans jargon, niveau de risque,
-      score IA (0-100), catalyseurs, risques, synthèse presse/rumeurs et projections 6-12M.
-    - Le classement Top 3 Achat et Top 3 Vente avec continuité multi-jours.
-    """
+SYSTEM_INSTRUCTION = (
+    "Tu rédiges des explications pédagogiques en français simple pour un investisseur débutant "
+    "qui utilise un PEA chez XTB. Règles strictes : "
+    "1) Tu n'inventes AUCUN chiffre : tu n'utilises que les nombres présents dans les données fournies. "
+    "2) Tu ne changes pas les signaux : 'buy' = parmi les mieux notées par les analystes, "
+    "'sell' = à surveiller (consensus prudent ou cours au-dessus de l'objectif), 'neutral' = suivie. "
+    "Ton explication doit être cohérente avec le signal ET avec le potentiel indiqué. "
+    "3) Tu ne cites une actualité que si elle figure dans les titres fournis ; sinon tu écris qu'aucune "
+    "actualité marquante n'a été relevée. 4) Pas de promesse de gain, pas d'injonction d'acheter ou de vendre. "
+    "Réponds UNIQUEMENT en JSON valide : {'macroSummary': {'headline': str, 'summary': str}, "
+    "'stocks': [{'id': str, 'simpleReason': str (2 phrases max), 'newsSentiment': entier de -2 à 2, "
+    "'pressHeadline': str, 'pressDetails': str, 'catalysts': [str], 'risks': [str]}]}"
+)
+
+
+def explain_with_gemini(stocks: List[Dict[str, Any]], macro_headlines: List[str]) -> Optional[Dict[str, Any]]:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        raise RuntimeError(
-            "La variable d'environnement GEMINI_API_KEY est manquante. "
-            "Définissez-la avant de lancer le script."
-        )
+        logger.warning("GEMINI_API_KEY absente : explications factuelles sans IA.")
+        return None
+    try:
+        from google import genai
+        from google.genai import types
+    except ImportError:
+        logger.warning("Bibliothèque google-genai absente : explications factuelles sans IA.")
+        return None
 
-    client = genai.Client(api_key=api_key)
-
-    # Historique des classements précédents pour calculer la continuité (streakDays)
-    prev_streaks = {}
-    if previous_data and isinstance(previous_data.get("stocks"), list):
-        for s in previous_data["stocks"]:
-            if s.get("signalType") in ("buy", "sell"):
-                prev_streaks[s["id"]] = {
-                    "signalType": s["signalType"],
-                    "streakDays": int(s.get("streakDays", 1))
-                }
-
-    prompt_payload = {
-        "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+    payload = {
+        "date": date.today().isoformat(),
         "macro_headlines": macro_headlines,
-        "previous_top_signals": prev_streaks,
-        "stocks_metrics": [
-            {
-                "id": s["id"],
-                "name": s["name"],
-                "ticker": s["ticker"],
-                "sector": s["sector"],
-                "price": s["price"],
-                "perf1M": s["perf1M"],
-                "perf3M": s["perf3M"],
-                "perf6M": s["perf6M"],
-                "targetPrice": s["targetPrice"],
-                "upside": s["upside"],
-                "analystCount": s["analystCount"],
-                "rawHeadlines": s["rawHeadlines"]
-            }
+        "stocks": [
+            {k: s[k] for k in (
+                "id", "name", "sector", "price", "perf1M", "perf3M", "perf6M", "signalType",
+                "targetPrice", "targetLow", "targetHigh", "upside", "analystCount",
+                "ratingsBreakdown", "dividendYieldPct", "dataWarnings", "rawHeadlines",
+            )}
             for s in stocks
-        ]
+        ],
     }
-
-    system_instruction = (
-        "Tu es un conseiller pédagogique en investissement européen pour débutants sur XTB. "
-        "Analyse les données fournies et réponds UNIQUEMENT en JSON valide sans texte autour, "
-        "avec les clés 'macroSummary' (headline, summary) et 'stocks' (liste d'objets contenant : "
-        "id, signalType ('buy', 'sell' ou 'neutral' - exactement 3 'buy' et 3 'sell'), "
-        "topRank (1, 2, 3 ou null), streakDays, riskLevel ('Tranquille', 'Équilibré' ou 'Dynamique'), "
-        "aiScore (0-100), simpleReason, simpleActionAdvice, catalysts (liste), risks (liste))."
-    )
-
-    user_prompt = (
-        "Analyse ces actions européennes du jour en français simple et sans jargon :\n"
-        + json.dumps(prompt_payload, ensure_ascii=False)
-    )
-
-    # Liste des modèles Gemini 3.5 actifs + tentatives espacées en cas de pic d'affluence (erreur 503)
-    candidate_models = [
-        "gemini-3.5-flash-lite",
-        "gemini-3.5-flash"
-    ]
-
-    for model_name in candidate_models:
-        for attempt in range(4):
+    client = genai.Client(api_key=api_key)
+    for model_name in ("gemini-3.5-flash-lite", "gemini-3.5-flash"):
+        for attempt in range(3):
             try:
-                logger.info(f"Tentative d'analyse IA avec le modèle {model_name} (essai {attempt + 1}/4)...")
-                response = client.models.generate_content(
+                logger.info(f"Explications IA avec {model_name} (essai {attempt + 1}/3)…")
+                resp = client.models.generate_content(
                     model=model_name,
-                    contents=user_prompt,
+                    contents="Données du jour :\n" + json.dumps(payload, ensure_ascii=False),
                     config=types.GenerateContentConfig(
-                        system_instruction=system_instruction,
+                        system_instruction=SYSTEM_INSTRUCTION,
                         response_mime_type="application/json",
-                        temperature=0.3,
+                        temperature=0.2,
                     ),
                 )
-                return json.loads(response.text)
+                return json.loads(resp.text)
             except Exception as e:
-                wait_sec = 5 * (attempt + 1)
-                logger.warning(f"Modèle {model_name} indisponible ({e}). Nouvel essai dans {wait_sec}s...")
-                time.sleep(wait_sec)
-
-    # Secours automatique : si les serveurs Gemini sont saturés, classement mathématique basé sur le consensus analystes
-    logger.warning("Serveurs Gemini temporairement saturés : génération automatique du classement via le consensus analystes.")
-    sorted_by_upside = sorted(stocks, key=lambda x: x["upside"], reverse=True)
-    top_buys = {s["id"]: i + 1 for i, s in enumerate(sorted_by_upside[:3])}
-    top_sells = {s["id"]: i + 1 for i, s in enumerate(list(reversed(sorted_by_upside))[:3])}
-
-    fallback_stocks = []
-    for s in stocks:
-        if s["id"] in top_buys:
-            sig, rank = "buy", top_buys[s["id"]]
-            reason = f"Les analystes visent {s['targetPrice']} € (+{s['upside']}% de potentiel) grâce à une dynamique solide."
-        elif s["id"] in top_sells:
-            sig, rank = "sell", top_sells[s["id"]]
-            reason = f"Potentiel limité ({s['upside']}%) et tendance récente fragile ({s['perf3M']}% sur 3 mois) : prudence recommandée."
-        else:
-            sig, rank = "neutral", None
-            reason = f"Valeur suivie avec un objectif moyen des banques à {s['targetPrice']} € ({s['upside']:+.1f}%)."
-
-        prev_info = prev_streaks.get(s["id"])
-        streak = (prev_info["streakDays"] + 1) if (prev_info and prev_info["signalType"] == sig) else (1 if sig != "neutral" else 0)
-
-        fallback_stocks.append({
-            "id": s["id"],
-            "signalType": sig,
-            "topRank": rank,
-            "streakDays": streak,
-            "riskLevel": "Tranquille" if abs(s["perf3M"]) < 8 else ("Équilibré" if abs(s["perf3M"]) < 15 else "Dynamique"),
-            "aiScore": max(40, min(95, int(70 + s["upside"] * 0.8))),
-            "simpleReason": reason,
-            "simpleActionAdvice": f"Accessible sur XTB à {s['price']} € (ou en fraction dès 10 €).",
-            "catalysts": [f"Objectif moyen des {s['analystCount']} analystes : {s['targetPrice']} €."],
-            "risks": ["Volatilité habituelle des marchés actions européens."]
-        })
-
-    return {
-        "macroSummary": {
-            "headline": "Les valeurs européennes portées par le consensus des analystes",
-            "summary": "Mise à jour effectuée à partir des derniers cours et objectifs des banques européennes. Privilégiez les valeurs en tête du Top 3 Achat sans dépasser 20% de votre budget par action."
-        },
-        "stocks": fallback_stocks
-    }
+                wait = 5 * (attempt + 1)
+                logger.warning(f"{model_name} indisponible ({e}). Nouvel essai dans {wait}s…")
+                time.sleep(wait)
+    logger.warning("IA indisponible : explications factuelles sans IA.")
+    return None
 
 
 # ==============================================================================
-# 4. ASSEMBLAGE FINAL & GÉNÉRATION DE DATA.JSON
+# 5. Assemblage et écriture de data.json
 # ==============================================================================
-def build_projections_6m(current_price: float, target_price: float) -> List[Dict[str, Any]]:
-    """Construit 6 points mensuels de trajectoire (Prudent / Probable / Optimiste)."""
-    months = ["M0", "M+1", "M+2", "M+3", "M+4", "M+5", "M+6"]
-    points = []
-    for i, m in enumerate(months):
-        ratio = i / 6.0
-        base = current_price + (target_price - current_price) * ratio
-        bull = current_price + (target_price * 1.12 - current_price) * ratio
-        bear = current_price * (1.0 - 0.05 * (1 - abs(ratio - 0.5))) + (target_price - current_price) * 0.15 * ratio
-        points.append({
-            "month": m,
-            "base": round(base, 2),
-            "bull": round(bull, 2),
-            "bear": round(bear, 2),
-        })
-    return points
-
-
-def run_daily_pipeline():
-    logger.info("=== Démarrage de la mise à jour quotidienne EuroPulse XTB ===")
-
-    previous_data = None
+def run_daily_pipeline() -> None:
+    logger.info("=== Mise à jour quotidienne EuroPulse XTB ===")
+    previous = None
     if os.path.exists(OUTPUT_JSON_PATH):
         try:
-            with open(OUTPUT_JSON_PATH, "r", encoding="utf-8") as f:
-                previous_data = json.load(f)
+            with open(OUTPUT_JSON_PATH, encoding="utf-8") as f:
+                previous = json.load(f)
         except Exception as e:
-            logger.warning(f"Lecture ancien data.json ignorée: {e}")
+            logger.warning(f"Ancien data.json ignoré : {e}")
 
-    # 1. Collecte des cours et consensus
-    collected_stocks = []
-    for item in XTB_EUROPEAN_UNIVERSE:
-        logger.info(f"Récupération des données marché pour {item['name']} ({item['ticker']})...")
-        data = fetch_stock_market_data(item)
-        if data:
-            collected_stocks.append(data)
-        time.sleep(0.4)  # Pause courtoise envers Yahoo Finance
+    stocks = []
+    for meta in XTB_EUROPEAN_UNIVERSE:
+        logger.info(f"Données de marché : {meta['name']} ({meta['ticker']})")
+        d = fetch_stock_market_data(meta)
+        if d:
+            stocks.append(d)
+        time.sleep(0.4)
+    if not stocks:
+        raise RuntimeError("Aucune donnée boursière collectée : data.json n'est pas modifié.")
 
-    if not collected_stocks:
-        raise RuntimeError("Aucune donnée boursière n'a pu être collectée.")
-
-    # 2. Collecte des actualités
-    logger.info("Collecte des actualités financières FR / EU / Monde...")
+    compute_signals(stocks, previous)
     macro_headlines = fetch_macro_headlines()
+    ai = explain_with_gemini(stocks, macro_headlines) or {}
+    ai_by_id = {x.get("id"): x for x in ai.get("stocks", []) if isinstance(x, dict)}
 
-    # 3. Analyse IA Gemini
-    logger.info("Analyse pédagogique et classement Top 3 Achat / Top 3 Vente via Gemini...")
-    ai_result = analyze_with_gemini(collected_stocks, macro_headlines, previous_data)
-
-    ai_by_id = {item["id"]: item for item in ai_result.get("stocks", []) if "id" in item}
-
-    # 4. Fusion des données chiffrées et de l'analyse IA
-    final_stocks = []
-    for stock in collected_stocks:
-        ai_info = ai_by_id.get(stock["id"], {})
-        signal_type = ai_info.get("signalType", "neutral")
-        if signal_type not in ("buy", "sell", "neutral"):
-            signal_type = "neutral"
-
-        merged = {
-            "id": stock["id"],
-            "name": stock["name"],
-            "ticker": stock["ticker"],
-            "country": stock["country"],
-            "sector": stock["sector"],
-            "category": stock["category"],
-            "isFractionalXTB": stock["isFractionalXTB"],
-            "signalType": signal_type,
-            "topRank": ai_info.get("topRank"),
-            "streakDays": int(ai_info.get("streakDays") or 1),
-            "riskLevel": ai_info.get("riskLevel", "Équilibré"),
-            "dividendYield": stock["dividendYield"],
-            "simpleReason": ai_info.get(
-                "simpleReason",
-                f"Potentiel estimé à {stock['upside']}% par {stock['analystCount']} analystes."
-            ),
-            "simpleActionAdvice": ai_info.get(
-                "simpleActionAdvice",
-                "Accessible sur XTB en action entière ou fractionnée dès 10 €."
-            ),
-            "price": stock["price"],
-            "changeDay": stock["changeDay"],
-            "perf1M": stock["perf1M"],
-            "perf3M": stock["perf3M"],
-            "perf6M": stock["perf6M"],
-            "aiScore": int(ai_info.get("aiScore", 75)),
-            "analystRating": "Achat Fort" if stock["upside"] >= 15 else ("Achat" if stock["upside"] > 0 else "Alléger"),
-            "analystCount": stock["analystCount"],
-            "analystSource": stock["analystSource"],
-            "targetPrice": stock["targetPrice"],
-            "upside": stock["upside"],
-            "ratingsBreakdown": stock["ratingsBreakdown"],
-            "pressAndRumors": ai_info.get("pressAndRumors", {
-                "headline": stock["rawHeadlines"][0] if stock["rawHeadlines"] else "Suivi régulier des publications financières",
-                "reliability": "Presse financière & consensus",
-                "sources": ["Les Échos", "Yahoo Finance"],
-                "shortTermImpact": "Surveillance quotidienne",
-                "details": "Synthèse générée automatiquement à partir des flux d'actualités européens."
-            }),
-            "history6M": stock["history6M"],
-            "projections6M": build_projections_6m(stock["price"], stock["targetPrice"]),
+    final = []
+    for s in stocks:
+        a = ai_by_id.get(s["id"], {})
+        sentiment = a.get("newsSentiment")
+        sentiment = int(sentiment) if isinstance(sentiment, (int, float)) and -2 <= sentiment <= 2 else None
+        out = {k: v for k, v in s.items() if k != "rawHeadlines"}
+        out.update({
+            "simpleReason": a.get("simpleReason") or fact_sentence(s),
+            "newsSentiment": sentiment,
+            "pressAndRumors": {
+                "headline": a.get("pressHeadline") or (s["rawHeadlines"][0] if s["rawHeadlines"] else "Aucune actualité marquante relevée"),
+                "details": a.get("pressDetails") or "",
+                "sources": s["rawHeadlines"],
+            },
             "aiAnalysis": {
-                "summary": ai_info.get("simpleReason", ""),
-                "catalysts": ai_info.get("catalysts", ["Consensus analystes favorable"]),
-                "risks": ai_info.get("risks", ["Volatilité habituelle des marchés actions"]),
-                "xtbStrategy": ai_info.get("simpleActionAdvice", "Investir progressivement sans dépasser 20% du budget.")
-            }
-        }
-        final_stocks.append(merged)
+                "catalysts": [c for c in a.get("catalysts", []) if isinstance(c, str)][:4],
+                "risks": [r for r in a.get("risks", []) if isinstance(r, str)][:4],
+            },
+            "aiExplained": bool(a),
+        })
+        final.append(out)
 
-    output_payload = {
-        "updatedAt": datetime.now(timezone.utc).strftime("%d/%m/%Y à %H:%M UTC"),
-        "isoTimestamp": datetime.now(timezone.utc).isoformat(),
-        "macroSummary": ai_result.get("macroSummary", {
-            "headline": "Les valeurs européennes solides et l'intelligence artificielle restent recherchées",
-            "summary": "Mise à jour quotidienne effectuée avec succès à partir des derniers cours et actualités."
-        }),
-        "stocks": final_stocks
+    now = datetime.now(timezone.utc)
+    output = {
+        "schemaVersion": 2,
+        "updatedAt": now.strftime("%d/%m/%Y à %H:%M UTC"),
+        "isoTimestamp": now.isoformat(),
+        "rules": {
+            "minAnalysts": MIN_ANALYSTS_FOR_RANKING,
+            "fullConfidenceAnalysts": FULL_CONFIDENCE_ANALYSTS,
+            "buyMaxRecoMean": BUY_MAX_RECO_MEAN,
+            "avoidMinRecoMean": AVOID_MIN_RECO_MEAN,
+            "suspectUpsideMax": SUSPECT_UPSIDE_MAX,
+        },
+        "macroSummary": ai.get("macroSummary") or {
+            "headline": "Synthèse de l'actualité indisponible aujourd'hui",
+            "summary": "Les cours et les objectifs des analystes ont bien été mis à jour ; seule l'analyse de l'actualité par l'IA n'a pas pu être produite.",
+        },
+        "macroHeadlines": macro_headlines,
+        "stocks": final,
     }
-
     with open(OUTPUT_JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump(output_payload, f, ensure_ascii=False, indent=2)
-
-    logger.info(f"=== Succès ! {len(final_stocks)} actions enregistrées dans {OUTPUT_JSON_PATH} ===")
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    logger.info(f"=== {len(final)} actions enregistrées dans {OUTPUT_JSON_PATH} ===")
 
 
 if __name__ == "__main__":
