@@ -206,6 +206,9 @@
         </table>
       </div>
     </section>
+    <!-- Bilan des signaux -->
+    <section id="track-record" class="bg-term-panel border border-term-border rounded-2xl p-5 space-y-4"></section>
+
     <p class="text-[11px] text-slate-500 leading-relaxed pb-4">
       EuroPulse XTB est un outil personnel d'aide à la réflexion, pas un conseil en investissement. Les objectifs de cours proviennent du consensus publié par Yahoo Finance
       et peuvent être incomplets ou en retard ; les textes explicatifs sont rédigés par une IA à partir de titres de presse et peuvent contenir des erreurs.
@@ -553,6 +556,75 @@
             ${buy ? `<button type="button" onclick="quickAddPortfolio('${esc(s.id)}', ${state.budget})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">+ Suivre (${state.budget} €)</button>` : ""}
           </div>
         </div>`;
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "";
+      const [y, m, d] = String(iso).split("-");
+      return d && m && y ? `${d}/${m}/${y}` : esc(iso);
+    }
+
+    function renderTrackRecord() {
+      const box = document.getElementById("track-record");
+      const tr = state.data.trackRecord;
+      const hz = HORIZONS[state.horizon];
+      const viewLabel = VIEWS[state.view].label;
+      const rules = state.horizon === "ct"
+        ? `Chaque signal « meilleure tendance » est acheté à l'ouverture de la séance suivante, puis vendu au niveau d'invalidation s'il est touché, sinon à la clôture de la ${(state.data.rules || {}).ctMaxSessions || 15}e séance.`
+        : "Chaque valeur qui entre dans un Top 3 moyen terme est achetée à l'ouverture de la séance suivante, puis vendue à l'ouverture qui suit sa sortie de tous les Top 3 (au plus tard après un an).";
+      const head = `
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Bilan des signaux — ${hz.label} <span class="text-slate-400 font-semibold">— ${esc(viewLabel)}</span></h2>
+          <p class="text-xs text-slate-400 mt-0.5">${rules} Chaque résultat est comparé à l'Euro Stoxx 50 acheté et vendu aux mêmes dates (indice hors dividendes, sans frais ni impôts).</p>
+        </div>`;
+      if (!tr || !tr.horizons || !tr.horizons[state.horizon]) {
+        box.innerHTML = head + `<p class="text-xs text-slate-400">Le bilan démarre avec la prochaine mise à jour du robot.</p>`;
+        return;
+      }
+      const H = tr.horizons[state.horizon];
+      const st = (H.byView[state.view] || {}).closed || { count: 0, measured: 0 };
+      const op = (H.byView[state.view] || {}).open || { count: 0, measured: 0 };
+      const card = (label, value, sub, cls = "text-white") => `
+        <div class="bg-term-card border border-term-border rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">${label}</div>
+          <div class="text-lg font-extrabold ${cls}">${value}</div>
+          ${sub ? `<div class="text-[11px] text-slate-500">${sub}</div>` : ""}
+        </div>`;
+      const pctTxt = v => v === undefined || v === null ? "—" : `${String(v).replace(".", ",")} %`;
+      const cards = st.measured ? [
+        card("Signaux clos", st.measured, `${op.count} en cours${H.pending ? ` • ${H.pending} en attente d'entrée` : ""}`),
+        card("Gain moyen par signal", fmtPct(st.avgReturn, 2), `Euro Stoxx 50 : ${fmtPct(st.avgBench, 2)}`, pctClass(st.avgReturn)),
+        card("Écart moyen avec l'indice", st.avgExcess === undefined ? "—" : `${st.avgExcess >= 0 ? "+" : ""}${String(st.avgExcess).replace(".", ",")} pts`, "positif = mieux que l'indice", pctClass(st.avgExcess)),
+        card("Signaux gagnants", pctTxt(st.winRate), `font mieux que l'indice : ${pctTxt(st.beatRate)}`),
+      ].join("") : card("Signaux clos", 0, `${op.count} en cours${H.pending ? ` • ${H.pending} en attente d'entrée` : ""}`);
+      const warn = st.reliable ? "" : `
+        <p class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2">
+          ${st.measured ? `Seulement ${st.measured} signal(aux) clos` : "Aucun signal clos pour l'instant"} : il en faut au moins ${tr.minTradesForConfidence} pour commencer à tirer des conclusions. D'ici là, ces chiffres relèvent surtout du hasard.
+        </p>`;
+      const rows = (H.trades || []).filter(t => (t.views || "").split("|").includes(state.view));
+      const reason = t => t.status === "clos" ? esc(t.exitReason || "") : t.status === "attente" ? "entrée à la prochaine ouverture" : `en cours (${t.sessions} séance(s))`;
+      const table = rows.length ? `
+        <div class="overflow-x-auto border border-term-border rounded-xl">
+          <table class="w-full text-left text-xs min-w-[640px]">
+            <thead><tr class="bg-term-card text-slate-400 uppercase text-[10px]">
+              <th class="py-2 px-3">Action</th><th class="py-2 px-3">Signal</th><th class="py-2 px-3 text-right">Entrée</th>
+              <th class="py-2 px-3 text-right">Sortie / dernier cours</th><th class="py-2 px-3 text-right">Résultat</th>
+              <th class="py-2 px-3 text-right">Indice</th><th class="py-2 px-3">Statut</th></tr></thead>
+            <tbody class="divide-y divide-term-border/60">
+              ${rows.slice(0, 40).map(t => `
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-white">${esc(t.name)}</td>
+                  <td class="py-2 px-3 text-slate-400">${fmtDate(t.signalDate)}</td>
+                  <td class="py-2 px-3 text-right">${t.entryPrice ? `${formatEur(t.entryPrice)}<span class="block text-[10px] text-slate-500">${fmtDate(t.entryDate)}</span>` : "—"}</td>
+                  <td class="py-2 px-3 text-right">${t.status === "clos" ? `${formatEur(t.exitPrice)}<span class="block text-[10px] text-slate-500">${fmtDate(t.exitDate)}</span>` : (t.lastPrice ? formatEur(t.lastPrice) : "—")}</td>
+                  <td class="py-2 px-3 text-right font-bold ${pctClass(t.returnPct)}">${fmtPct(t.returnPct, 1)}</td>
+                  <td class="py-2 px-3 text-right ${pctClass(t.benchPct)}">${fmtPct(t.benchPct, 1)}</td>
+                  <td class="py-2 px-3 text-slate-400">${reason(t)}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>` : `<p class="text-xs text-slate-400">Aucun signal enregistré pour cette vue pour l'instant : les premiers signaux du jour seront achetés (fictivement) à la prochaine ouverture.</p>`;
+      box.innerHTML = head + `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${cards}</div>` + warn + table;
     }
 
     function setView(v) {
@@ -941,6 +1013,7 @@
       renderViewTabs();
       renderTop3();
       renderTable();
+      renderTrackRecord();
 
       let totalVal = 0;
       const sellAlerts = [];

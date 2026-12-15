@@ -50,6 +50,12 @@ CT_OVEREXTENDED_PERF5 = 8.0       # au-delà de +8 % en 5 séances, la hausse es
 CT_STOP_ATR_MULT = 2.0            # niveau d'invalidation = cours - 2 x ATR(14)
 CT_MAX_SESSIONS = 15
 HISTORY_PATH = "history/daily.csv"
+TRADES_PATH = "history/trades.csv"
+MT_MAX_SESSIONS = 252             # un signal moyen terme est clos au plus tard après ~1 an
+MIN_TRADES_FOR_CONFIDENCE = 30    # en dessous, les statistiques du bilan sont jugées peu fiables
+TRADE_FIELDS = ["id", "horizon", "ticker", "name", "views", "signalDate", "stop", "status",
+                "entryDate", "entryPrice", "benchEntry", "exitSignalDate", "exitDate", "exitPrice",
+                "exitReason", "sessions", "lastDate", "lastPrice", "benchLast"]
 HISTORY_FIELDS = ["date", "ticker", "price", "targetMean", "targetLow", "targetHigh", "analystCount",
                   "recommendationMean", "mtScore", "ctScore", "mtRankAll", "ctRankAll", "signalType", "ctSignalType"]
 
@@ -605,6 +611,175 @@ def fact_sentence_ct(s: Dict[str, Any]) -> str:
 
 
 # ==============================================================================
+# 2 bis. Bilan : registre des signaux et mesure de leurs résultats
+# ==============================================================================
+# Règles (identiques pour tous les signaux, fixées à l'avance) :
+# - entrée au cours d'OUVERTURE de la première séance qui suit le signal (le robot tourne avant l'ouverture) ;
+# - court terme : sortie si le cours touche le niveau d'invalidation (au niveau, ou à l'ouverture si elle
+#   se fait déjà en dessous), sinon à la clôture de la 15e séance ;
+# - moyen terme : sortie à l'ouverture qui suit la sortie de tous les Top 3, au plus tard après 252 séances ;
+# - comparaison : l'indice Euro Stoxx 50 acheté et vendu aux mêmes dates (indice hors dividendes).
+def load_trades(path: str = TRADES_PATH) -> List[Dict[str, str]]:
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def save_trades(trades: List[Dict[str, Any]], path: str = TRADES_PATH) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=TRADE_FIELDS)
+        w.writeheader()
+        for t in trades:
+            w.writerow({k: ("" if t.get(k) is None else t.get(k)) for k in TRADE_FIELDS})
+
+
+def bars_after(df, after: str):
+    """Séances strictement postérieures à la date ISO 'after' : liste de (date ISO, ligne)."""
+    out = []
+    for ts, row in df.iterrows():
+        d = ts.date().isoformat() if hasattr(ts, "date") else str(ts)[:10]
+        if d > after:
+            out.append((d, row))
+    return out
+
+
+def bench_price(bench_df, day: str, field: str = "Close") -> Optional[float]:
+    """Cours de l'indice ce jour-là (ou la dernière clôture connue avant, si l'indice ne cotait pas)."""
+    if bench_df is None:
+        return None
+    best = None
+    for ts, row in bench_df.iterrows():
+        d = ts.date().isoformat()
+        if d == day:
+            return num(row.get(field))
+        if d < day:
+            best = num(row.get("Close"))
+    return best
+
+
+def update_trades(trades: List[Dict[str, Any]], histories: Dict[str, Any], bench_df) -> None:
+    for t in trades:
+        if t.get("status") == "clos":
+            continue
+        df = histories.get(t["ticker"])
+        if df is None:
+            continue
+        sessions = int(num(t.get("sessions")) or 0)
+        start = t.get("lastDate") or t["signalDate"]
+        for d, row in bars_after(df, start):
+            o, h, lo, c = (num(row.get(k)) for k in ("Open", "High", "Low", "Close"))
+            if o is None or c is None:
+                continue
+            if t["status"] == "attente":
+                t.update(status="ouvert", entryDate=d, entryPrice=round(o, 4),
+                         benchEntry=bench_price(bench_df, d, "Open"))
+                sessions = 0
+            # Moyen terme : sortie décidée la veille -> exécution à l'ouverture
+            if t["horizon"] == "mt" and t.get("exitSignalDate") and d > t["exitSignalDate"]:
+                t.update(status="clos", exitDate=d, exitPrice=round(o, 4), exitReason="sortie des Top 3",
+                         benchLast=bench_price(bench_df, d, "Open"))
+                break
+            sessions += 1
+            stop = num(t.get("stop"))
+            if t["horizon"] == "ct" and stop:
+                if o <= stop:
+                    t.update(status="clos", exitDate=d, exitPrice=round(o, 4),
+                             exitReason="ouverture sous le niveau d'invalidation", benchLast=bench_price(bench_df, d, "Open"))
+                    break
+                if lo is not None and lo <= stop:
+                    t.update(status="clos", exitDate=d, exitPrice=round(stop, 4),
+                             exitReason="niveau d'invalidation touché", benchLast=bench_price(bench_df, d))
+                    break
+            limit = CT_MAX_SESSIONS if t["horizon"] == "ct" else MT_MAX_SESSIONS
+            t.update(lastDate=d, lastPrice=round(c, 4), benchLast=bench_price(bench_df, d))
+            if sessions >= limit:
+                t.update(status="clos", exitDate=d, exitPrice=round(c, 4), exitReason=f"durée maximale ({limit} séances)")
+                break
+        t["sessions"] = sessions
+        if t.get("status") == "clos":
+            t["lastDate"], t["lastPrice"] = t["exitDate"], t["exitPrice"]
+
+
+def open_new_trades(trades: List[Dict[str, Any]], stocks: List[Dict[str, Any]], as_of: str) -> None:
+    active = {(t["horizon"], t["ticker"]): t for t in trades if t.get("status") != "clos"}
+    for s in stocks:
+        for h in ("ct", "mt"):
+            views = sorted(v for v, r in s["ranks"][h].items() if r["type"] == "buy")
+            t = active.get((h, s["ticker"]))
+            if views and t is None:
+                if h == "ct" and not s.get("ctStop"):
+                    continue
+                trades.append({
+                    "id": f"{h}-{s['ticker']}-{as_of}", "horizon": h, "ticker": s["ticker"], "name": s["name"],
+                    "views": "|".join(views), "signalDate": as_of, "stop": s.get("ctStop") if h == "ct" else None,
+                    "status": "attente", "sessions": 0,
+                })
+            elif t is not None and h == "mt":
+                if views:
+                    t["exitSignalDate"] = None   # toujours dans un Top 3 : on garde
+                elif not t.get("exitSignalDate"):
+                    t["exitSignalDate"] = as_of  # sorti de tous les Top 3 : on vendra à la prochaine ouverture
+            if t is not None and views:
+                t["views"] = "|".join(sorted(set(filter(None, (t.get("views") or "").split("|"))) | set(views)))
+
+
+def trade_returns(t: Dict[str, Any]):
+    e, last = num(t.get("entryPrice")), num(t.get("exitPrice") if t.get("status") == "clos" else t.get("lastPrice"))
+    be, bl = num(t.get("benchEntry")), num(t.get("benchLast"))
+    r = pct(last, e) if e and last else None
+    b = pct(bl, be) if be and bl else None
+    return r, b
+
+
+def summarize_trades(trades: List[Dict[str, Any]]) -> Dict[str, Any]:
+    def stats(items):
+        rs = [trade_returns(t) for t in items]
+        rs = [(r, b) for r, b in rs if r is not None and b is not None]
+        if not rs:
+            return {"count": len(items), "measured": 0}
+        n = len(rs)
+        avg = sum(r for r, _ in rs) / n
+        avg_b = sum(b for _, b in rs) / n
+        return {
+            "count": len(items), "measured": n,
+            "winRate": round(100 * sum(r > 0 for r, _ in rs) / n, 1),
+            "beatRate": round(100 * sum(r > b for r, b in rs) / n, 1),
+            "avgReturn": round(avg, 2), "avgBench": round(avg_b, 2), "avgExcess": round(avg - avg_b, 2),
+            "best": round(max(r for r, _ in rs), 2), "worst": round(min(r for r, _ in rs), 2),
+            "reliable": n >= MIN_TRADES_FOR_CONFIDENCE,
+        }
+
+    out: Dict[str, Any] = {"minTradesForConfidence": MIN_TRADES_FOR_CONFIDENCE, "horizons": {}}
+    for h in ("ct", "mt"):
+        hs = [t for t in trades if t["horizon"] == h]
+        closed = [t for t in hs if t.get("status") == "clos"]
+        opened = [t for t in hs if t.get("status") == "ouvert"]
+        by_view = {}
+        for v in VIEWS:
+            by_view[v] = {
+                "closed": stats([t for t in closed if v in (t.get("views") or "").split("|")]),
+                "open": stats([t for t in opened if v in (t.get("views") or "").split("|")]),
+            }
+        rows = []
+        for t in sorted(hs, key=lambda t: (t.get("status") == "clos", t.get("exitDate") or "", t.get("signalDate")), reverse=False):
+            r, b = trade_returns(t)
+            rows.append({k: t.get(k) for k in ("id", "ticker", "name", "views", "status", "signalDate", "entryDate",
+                                                "entryPrice", "exitDate", "exitPrice", "exitReason", "stop", "lastPrice")}
+                        | {"sessions": int(num(t.get("sessions")) or 0),
+                           "returnPct": None if r is None else round(r, 2),
+                           "benchPct": None if b is None else round(b, 2)})
+        # les 60 plus récents (en cours d'abord, puis clos du plus récent au plus ancien)
+        rows.sort(key=lambda x: (x["status"] == "clos", "" if x["status"] != "clos" else "~" + (x["exitDate"] or "")), reverse=False)
+        open_rows = [x for x in rows if x["status"] != "clos"]
+        closed_rows = sorted([x for x in rows if x["status"] == "clos"], key=lambda x: x["exitDate"] or "", reverse=True)
+        out["horizons"][h] = {"byView": by_view, "trades": (open_rows + closed_rows)[:80],
+                              "pending": sum(t.get("status") == "attente" for t in hs)}
+    return out
+
+
+# ==============================================================================
 # 3. Actualités (flux RSS)
 # ==============================================================================
 def fetch_macro_headlines(limit_per_feed: int = 6) -> List[str]:
@@ -762,6 +937,15 @@ def run_daily_pipeline() -> None:
         final.append(out)
 
     save_history(history_rows, stocks, today)
+
+    # Bilan : date des dernières cotations connues = date du signal
+    bench_df = histories.get(BENCHMARK_TICKER)
+    as_of = bench_df.index[-1].date().isoformat() if bench_df is not None and len(bench_df) else today.isoformat()
+    trades = load_trades()
+    update_trades(trades, histories, bench_df)
+    open_new_trades(trades, stocks, as_of)
+    save_trades(trades)
+    track_record = summarize_trades(trades)
     now = datetime.now(timezone.utc)
     output = {
         "schemaVersion": 3,
@@ -789,6 +973,7 @@ def run_daily_pipeline() -> None:
         },
         "macroHeadlines": macro_headlines,
         "missingTickers": missing,
+        "trackRecord": track_record,
         "universeSize": len(universe),
         "stocks": final,
     }
