@@ -15,7 +15,7 @@ import math
 import calendar
 from urllib.parse import quote_plus
 import logging
-from datetime import datetime, timezone, date
+from datetime import datetime, timezone, date, timedelta
 from typing import List, Dict, Any, Optional
 
 import yfinance as yf
@@ -774,7 +774,17 @@ def bench_price(bench_df, day: str, field: str = "Close") -> Optional[float]:
     return best
 
 
+def session_closed_cutoff() -> str:
+    """
+    Dernière date de séance TERMINÉE. Si le robot tourne pendant la journée (lancement manuel),
+    la séance du jour n'est pas finie : on l'ignore pour le bilan (Euronext ferme à 17 h 30 heure de Paris).
+    """
+    now = datetime.now(timezone.utc)
+    return now.date().isoformat() if now.hour >= 17 else (now.date() - timedelta(days=1)).isoformat()
+
+
 def update_trades(trades: List[Dict[str, Any]], histories: Dict[str, Any], bench_df) -> None:
+    cutoff = session_closed_cutoff()
     for t in trades:
         if t.get("status") == "clos":
             continue
@@ -784,6 +794,8 @@ def update_trades(trades: List[Dict[str, Any]], histories: Dict[str, Any], bench
         sessions = int(num(t.get("sessions")) or 0)
         start = t.get("lastDate") or t["signalDate"]
         for d, row in bars_after(df, start):
+            if d > cutoff:          # séance pas encore terminée
+                break
             o, h, lo, c = (num(row.get(k)) for k in ("Open", "High", "Low", "Close"))
             if o is None or c is None:
                 continue
@@ -1077,6 +1089,7 @@ def run_daily_pipeline() -> None:
     # Bilan : date des dernières cotations connues = date du signal
     bench_df = histories.get(BENCHMARK_TICKER)
     as_of = bench_df.index[-1].date().isoformat() if bench_df is not None and len(bench_df) else today.isoformat()
+    as_of = min(as_of, session_closed_cutoff())   # un signal pris en séance n'est exécuté qu'à la séance suivante
     trades = load_trades()
     update_trades(trades, histories, bench_df)
     open_new_trades(trades, stocks, as_of)

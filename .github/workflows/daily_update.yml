@@ -2,7 +2,10 @@ name: Daily Update EuroPulse XTB
 
 on:
   schedule:
-    - cron: '30 6 * * 1-5'
+    # Deux passages avant l'ouverture de la Bourse (6 h 41 et 8 h 23 heure de Paris en hiver) :
+    # GitHub saute parfois un déclenchement programmé ; tourner deux fois ne fausse rien.
+    - cron: '41 5 * * 1-5'
+    - cron: '23 7 * * 1-5'
   workflow_dispatch:
 
 permissions:
