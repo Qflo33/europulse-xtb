@@ -73,6 +73,7 @@ GROUP_LABELS = {
     "ESTOXX50": "Euro Stoxx 50",
     "MIDCAP_FR": "Valeur moyenne française",
     "ZONE_EURO_SEL": "Sélection zone euro",
+    "PORTEFEUILLE": "Ajoutée pour mon portefeuille",
 }
 # Vues du site : chaque vue a son propre Top 3 et sa propre liste « à surveiller »
 VIEWS = {
