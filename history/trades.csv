@@ -12,7 +12,7 @@ mt-ISP.MI-2026-12-15,mt,ISP.MI,Intesa Sanpaolo,under50,2026-12-15,,ouvert,2026-1
 mt-NOKIA.HE-2026-12-15,mt,NOKIA.HE,Nokia,all|estoxx50|under50,2026-12-15,,ouvert,2026-12-16,7.1,6004.83984375,,,,,1,2026-12-16,7.062,5948.72021484375
 mt-RHM.DE-2026-12-15,mt,RHM.DE,Rheinmetall,all|estoxx50,2026-12-15,,ouvert,2026-12-16,829.7,6004.83984375,,,,,1,2026-12-16,790.8,5948.72021484375
 ct-SCR.PA-2026-12-15,ct,SCR.PA,SCOR,under50,2026-12-15,36.1,ouvert,2026-12-16,37.44,6004.83984375,,,,,1,2026-12-16,37.68,5948.72021484375
-mt-VOW3.DE-2026-12-15,mt,VOW3.DE,Volkswagen (préf.),all,2026-12-15,,ouvert,2026-12-16,66.52,6004.83984375,2026-12-16,,,,1,2026-12-16,64.62,5948.72021484375
+mt-VOW3.DE-2026-12-15,mt,VOW3.DE,Volkswagen (préf.),all,2026-12-15,,ouvert,2026-12-16,66.52,6004.83984375,,,,,1,2026-12-16,64.62,5948.72021484375
 ct-WKL.AS-2026-12-15,ct,WKL.AS,Wolters Kluwer,all,2026-12-15,90.96,ouvert,2026-12-16,94.76,6004.83984375,,,,,1,2026-12-16,94.44,5948.72021484375
 ct-HO.PA-2026-12-15,ct,HO.PA,Thales,cac40,2026-12-15,252.58,ouvert,2026-12-16,268.9,6004.83984375,,,,,1,2026-12-16,265.9,5948.72021484375
 mt-STMPA.PA-2026-12-16,mt,STMPA.PA,STMicroelectronics,cac40|under50,2026-12-16,,attente,,,,,,,,0,,,
@@ -21,5 +21,6 @@ mt-ENR.DE-2026-12-16,mt,ENR.DE,Siemens Energy,all|estoxx50,2026-12-16,,attente,,
 ct-AF.PA-2026-12-16,ct,AF.PA,Air France-KLM,under50,2026-12-16,14.5,attente,,,,,,,,0,,,
 ct-ATE.PA-2026-12-16,ct,ATE.PA,Alten,all,2026-12-16,88.85,attente,,,,,,,,0,,,
 mt-NEX.PA-2026-12-16,mt,NEX.PA,Nexans,all,2026-12-16,,attente,,,,,,,,0,,,
-mt-SOI.PA-2026-12-16,mt,SOI.PA,Soitec,all,2026-12-16,,attente,,,,,,,,0,,,
+mt-SOI.PA-2026-12-16,mt,SOI.PA,Soitec,all,2026-12-16,,attente,,,,2026-12-16,,,,0,,,
 ct-KPN.AS-2026-12-16,ct,KPN.AS,KPN,under50,2026-12-16,4.46,attente,,,,,,,,0,,,
+ct-OVH.PA-2026-12-16,ct,OVH.PA,OVHcloud,under50,2026-12-16,15.57,attente,,,,,,,,0,,,
