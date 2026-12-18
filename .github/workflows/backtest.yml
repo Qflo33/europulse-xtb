@@ -5,6 +5,9 @@ on:
     # Une fois par mois (le 1er, 4 h 17 UTC) : le test sur 10 ans évolue lentement
     - cron: '17 4 1 * *'
   workflow_dispatch:
+  push:
+    branches: [amelioration-pertinence]
+    paths: [backtest_ct.py]
 
 permissions:
   contents: write
