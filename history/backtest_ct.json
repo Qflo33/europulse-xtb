@@ -1,0 +1,525 @@
+{
+  "generatedAt": "2026-12-18T13:47:06.233500+00:00",
+  "periodStart": "2016-10-20",
+  "periodEnd": "2026-12-18",
+  "universeTested": 145,
+  "reference": {
+    "ticker": "MEUD.PA",
+    "name": "ETF Stoxx Europe 600 (dividendes réinvestis)"
+  },
+  "costRoundTripPct": 0.2,
+  "rules": {
+    "rsiMin": 50.0,
+    "rsiMax": 70.0,
+    "stopAtrMult": 2.0,
+    "maxSessions": 15,
+    "minDailyValueMEUR": 1.0
+  },
+  "variants": [
+    {
+      "id": "actuelle_sans_secteur",
+      "label": "Règles actuelles (avant ce changement)",
+      "momentum": "court",
+      "regime": false,
+      "sectorCap": false,
+      "count": 4250,
+      "avgReturn": 0.15,
+      "medianReturn": -1.17,
+      "winRate": 44.9,
+      "avgRef": 0.45,
+      "avgExcess": -0.17,
+      "beatRate": 41.0,
+      "avgExcessEW": -0.36,
+      "stopRate": 42.2,
+      "avgSessions": 11.1,
+      "best": 65.4,
+      "worst": -25.6,
+      "tStat": -0.82,
+      "byYear": [
+        {
+          "year": "2016",
+          "count": 81,
+          "avgReturn": 2.78,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2017",
+          "count": 436,
+          "avgReturn": 0.72,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2018",
+          "count": 393,
+          "avgReturn": -0.56,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2019",
+          "count": 422,
+          "avgReturn": 0.04,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2020",
+          "count": 378,
+          "avgReturn": 0.19,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2021",
+          "count": 427,
+          "avgReturn": -0.28,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2022",
+          "count": 415,
+          "avgReturn": -0.15,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2023",
+          "count": 412,
+          "avgReturn": 0.09,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2024",
+          "count": 458,
+          "avgReturn": 0.0,
+          "avgExcess": -0.33,
+          "beatRate": 36.9
+        },
+        {
+          "year": "2025",
+          "count": 425,
+          "avgReturn": 0.96,
+          "avgExcess": 0.12,
+          "beatRate": 44.3
+        },
+        {
+          "year": "2026",
+          "count": 403,
+          "avgReturn": -0.08,
+          "avgExcess": -0.32,
+          "beatRate": 41.5
+        }
+      ],
+      "yearsPositive": 1,
+      "yearsTotal": 11
+    },
+    {
+      "id": "actuelle",
+      "label": "Règles actuelles + 1 valeur par secteur",
+      "momentum": "court",
+      "regime": false,
+      "sectorCap": true,
+      "count": 4314,
+      "avgReturn": 0.21,
+      "medianReturn": -1.12,
+      "winRate": 44.9,
+      "avgRef": 0.48,
+      "avgExcess": -0.17,
+      "beatRate": 40.3,
+      "avgExcessEW": -0.32,
+      "stopRate": 41.9,
+      "avgSessions": 11.1,
+      "best": 65.4,
+      "worst": -25.6,
+      "tStat": -0.81,
+      "byYear": [
+        {
+          "year": "2016",
+          "count": 84,
+          "avgReturn": 3.07,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2017",
+          "count": 451,
+          "avgReturn": 0.69,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2018",
+          "count": 395,
+          "avgReturn": -0.5,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2019",
+          "count": 426,
+          "avgReturn": 0.18,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2020",
+          "count": 377,
+          "avgReturn": 0.22,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2021",
+          "count": 442,
+          "avgReturn": -0.27,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2022",
+          "count": 413,
+          "avgReturn": 0.0,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2023",
+          "count": 421,
+          "avgReturn": 0.12,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2024",
+          "count": 466,
+          "avgReturn": 0.03,
+          "avgExcess": -0.31,
+          "beatRate": 38.1
+        },
+        {
+          "year": "2025",
+          "count": 437,
+          "avgReturn": 0.9,
+          "avgExcess": 0.01,
+          "beatRate": 40.9
+        },
+        {
+          "year": "2026",
+          "count": 402,
+          "avgReturn": 0.07,
+          "avgExcess": -0.23,
+          "beatRate": 41.7
+        }
+      ],
+      "yearsPositive": 1,
+      "yearsTotal": 11
+    },
+    {
+      "id": "actuelle_regime",
+      "label": "Règles actuelles + 1 par secteur + marché haussier",
+      "momentum": "court",
+      "regime": true,
+      "sectorCap": true,
+      "count": 3409,
+      "avgReturn": 0.19,
+      "medianReturn": -1.09,
+      "winRate": 44.7,
+      "avgRef": 0.26,
+      "avgExcess": -0.01,
+      "beatRate": 41.5,
+      "avgExcessEW": -0.29,
+      "stopRate": 41.9,
+      "avgSessions": 11.2,
+      "best": 71.9,
+      "worst": -25.6,
+      "tStat": -0.03,
+      "byYear": [
+        {
+          "year": "2016",
+          "count": 84,
+          "avgReturn": 2.88,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2017",
+          "count": 450,
+          "avgReturn": 0.69,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2018",
+          "count": 123,
+          "avgReturn": -0.18,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2019",
+          "count": 367,
+          "avgReturn": -0.25,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2020",
+          "count": 218,
+          "avgReturn": -0.54,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2021",
+          "count": 442,
+          "avgReturn": -0.27,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2022",
+          "count": 125,
+          "avgReturn": 0.73,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2023",
+          "count": 369,
+          "avgReturn": 0.07,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2024",
+          "count": 420,
+          "avgReturn": -0.04,
+          "avgExcess": -0.05,
+          "beatRate": 40.9
+        },
+        {
+          "year": "2025",
+          "count": 425,
+          "avgReturn": 0.76,
+          "avgExcess": 0.13,
+          "beatRate": 41.9
+        },
+        {
+          "year": "2026",
+          "count": 386,
+          "avgReturn": 0.09,
+          "avgExcess": -0.11,
+          "beatRate": 41.6
+        }
+      ],
+      "yearsPositive": 1,
+      "yearsTotal": 11
+    },
+    {
+      "id": "long",
+      "label": "Élan 3-6 mois + 1 par secteur",
+      "momentum": "long",
+      "regime": false,
+      "sectorCap": true,
+      "count": 3602,
+      "avgReturn": 0.33,
+      "medianReturn": -1.1,
+      "winRate": 45.0,
+      "avgRef": 0.47,
+      "avgExcess": 0.09,
+      "beatRate": 41.9,
+      "avgExcessEW": -0.22,
+      "stopRate": 43.2,
+      "avgSessions": 11.0,
+      "best": 71.9,
+      "worst": -44.4,
+      "tStat": 0.38,
+      "byYear": [
+        {
+          "year": "2016",
+          "count": 80,
+          "avgReturn": 1.98,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2017",
+          "count": 356,
+          "avgReturn": 0.87,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2018",
+          "count": 353,
+          "avgReturn": -0.91,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2019",
+          "count": 364,
+          "avgReturn": 0.19,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2020",
+          "count": 315,
+          "avgReturn": 0.42,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2021",
+          "count": 348,
+          "avgReturn": -0.33,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2022",
+          "count": 355,
+          "avgReturn": 0.29,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2023",
+          "count": 359,
+          "avgReturn": 0.27,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2024",
+          "count": 360,
+          "avgReturn": 0.74,
+          "avgExcess": 0.09,
+          "beatRate": 42.9
+        },
+        {
+          "year": "2025",
+          "count": 361,
+          "avgReturn": 0.86,
+          "avgExcess": 0.02,
+          "beatRate": 41.7
+        },
+        {
+          "year": "2026",
+          "count": 351,
+          "avgReturn": 0.46,
+          "avgExcess": 0.17,
+          "beatRate": 41.3
+        }
+      ],
+      "yearsPositive": 3,
+      "yearsTotal": 11
+    },
+    {
+      "id": "long_regime",
+      "label": "Élan 3-6 mois + 1 par secteur + marché haussier",
+      "momentum": "long",
+      "regime": true,
+      "sectorCap": true,
+      "count": 2796,
+      "avgReturn": 0.22,
+      "medianReturn": -1.07,
+      "winRate": 45.0,
+      "avgRef": 0.22,
+      "avgExcess": 0.16,
+      "beatRate": 42.7,
+      "avgExcessEW": -0.21,
+      "stopRate": 43.2,
+      "avgSessions": 11.1,
+      "best": 71.9,
+      "worst": -44.4,
+      "tStat": 0.64,
+      "byYear": [
+        {
+          "year": "2016",
+          "count": 78,
+          "avgReturn": 2.1,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2017",
+          "count": 354,
+          "avgReturn": 0.86,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2018",
+          "count": 102,
+          "avgReturn": -0.87,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2019",
+          "count": 319,
+          "avgReturn": -0.26,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2020",
+          "count": 180,
+          "avgReturn": -1.14,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2021",
+          "count": 349,
+          "avgReturn": -0.31,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2022",
+          "count": 104,
+          "avgReturn": 0.5,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2023",
+          "count": 309,
+          "avgReturn": 0.23,
+          "avgExcess": null,
+          "beatRate": null
+        },
+        {
+          "year": "2024",
+          "count": 316,
+          "avgReturn": 0.52,
+          "avgExcess": 0.26,
+          "beatRate": 45.3
+        },
+        {
+          "year": "2025",
+          "count": 347,
+          "avgReturn": 0.71,
+          "avgExcess": 0.17,
+          "beatRate": 43.2
+        },
+        {
+          "year": "2026",
+          "count": 338,
+          "avgReturn": 0.32,
+          "avgExcess": 0.09,
+          "beatRate": 40.2
+        }
+      ],
+      "yearsPositive": 3,
+      "yearsTotal": 11
+    }
+  ]
+}
