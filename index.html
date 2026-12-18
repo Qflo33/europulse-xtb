@@ -70,7 +70,7 @@
             </span>
           </div>
           <p class="text-xs text-slate-400">
-            Mis à jour automatiquement chaque matin de semaine — consensus des analystes et actualité expliqués simplement
+            Mis à jour automatiquement chaque jour de semaine — consensus des analystes et actualité expliqués simplement
           </p>
         </div>
       </div>
@@ -418,6 +418,63 @@
       selectedStockId: null,
       portfolio: []
     };
+
+    // Recherche tolérante : accents et majuscules ignorés, chaque mot tapé doit apparaître
+    // quelque part (nom, code XTB, ticker…), dans n'importe quel ordre. « Ramsay Santé » trouve donc
+    // « Ramsay Générale de Santé ».
+    function normSearch(t) {
+      return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function matchesSearch(haystack, query) {
+      const words = normSearch(query).split(/[\s,;'’-]+/).filter(Boolean);
+      const hay = normSearch(haystack);
+      return words.every(w => hay.includes(w));
+    }
+
+    // Badge « MAJ » : heure de Paris et fraîcheur des données (le robot GitHub passe souvent vers midi).
+    function renderUpdatedBadge() {
+      const el = document.getElementById("meta-updated-badge");
+      const n = (state.data.stocks || []).length;
+      const iso = state.data.isoTimestamp;
+      const base = "px-2 py-0.5 rounded-full text-[11px] font-semibold border ";
+      const ts = iso ? new Date(iso) : null;
+      if (!ts || isNaN(ts)) {
+        el.textContent = `MAJ : ${state.data.updatedAt || "--"} • ${n} actions`;
+        el.className = base + "bg-sky-500/15 text-sky-300 border-sky-500/30";
+        return;
+      }
+      const tz = "Europe/Paris";
+      const dayKey = d => new Intl.DateTimeFormat("fr-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+      const hour = new Intl.DateTimeFormat("fr-FR", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(ts).replace(":", " h ");
+      const dayLabel = new Intl.DateTimeFormat("fr-FR", { timeZone: tz, weekday: "long", day: "numeric", month: "numeric" }).format(ts);
+      const now = new Date();
+      const dataDay = dayKey(ts);
+      // Jours de semaine (lun-ven) attendus : aujourd'hui s'il en est un, et le précédent
+      const weekdays = [];
+      for (let i = 0; weekdays.length < 2 && i < 10; i++) {
+        const d = new Date(now.getTime() - i * 86400000);
+        const wd = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short" }).format(d);
+        if (wd !== "Sat" && wd !== "Sun") weekdays.push({ key: dayKey(d), isToday: i === 0 });
+      }
+      const latest = weekdays[0], previous = weekdays[1];
+      let text, tone, tip;
+      if (dataDay >= latest.key) {
+        text = `✓ À jour : ${dataDay === dayKey(now) ? "aujourd'hui" : dayLabel} à ${hour}`;
+        tone = "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+        tip = "Les données de la dernière séance sont chargées.";
+      } else if (latest.isToday && dataDay >= previous.key) {
+        text = `⏳ Données de ${dayLabel} à ${hour} — mise à jour du jour pas encore passée`;
+        tone = "bg-amber-500/15 text-amber-300 border-amber-500/30";
+        tip = "Le robot GitHub tourne en général entre midi et 15 h. Revenez plus tard ou cliquez sur Actualiser.";
+      } else {
+        text = `⚠ Pas de mise à jour depuis ${dayLabel} à ${hour}`;
+        tone = "bg-rose-500/15 text-rose-300 border-rose-500/30";
+        tip = "Au moins un jour de semaine a été manqué : vérifiez l'onglet Actions du dépôt GitHub.";
+      }
+      el.textContent = `${text} • ${n} actions`;
+      el.title = tip;
+      el.className = base + tone;
+    }
 
     function formatEur(n) { return `${Number(n).toFixed(2).replace(".", ",")} €`; }
 
@@ -905,10 +962,10 @@
     }
 
     function renderTable() {
-      const q = (state.search || "").trim().toLowerCase();
+      const q = (state.search || "").trim();
       const stocks = (state.data.stocks || [])
         .filter(VIEWS[state.view].test)
-        .filter(s => !q || `${s.name} ${s.xtbCode || ""} ${s.ticker} ${s.sector}`.toLowerCase().includes(q))
+        .filter(s => !q || matchesSearch(`${s.name} ${s.xtbCode || ""} ${s.ticker} ${s.sector}`, q))
         .sort(state.horizon === "ct"
           ? (a, b) => (b.ctScore ?? -999) - (a.ctScore ?? -999) || (b.rs20 ?? -999) - (a.rs20 ?? -999)
           : (a, b) => (b.analystScore ?? -999) - (a.analystScore ?? -999) || (b.upside ?? -999) - (a.upside ?? -999));
@@ -1070,10 +1127,9 @@
     }
 
     function fillPortfolioSelect(query = "") {
-      const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      const q = norm(query).trim();
+      const q = String(query || "").trim();
       const list = (state.data.stocks || [])
-        .filter(s => !q || norm(`${s.name} ${s.xtbCode || ""} ${s.ticker}`).includes(q))
+        .filter(s => !q || matchesSearch(`${s.name} ${s.xtbCode || ""} ${s.ticker} ${s.sector}`, q))
         .sort((a, b) => a.name.localeCompare(b.name, "fr"));
       const sel = document.getElementById("pf-stock-select");
       sel.innerHTML = list.length
@@ -1181,7 +1237,7 @@
     }
 
     function renderAll() {
-      document.getElementById("meta-updated-badge").textContent = `MAJ : ${state.data.updatedAt || "--"} • ${(state.data.stocks || []).length} actions`;
+      renderUpdatedBadge();
       const macro = state.data.macroSummary || {};
       document.getElementById("macro-headline").textContent = macro.headline || "";
       document.getElementById("macro-summary").textContent = macro.summary || "";
