@@ -62,8 +62,10 @@ CT_OVEREXTENDED_PERF5 = 8.0       # au-delà de +8 % en 5 séances, la hausse es
 CT_STOP_ATR_MULT = 2.0            # niveau d'invalidation = cours - 2 x ATR(14)
 CT_MAX_SESSIONS = 15
 CT_EARNINGS_BUFFER_DAYS = 10      # pas de signal court terme si la société publie ses résultats dans les 10 jours
-CT_MOMENTUM = "court"             # "court" : élan 20 séances ; "long" : élan 60-120 séances (choisi par backtest)
-CT_REQUIRE_BULL_MARKET = False    # True : pas de signal d'achat court terme si l'Euro Stoxx 50 est sous sa MM200
+# Choix issus du backtest 2016-2026 (history/backtest_ct.json) : l'élan 3-6 mois avec filtre de marché est la variante
+# qui perd le moins face aux mêmes actions et à l'ETF ; aucune variante ne montre d'avantage net.
+CT_MOMENTUM = "long"              # "court" : élan 20 séances ; "long" : élan 60-120 séances
+CT_REQUIRE_BULL_MARKET = True     # pas de signal d'achat court terme si l'Euro Stoxx 50 est sous sa moyenne 200 jours
 # Limite de diversification : au plus une valeur par famille de secteurs dans chaque Top 3
 SECTOR_FAMILIES = {
     "Équipementier automobile": "Automobile", "Pneumatiques": "Automobile",
@@ -75,9 +77,9 @@ SECTOR_FAMILIES = {
 # Référence du bilan : un ETF Europe dont le cours inclut les dividendes (capitalisant ou cours ajusté),
 # pour comparer à ce que rapporterait vraiment un ETF Europe gardé en PEA. Premier disponible retenu.
 REFERENCE_ETF_CANDIDATES = [
-    ("EXSA.DE", "ETF Stoxx Europe 600 (dividendes réinvestis)"),   # cotation depuis 2004
+    ("CSX5.AS", "ETF Euro Stoxx 50 (dividendes réinvestis)"),     # le plus long historique sur Yahoo
+    ("EXSA.DE", "ETF Stoxx Europe 600 (dividendes réinvestis)"),
     ("MEUD.PA", "ETF Stoxx Europe 600 (dividendes réinvestis)"),
-    ("CSX5.AS", "ETF Euro Stoxx 50 (dividendes réinvestis)"),
 ]
 COST_ROUND_TRIP_PCT = 0.2         # spread estimé à l'achat + à la vente chez XTB (0 % de commission sous 100 k€/mois)
 HISTORY_PATH = "history/daily.csv"
