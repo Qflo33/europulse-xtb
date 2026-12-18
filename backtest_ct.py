@@ -99,7 +99,9 @@ def run() -> None:
     data = download(list(metas) + [BENCHMARK_TICKER] + ref_syms)
     if BENCHMARK_TICKER not in data:
         raise RuntimeError("Euro Stoxx 50 indisponible")
-    ref_sym, ref_name = next(((t, n) for t, n in REFERENCE_ETF_CANDIDATES if t in data), (None, None))
+    # Référence la plus ancienne disponible, pour couvrir toute la période testée
+    avail = [(t, n) for t, n in REFERENCE_ETF_CANDIDATES if t in data]
+    ref_sym, ref_name = max(avail, key=lambda tn: len(data[tn[0]])) if avail else (None, None)
     if not ref_sym:
         raise RuntimeError("Aucun ETF de référence disponible")
     log.info(f"{len([s for s in metas if s in data])} actions, référence {ref_sym}")
@@ -258,9 +260,11 @@ def run() -> None:
         for y in sorted(by_year):
             sm = summarize(by_year[y])
             years.append({"year": y, "count": sm["count"], "avgReturn": sm["avgReturn"],
-                          "avgExcess": sm.get("avgExcess"), "beatRate": sm.get("beatRate")})
+                          "avgExcess": sm.get("avgExcess"), "beatRate": sm.get("beatRate"),
+                          "avgExcessEW": sm.get("avgExcessEW")})
         payload_variants.append({**v, **summarize(trades), "byYear": years,
                                  "yearsPositive": sum(1 for y in years if (y["avgExcess"] or 0) > 0),
+                                 "yearsPositiveEW": sum(1 for y in years if (y["avgExcessEW"] or 0) > 0),
                                  "yearsTotal": len(years)})
 
     first = cal[start_i].date().isoformat()
@@ -284,4 +288,3 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
-

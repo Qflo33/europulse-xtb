@@ -42,7 +42,17 @@ TOP_N = 3
 
 # Moyen terme : prise en compte de l'évolution de l'objectif moyen des analystes
 REVISION_MIN_DAYS, REVISION_TARGET_DAYS, REVISION_MAX_DAYS = 20, 30, 45
-REVISION_CAP = 10.0               # bonus/malus plafonné à ±10 points
+REVISION_CAP = 15.0               # bonus/malus plafonné à ±15 points
+REVISION_WEIGHT = 1.5             # une révision de +4 % de l'objectif vaut +6 points
+DISPERSION_FREE_PTS = 60.0        # écart normal entre objectif le plus haut et le plus bas (en points de %)
+DISPERSION_PENALTY_PER_PT = 0.1   # au-delà : -0,1 point de score par point d'écart…
+DISPERSION_PENALTY_CAP = 15.0     # … plafonné à -15
+# Qualité des données : la valeur est écartée des classements si l'un de ces contrôles échoue
+QC_PRICE_GAP_PCT = 8.0            # cours Yahoo « temps réel » vs dernier cours de l'historique
+QC_STALE_DAYS = 6                 # pas de cotation depuis plus de 6 jours
+QC_DAILY_JUMP_PCT = 35.0          # variation d'une séance sur 20 jours (opération sur le capital ?)
+QC_TARGET_JUMP_PCT = 30.0         # objectif moyen qui bouge de plus de 30 % d'un jour à l'autre
+QC_DIVIDEND_MAX_PCT = 12.0        # rendement au-delà duquel la donnée est jugée douteuse
 
 # Court terme (2 à 15 séances) : règles de tendance et d'élan
 BENCHMARK_TICKER = "^STOXX50E"    # Euro Stoxx 50, référence de comparaison
@@ -51,6 +61,9 @@ CT_RSI_MIN, CT_RSI_MAX = 50.0, 70.0
 CT_OVEREXTENDED_PERF5 = 8.0       # au-delà de +8 % en 5 séances, la hausse est jugée trop étirée
 CT_STOP_ATR_MULT = 2.0            # niveau d'invalidation = cours - 2 x ATR(14)
 CT_MAX_SESSIONS = 15
+CT_EARNINGS_BUFFER_DAYS = 10      # pas de signal court terme si la société publie ses résultats dans les 10 jours
+CT_MOMENTUM = "court"             # "court" : élan 20 séances ; "long" : élan 60-120 séances (choisi par backtest)
+CT_REQUIRE_BULL_MARKET = False    # True : pas de signal d'achat court terme si l'Euro Stoxx 50 est sous sa MM200
 # Limite de diversification : au plus une valeur par famille de secteurs dans chaque Top 3
 SECTOR_FAMILIES = {
     "Équipementier automobile": "Automobile", "Pneumatiques": "Automobile",
@@ -62,8 +75,8 @@ SECTOR_FAMILIES = {
 # Référence du bilan : un ETF Europe dont le cours inclut les dividendes (capitalisant ou cours ajusté),
 # pour comparer à ce que rapporterait vraiment un ETF Europe gardé en PEA. Premier disponible retenu.
 REFERENCE_ETF_CANDIDATES = [
+    ("EXSA.DE", "ETF Stoxx Europe 600 (dividendes réinvestis)"),   # cotation depuis 2004
     ("MEUD.PA", "ETF Stoxx Europe 600 (dividendes réinvestis)"),
-    ("EXSA.DE", "ETF Stoxx Europe 600 (dividendes réinvestis)"),
     ("CSX5.AS", "ETF Euro Stoxx 50 (dividendes réinvestis)"),
 ]
 COST_ROUND_TRIP_PCT = 0.2         # spread estimé à l'achat + à la vente chez XTB (0 % de commission sous 100 k€/mois)
@@ -195,14 +208,22 @@ def read_ratings_breakdown(tk: "yf.Ticker") -> Optional[Dict[str, int]]:
         return None
 
 
-def dividend_yield_pct(info: Dict[str, Any], price: float, warnings: List[str]) -> Optional[float]:
+def dividend_yield_pct(info: Dict[str, Any], price: float, warnings: List[str],
+                       paid12m: Optional[float] = None) -> Optional[float]:
     """
-    Rendement en %. On confronte trois mesures publiées par Yahoo :
-    - dividende annuel prévu (dividendRate) / cours ;
-    - dividendYield (exprimé en % depuis 2025) ;
-    - dividendes versés sur 12 mois (trailingAnnualDividendRate) / cours.
-    On retient la plus prudente (la plus basse) et on signale les écarts importants.
+    Rendement en %.
+    1) Priorité aux dividendes réellement versés sur les 12 derniers mois (historique des cours) : c'est un fait.
+    2) Sinon, on confronte trois mesures publiées par Yahoo et on retient la plus prudente (la plus basse) :
+       dividende annuel prévu (dividendRate), dividendYield, dividendes versés sur 12 mois selon Yahoo.
+    Les écarts importants et les rendements anormalement élevés sont signalés.
     """
+    if paid12m is not None and price > 0:
+        if paid12m <= 0:
+            return None
+        paid = paid12m / price * 100.0
+        if paid > QC_DIVIDEND_MAX_PCT:
+            warnings.append(f"Rendement du dividende très élevé ({paid:.1f} %) : dividende exceptionnel ou donnée à vérifier".replace(".", ","))
+        return round(paid, 2)
     candidates = []
     rate = num(info.get("dividendRate"))
     if rate and rate > 0 and price > 0:
@@ -225,11 +246,11 @@ def dividend_yield_pct(info: Dict[str, Any], price: float, warnings: List[str]) 
 
 
 def download_histories(symbols: List[str]) -> Dict[str, Any]:
-    """Télécharge en une fois 6 mois de cours (ouverture, plus haut, plus bas, clôture, volume)."""
+    """Télécharge en une fois 1 an de cours (ouverture, plus haut, plus bas, clôture, volume, dividendes versés)."""
     out = {}
     try:
-        df = yf.download(symbols, period="6mo", interval="1d", group_by="ticker",
-                         auto_adjust=True, threads=True, progress=False)
+        df = yf.download(symbols, period="1y", interval="1d", group_by="ticker",
+                         auto_adjust=True, actions=True, threads=True, progress=False)
         for sym in symbols:
             try:
                 sub = (df[sym] if len(symbols) > 1 else df).dropna(subset=["Close"])
@@ -263,6 +284,7 @@ def technicals(df) -> Dict[str, Optional[float]]:
 
     mm20 = float(c.tail(20).mean()) if len(c) >= 20 else None
     mm50 = float(c.tail(50).mean()) if len(c) >= 50 else None
+    mm200 = float(c.tail(200).mean()) if len(c) >= 200 else None
     delta = c.diff()
     gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
     loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
@@ -276,8 +298,8 @@ def technicals(df) -> Dict[str, Optional[float]]:
     if "Volume" in df.columns:
         v = (c * df["Volume"].astype(float)).tail(20).mean()
         value20 = float(v) / 1e6 if v == v else None
-    return {"price": price, "mm20": mm20, "mm50": mm50, "rsi14": rsi, "atr14": atr,
-            "perf5": perf(5), "perf20": perf(20), "perf60": perf(60), "dailyValueMEUR": value20}
+    return {"price": price, "mm20": mm20, "mm50": mm50, "mm200": mm200, "rsi14": rsi, "atr14": atr,
+            "perf5": perf(5), "perf20": perf(20), "perf60": perf(60), "perf120": perf(120), "dailyValueMEUR": value20}
 
 
 def fetch_stock_market_data(meta: Dict[str, Any], hist=None) -> Optional[Dict[str, Any]]:
@@ -299,10 +321,10 @@ def fetch_stock_market_data(meta: Dict[str, Any], hist=None) -> Optional[Dict[st
         def back(n: int) -> float:
             return float(closes.iloc[-(n + 1)]) if len(closes) > n else float(closes.iloc[0])
 
-        perf_1m, perf_3m, perf_6m = pct(price, back(21)), pct(price, back(63)), pct(price, float(closes.iloc[0]))
+        perf_1m, perf_3m, perf_6m = pct(price, back(21)), pct(price, back(63)), pct(price, back(126))
 
         # Volatilité annualisée sur 6 mois -> profil de risque factuel
-        rets = closes.pct_change().dropna()
+        rets = closes.tail(127).pct_change().dropna()
         vol = float(rets.std() * math.sqrt(252) * 100.0) if len(rets) > 10 else None
         if vol is None:
             risk_level = None
@@ -317,6 +339,34 @@ def fetch_stock_market_data(meta: Dict[str, Any], hist=None) -> Optional[Dict[st
         currency = info.get("currency")
         if currency and currency != "EUR":
             warnings.append(f"Cotation en {currency}, pas en euros")
+
+        # Contrôles de fiabilité : une valeur qui échoue est affichée mais écartée des classements
+        quality: List[str] = []
+        live = num(info.get("regularMarketPrice")) or num(info.get("currentPrice"))
+        if live and abs(pct(price, live)) > QC_PRICE_GAP_PCT:
+            quality.append(f"Cours incohérent entre deux sources Yahoo ({price:.2f} € contre {live:.2f} €)".replace(".", ","))
+        last_day = closes.index[-1].date()
+        if (date.today() - last_day).days > QC_STALE_DAYS:
+            quality.append(f"Pas de cotation depuis le {last_day.strftime('%d/%m/%Y')}")
+        jumps = closes.tail(21).pct_change().dropna()
+        if len(jumps) and float(jumps.abs().max()) * 100 > QC_DAILY_JUMP_PCT:
+            jd = jumps.abs().idxmax()
+            quality.append(f"Variation brutale de {float(jumps[jd]) * 100:+.0f} % le {jd.strftime('%d/%m')} "
+                           "(augmentation de capital, division du titre ?) : à vérifier")
+        warnings.extend(quality)
+        paid12m = None
+        if "Dividends" in hist.columns:
+            cutoff = closes.index[-1] - timedelta(days=365)
+            paid12m = float(hist["Dividends"][hist.index > cutoff].fillna(0).sum())
+
+        earn = None
+        for key in ("earningsTimestampStart", "earningsTimestamp", "earningsTimestampEnd"):
+            ts = num(info.get(key))
+            if ts:
+                d = datetime.fromtimestamp(ts, tz=timezone.utc).date()
+                if d >= date.today():
+                    earn = d
+                    break
 
         n_analysts = info.get("numberOfAnalystOpinions")
         n_analysts = int(n_analysts) if num(n_analysts) else None
@@ -374,8 +424,10 @@ def fetch_stock_market_data(meta: Dict[str, Any], hist=None) -> Optional[Dict[st
             "recommendationMean": r2(reco_mean),
             "ratingsBreakdown": read_ratings_breakdown(tk),
             "analystSource": "Consensus publié par Yahoo Finance",
-            "dividendYieldPct": dividend_yield_pct(info, price, warnings),
-            "isSuspect": suspect,
+            "dividendYieldPct": dividend_yield_pct(info, price, warnings, paid12m),
+            "isSuspect": suspect or bool(quality),
+            "qualityIssues": quality,
+            "nextEarnings": earn.isoformat() if earn and (earn - date.today()).days <= 120 else None,
             "dataWarnings": warnings,
             "history6M": history_6m,
             "rawHeadlines": [],
@@ -383,9 +435,9 @@ def fetch_stock_market_data(meta: Dict[str, Any], hist=None) -> Optional[Dict[st
             "spark": [float(f"{float(v):.4g}") for v in closes.tail(130)],
             "sparkStart": closes.index[-min(len(closes), 130)].date().isoformat(),
             "sparkEnd": closes.index[-1].date().isoformat(),
-            "mm20": r2(tech["mm20"]), "mm50": r2(tech["mm50"]), "rsi14": r1(tech["rsi14"]),
+            "mm20": r2(tech["mm20"]), "mm50": r2(tech["mm50"]), "mm200": r2(tech["mm200"]), "rsi14": r1(tech["rsi14"]),
             "atr14": r2(tech["atr14"]), "perf5": r1(tech["perf5"]), "perf20": r1(tech["perf20"]),
-            "perf60": r1(tech["perf60"]), "dailyValueMEUR": r1(tech["dailyValueMEUR"]),
+            "perf60": r1(tech["perf60"]), "perf120": r1(tech["perf120"]), "dailyValueMEUR": r1(tech["dailyValueMEUR"]),
         }
     except Exception as e:
         logger.error(f"Erreur de récupération pour {symbol} : {e}")
@@ -409,10 +461,25 @@ def rankable(s: Dict[str, Any]) -> bool:
     )
 
 
+def mt_downtrend(s: Dict[str, Any]) -> bool:
+    """Tendance de fond baissière : cours ET moyenne 50 jours sous la moyenne 200 jours."""
+    return (s.get("mm200") is not None and s.get("mm50") is not None
+            and s["price"] < s["mm200"] and s["mm50"] < s["mm200"])
+
+
+def dispersion_penalty(s: Dict[str, Any]) -> float:
+    """Malus quand les analystes sont très en désaccord (objectif le plus haut très loin du plus bas)."""
+    lo, hi = s.get("upsideLow"), s.get("upsideHigh")
+    if lo is None or hi is None:
+        return 0.0
+    return min(DISPERSION_PENALTY_CAP, DISPERSION_PENALTY_PER_PT * max(0.0, (hi - lo) - DISPERSION_FREE_PTS))
+
+
 def is_buy_candidate(s: Dict[str, Any]) -> bool:
     return (
         rankable(s) and s["upside"] > 0
         and (s["recommendationMean"] is None or s["recommendationMean"] <= BUY_MAX_RECO_MEAN)
+        and not mt_downtrend(s)
     )
 
 
@@ -450,6 +517,23 @@ def save_history(rows: List[Dict[str, str]], stocks: List[Dict[str, Any]], today
             w.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in HISTORY_FIELDS})
 
 
+def check_day_jumps(stocks: List[Dict[str, Any]], rows: List[Dict[str, str]], today: date) -> None:
+    """Objectif moyen des analystes qui change brutalement depuis la veille : donnée probablement erronée."""
+    last: Dict[str, tuple] = {}
+    for r in rows:
+        d = r.get("date") or ""
+        if d < today.isoformat() and num(r.get("targetMean")) and d >= last.get(r["ticker"], ("",))[0]:
+            last[r["ticker"]] = (d, num(r.get("targetMean")))
+    for s in stocks:
+        prev = last.get(s["ticker"])
+        if prev and s.get("targetPrice") and abs(pct(s["targetPrice"], prev[1])) > QC_TARGET_JUMP_PCT:
+            msg = (f"Objectif moyen des analystes passé de {prev[1]:.2f} € à {s['targetPrice']:.2f} € "
+                   f"depuis le {date.fromisoformat(prev[0]).strftime('%d/%m')} : à vérifier").replace(".", ",")
+            s["qualityIssues"].append(msg)
+            s["dataWarnings"].append(msg)
+            s["isSuspect"] = True
+
+
 def add_target_revisions(stocks: List[Dict[str, Any]], rows: List[Dict[str, str]], today: date) -> None:
     """Évolution de l'objectif moyen des analystes depuis environ 30 jours (si l'historique le permet)."""
     by_ticker: Dict[str, List[tuple]] = {}
@@ -473,10 +557,13 @@ def add_target_revisions(stocks: List[Dict[str, Any]], rows: List[Dict[str, str]
             s["targetRevisionDays"] = (today - d).days
 
 
-def mt_score(s: Dict[str, Any]) -> float:
+def revision_bonus(s: Dict[str, Any]) -> float:
     rev = s.get("targetRevision30d")
-    bonus = max(-REVISION_CAP, min(REVISION_CAP, rev)) if rev is not None else 0.0
-    return analyst_score(s) + bonus
+    return max(-REVISION_CAP, min(REVISION_CAP, REVISION_WEIGHT * rev)) if rev is not None else 0.0
+
+
+def mt_score(s: Dict[str, Any]) -> float:
+    return analyst_score(s) + revision_bonus(s) - dispersion_penalty(s)
 
 
 # ---------- Court terme
@@ -491,12 +578,33 @@ def ct_ready(s: Dict[str, Any]) -> bool:
     )
 
 
-def is_ct_candidate(s: Dict[str, Any]) -> bool:
+def ct_trend_ok(s: Dict[str, Any]) -> bool:
+    """Règles techniques seules (tendance, élan, force relative), testées sur 10 ans par backtest_ct.py."""
+    rs = s["rs20"] if CT_MOMENTUM == "court" else s.get("rs60")
     return (
         ct_ready(s)
         and s["price"] > s["mm50"] and s["mm20"] > s["mm50"]          # tendance haussière
         and CT_RSI_MIN <= (s["rsi14"] or 0) <= CT_RSI_MAX              # élan, sans excès
-        and s["rs20"] > 0                                               # fait mieux que l'Euro Stoxx 50
+        and rs is not None and rs > 0                                   # fait mieux que l'Euro Stoxx 50
+    )
+
+
+def earnings_soon(s: Dict[str, Any], today: Optional[date] = None) -> bool:
+    d = s.get("nextEarnings")
+    if not d:
+        return False
+    return (date.fromisoformat(d) - (today or date.today())).days <= CT_EARNINGS_BUFFER_DAYS
+
+
+MARKET_STATE: Dict[str, Any] = {"bull": None}
+
+
+def is_ct_candidate(s: Dict[str, Any]) -> bool:
+    return (
+        ct_trend_ok(s)
+        and not earnings_soon(s)                                         # pas juste avant les résultats
+        and not s.get("isSuspect")                                       # données fiables
+        and not (CT_REQUIRE_BULL_MARKET and MARKET_STATE["bull"] is False)
     )
 
 
@@ -505,7 +613,10 @@ def is_ct_avoid(s: Dict[str, Any]) -> bool:
 
 
 def ct_score(s: Dict[str, Any]) -> float:
-    score = s["rs20"] + 0.5 * (s["rs60"] or 0)
+    if CT_MOMENTUM == "court":
+        score = s["rs20"] + 0.5 * (s["rs60"] or 0)
+    else:
+        score = (s["rs60"] or 0) + 0.5 * (s["rs120"] or 0)
     if (s["perf5"] or 0) > CT_OVEREXTENDED_PERF5:
         score -= (s["perf5"] - CT_OVEREXTENDED_PERF5)
     return score
@@ -515,6 +626,7 @@ def add_short_term_fields(stocks: List[Dict[str, Any]], bench: Dict[str, Optiona
     for s in stocks:
         s["rs20"] = None if relative(s["perf20"], bench.get("perf20")) is None else round(relative(s["perf20"], bench.get("perf20")), 1)
         s["rs60"] = None if relative(s["perf60"], bench.get("perf60")) is None else round(relative(s["perf60"], bench.get("perf60")), 1)
+        s["rs120"] = None if relative(s.get("perf120"), bench.get("perf120")) is None else round(relative(s["perf120"], bench.get("perf120")), 1)
         if s["mm20"] is None or s["mm50"] is None:
             s["trend"] = None
         elif s["price"] > s["mm50"] and s["mm20"] > s["mm50"]:
@@ -535,7 +647,15 @@ def rank_views(stocks, buy_test, avoid_test, buy_key, avoid_key) -> Dict[str, Di
     ranks: Dict[str, Dict[str, Dict[str, Any]]] = {s["id"]: {} for s in stocks}
     for view, belongs in VIEWS.items():
         members = [s for s in stocks if belongs(s)]
-        buys = sorted([s for s in members if buy_test(s)], key=buy_key, reverse=True)[:TOP_N]
+        buys, families = [], set()
+        for s in sorted([s for s in members if buy_test(s)], key=buy_key, reverse=True):
+            fam = sector_family(s["sector"])
+            if fam in families:
+                continue                     # au plus une valeur par famille de secteurs
+            buys.append(s)
+            families.add(fam)
+            if len(buys) == TOP_N:
+                break
         avoids = sorted([s for s in members if avoid_test(s) and s not in buys], key=avoid_key)[:TOP_N]
         for i, s in enumerate(buys):
             ranks[s["id"]][view] = {"type": "buy", "rank": i + 1}
@@ -578,6 +698,19 @@ def compute_signals(stocks: List[Dict[str, Any]], previous: Optional[Dict[str, A
         prev_by_id = {p.get("id"): p for p in previous["stocks"]}
 
     for s in stocks:
+        reasons_mt, reasons_ct = [], []
+        if s.get("qualityIssues"):
+            reasons_mt.append("données à vérifier")
+            reasons_ct.append("données à vérifier")
+        if mt_downtrend(s) and rankable(s):
+            reasons_mt.append("tendance de fond baissière (cours et moyenne 50 jours sous la moyenne 200 jours)")
+        if ct_trend_ok(s) and earnings_soon(s, today):
+            reasons_ct.append(f"publication des résultats prévue le {date.fromisoformat(s['nextEarnings']).strftime('%d/%m')}")
+        if ct_trend_ok(s) and CT_REQUIRE_BULL_MARKET and MARKET_STATE["bull"] is False:
+            reasons_ct.append("marché baissier (Euro Stoxx 50 sous sa moyenne 200 jours)")
+        s["mtExcludedReasons"], s["ctExcludedReasons"] = reasons_mt, reasons_ct
+        s["dispersionPenalty"] = round(dispersion_penalty(s), 1) if s.get("upside") is not None else None
+        s["revisionBonus"] = round(revision_bonus(s), 1) if s.get("targetRevision30d") is not None else None
         s["excludedByNews"] = s["id"] in excluded
         s["ranks"] = {"mt": mt[s["id"]], "ct": ct[s["id"]]}
         if any(r["type"] == "buy" for r in mt[s["id"]].values()):
@@ -849,6 +982,21 @@ def update_trades(trades: List[Dict[str, Any]], histories: Dict[str, Any], bench
             t["lastDate"], t["lastPrice"] = t["exitDate"], t["exitPrice"]
 
 
+def refresh_reference(trades: List[Dict[str, Any]], ref_df) -> None:
+    """Recalcule la référence (ETF Europe dividendes réinvestis) de chaque signal aux mêmes dates d'entrée et de sortie."""
+    if ref_df is None:
+        return
+    for t in trades:
+        if not t.get("entryDate"):
+            continue
+        t["benchEntry"] = bench_price(ref_df, t["entryDate"], "Open")
+        if t.get("status") == "clos":
+            at_open = (t.get("exitReason") or "").startswith(("ouverture", "sortie des Top 3"))
+            t["benchLast"] = bench_price(ref_df, t["exitDate"], "Open" if at_open else "Close")
+        elif t.get("lastDate"):
+            t["benchLast"] = bench_price(ref_df, t["lastDate"])
+
+
 def open_new_trades(trades: List[Dict[str, Any]], stocks: List[Dict[str, Any]], as_of: str) -> None:
     active = {(t["horizon"], t["ticker"]): t for t in trades if t.get("status") != "clos"}
     for s in stocks:
@@ -875,7 +1023,7 @@ def open_new_trades(trades: List[Dict[str, Any]], stocks: List[Dict[str, Any]], 
 def trade_returns(t: Dict[str, Any]):
     e, last = num(t.get("entryPrice")), num(t.get("exitPrice") if t.get("status") == "clos" else t.get("lastPrice"))
     be, bl = num(t.get("benchEntry")), num(t.get("benchLast"))
-    r = pct(last, e) if e and last else None
+    r = pct(last, e) - COST_ROUND_TRIP_PCT if e and last else None
     b = pct(bl, be) if be and bl else None
     return r, b
 
@@ -1040,8 +1188,13 @@ def run_daily_pipeline() -> None:
     today = date.today()
     universe = load_universe()
     logger.info(f"{len(universe)} actions dans {UNIVERSE_CSV_PATH}")
-    histories = download_histories([m["ticker"] for m in universe] + [BENCHMARK_TICKER])
+    ref_syms = [t for t, _ in REFERENCE_ETF_CANDIDATES]
+    histories = download_histories([m["ticker"] for m in universe] + [BENCHMARK_TICKER] + ref_syms)
     bench = technicals(histories[BENCHMARK_TICKER]) if BENCHMARK_TICKER in histories else {}
+    MARKET_STATE["bull"] = (bench["price"] > bench["mm200"]) if bench.get("mm200") else None
+    ref_sym, ref_name = next(((t, n) for t, n in REFERENCE_ETF_CANDIDATES if t in histories), (None, None))
+    if not ref_sym:
+        logger.warning("Aucun ETF de référence disponible : le bilan se compare à l'Euro Stoxx 50 hors dividendes.")
     if not bench:
         logger.warning("Euro Stoxx 50 indisponible : pas de classement court terme aujourd'hui.")
     logger.info(f"Historiques reçus pour {len(histories)} actions")
@@ -1060,6 +1213,7 @@ def run_daily_pipeline() -> None:
         logger.warning(f"Sans données ({len(missing)}) : {', '.join(missing)}")
 
     history_rows = load_history()
+    check_day_jumps(stocks, history_rows, today)
     add_target_revisions(stocks, history_rows, today)
     add_short_term_fields(stocks, bench)
     compute_signals(stocks, previous, today)                       # 1er passage : classements bruts
@@ -1111,7 +1265,9 @@ def run_daily_pipeline() -> None:
     as_of = bench_df.index[-1].date().isoformat() if bench_df is not None and len(bench_df) else today.isoformat()
     as_of = min(as_of, session_closed_cutoff())   # un signal pris en séance n'est exécuté qu'à la séance suivante
     trades = load_trades()
-    update_trades(trades, histories, bench_df)
+    ref_df = histories.get(ref_sym) if ref_sym else bench_df
+    update_trades(trades, histories, ref_df)
+    refresh_reference(trades, ref_df)
     open_new_trades(trades, stocks, as_of)
     save_trades(trades)
     track_record = summarize_trades(trades)
@@ -1131,10 +1287,19 @@ def run_daily_pipeline() -> None:
             "ctMinDailyValueMEUR": CT_MIN_DAILY_VALUE_MEUR,
             "ctRsiMin": CT_RSI_MIN, "ctRsiMax": CT_RSI_MAX,
             "ctStopAtrMult": CT_STOP_ATR_MULT, "ctMaxSessions": CT_MAX_SESSIONS,
+            "revisionWeight": REVISION_WEIGHT,
+            "dispersionFreePts": DISPERSION_FREE_PTS, "dispersionPenaltyCap": DISPERSION_PENALTY_CAP,
+            "sectorCap": 1, "ctEarningsBufferDays": CT_EARNINGS_BUFFER_DAYS,
+            "ctMomentum": CT_MOMENTUM, "ctRequireBullMarket": CT_REQUIRE_BULL_MARKET,
+            "costRoundTripPct": COST_ROUND_TRIP_PCT,
         },
+        "reference": {"ticker": ref_sym, "name": ref_name or "Euro Stoxx 50 (hors dividendes)"},
         "benchmark": {"name": "Euro Stoxx 50", "perf5": bench.get("perf5") and round(bench["perf5"], 1),
                       "perf20": bench.get("perf20") and round(bench["perf20"], 1),
-                      "perf60": bench.get("perf60") and round(bench["perf60"], 1)},
+                      "perf60": bench.get("perf60") and round(bench["perf60"], 1),
+                      "bull": MARKET_STATE["bull"],
+                      "mm200": bench.get("mm200") and round(bench["mm200"], 1),
+                      "price": bench.get("price") and round(bench["price"], 1)},
         "historyDays": len({r.get("date") for r in history_rows} | {today.isoformat()}),
         "macroSummary": {
             "headline": (ai.get("macro") or {}).get("headline") or "Synthèse de l'actualité indisponible aujourd'hui",
