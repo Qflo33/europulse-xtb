@@ -51,6 +51,22 @@ CT_RSI_MIN, CT_RSI_MAX = 50.0, 70.0
 CT_OVEREXTENDED_PERF5 = 8.0       # au-delà de +8 % en 5 séances, la hausse est jugée trop étirée
 CT_STOP_ATR_MULT = 2.0            # niveau d'invalidation = cours - 2 x ATR(14)
 CT_MAX_SESSIONS = 15
+# Limite de diversification : au plus une valeur par famille de secteurs dans chaque Top 3
+SECTOR_FAMILIES = {
+    "Équipementier automobile": "Automobile", "Pneumatiques": "Automobile",
+    "Réassurance": "Assurance", "Assurance-crédit": "Assurance",
+    "Électricité & gaz": "Électricité", "Eau, déchets & énergie": "Électricité",
+    "Pétrole": "Énergie", "Distribution d'énergie": "Énergie",
+    "Immobilier commercial": "Immobilier",
+}
+# Référence du bilan : un ETF Europe dont le cours inclut les dividendes (capitalisant ou cours ajusté),
+# pour comparer à ce que rapporterait vraiment un ETF Europe gardé en PEA. Premier disponible retenu.
+REFERENCE_ETF_CANDIDATES = [
+    ("MEUD.PA", "ETF Stoxx Europe 600 (dividendes réinvestis)"),
+    ("EXSA.DE", "ETF Stoxx Europe 600 (dividendes réinvestis)"),
+    ("CSX5.AS", "ETF Euro Stoxx 50 (dividendes réinvestis)"),
+]
+COST_ROUND_TRIP_PCT = 0.2         # spread estimé à l'achat + à la vente chez XTB (0 % de commission sous 100 k€/mois)
 HISTORY_PATH = "history/daily.csv"
 TRADES_PATH = "history/trades.csv"
 MT_MAX_SESSIONS = 252             # un signal moyen terme est clos au plus tard après ~1 an
@@ -151,6 +167,10 @@ def xtb_code(ticker: str) -> str:
 
 def pct(a: float, b: float) -> float:
     return (a - b) / b * 100.0
+
+
+def sector_family(sector: str) -> str:
+    return SECTOR_FAMILIES.get(sector, sector)
 
 
 # ==============================================================================
