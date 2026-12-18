@@ -25,8 +25,8 @@ mt-SOI.PA-2026-12-16,mt,SOI.PA,Soitec,all,2026-12-16,,clos,2026-12-17,108.2,235.
 ct-KPN.AS-2026-12-16,ct,KPN.AS,KPN,under50,2026-12-16,4.46,ouvert,2026-12-17,4.612,235.14999389648438,,,,,1,2026-12-17,4.64,237.10000610351562
 ct-OVH.PA-2026-12-16,ct,OVH.PA,OVHcloud,under50,2026-12-16,15.57,ouvert,2026-12-17,16.3,235.14999389648438,,,,,1,2026-12-17,17.43,237.10000610351562
 ct-ENGI.PA-2026-12-17,ct,ENGI.PA,Engie,estoxx50,2026-12-17,25.05,attente,,,,,,,,0,,,
-mt-RNO.PA-2026-12-17,mt,RNO.PA,Renault,cac40|under50,2026-12-17,,attente,,,,2026-12-17,,,,0,,,
-mt-ADYEN.AS-2026-12-17,mt,ADYEN.AS,Adyen,all|estoxx50,2026-12-17,,attente,,,,2026-12-17,,,,0,,,
+mt-RNO.PA-2026-12-17,mt,RNO.PA,Renault,cac40|under50,2026-12-17,,annule,,,,2026-12-17,,,sorti des Top 3 avant l'achat,0,,,
+mt-ADYEN.AS-2026-12-17,mt,ADYEN.AS,Adyen,all|estoxx50,2026-12-17,,annule,,,,2026-12-17,,,sorti des Top 3 avant l'achat,0,,,
 ct-SESG.PA-2026-12-17,ct,SESG.PA,SES,under50,2026-12-17,4.41,attente,,,,,,,,0,,,
 ct-TE.PA-2026-12-17,ct,TE.PA,Technip Energies,under50,2026-12-17,33.62,attente,,,,,,,,0,,,
 ct-VIRI.PA-2026-12-17,ct,VIRI.PA,Viridien,all,2026-12-17,98.9,attente,,,,,,,,0,,,
@@ -34,6 +34,6 @@ mt-EN.PA-2026-12-17,mt,EN.PA,Bouygues,cac40|under50,2026-12-17,,attente,,,,,,,,0
 mt-EL.PA-2026-12-17,mt,EL.PA,EssilorLuxottica,all|cac40|estoxx50,2026-12-17,,attente,,,,,,,,0,,,
 mt-TTE.PA-2026-12-17,mt,TTE.PA,TotalEnergies,cac40,2026-12-17,,attente,,,,,,,,0,,,
 mt-DTE.DE-2026-12-17,mt,DTE.DE,Deutsche Telekom,under50,2026-12-17,,attente,,,,,,,,0,,,
-mt-INGA.AS-2026-12-17,mt,INGA.AS,ING Group,estoxx50|under50,2026-12-17,,attente,,,,,,,,0,,,
+mt-INGA.AS-2026-12-17,mt,INGA.AS,ING Group,all|estoxx50|under50,2026-12-17,,attente,,,,,,,,0,,,
 mt-SAP.DE-2026-12-17,mt,SAP.DE,SAP,all|estoxx50,2026-12-17,,attente,,,,,,,,0,,,
 mt-SK.PA-2026-12-17,mt,SK.PA,SEB,all,2026-12-17,,attente,,,,,,,,0,,,
