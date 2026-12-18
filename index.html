@@ -924,7 +924,11 @@
       const buys = stocks.filter(s => rankOf(s, "buy")).sort((a, b) => rankOf(a, "buy") - rankOf(b, "buy"));
       const sells = stocks.filter(s => rankOf(s, "sell")).sort((a, b) => rankOf(a, "sell") - rankOf(b, "sell"));
       if (state.horizon === "ct") {
-        const none = `<p class="text-xs text-slate-400">Aucune valeur ne remplit les critères aujourd'hui${(state.data.benchmark || {}).perf20 === undefined ? " (données court terme pas encore disponibles)" : ""}.</p>`;
+        const bm = state.data.benchmark || {};
+        const bearish = (state.data.rules || {}).ctRequireBullMarket && bm.bull === false;
+        const none = bearish
+          ? `<p class="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2">Pas de signal d'achat court terme aujourd'hui : l'Euro Stoxx 50 (${Math.round(bm.price).toLocaleString("fr-FR")}) est sous sa moyenne des 200 dernières séances (${Math.round(bm.mm200).toLocaleString("fr-FR")}), signe d'un marché baissier. Sur le test de 10 ans plus bas, les signaux pris dans ces périodes ont été les moins bons : la règle attend que le marché repasse au-dessus.</p>`
+          : `<p class="text-xs text-slate-400">Aucune valeur ne remplit les critères aujourd'hui${bm.perf20 === undefined ? " (données court terme pas encore disponibles)" : ""}.</p>`;
         document.getElementById("top3-buy-grid").innerHTML = buys.length ? buys.map((s, i) => ctCard(s, i, "buy")).join("") +
           excludedNote() + `<p class="text-[11px] text-slate-500 leading-relaxed">Méthode court terme : une tendance passée ne prédit pas la suite. Ces signaux servent à appliquer une discipline (niveau d'invalidation et durée maximale fixés à l'avance), et leur efficacité réelle sera mesurée dans le bilan.</p>` : none;
         document.getElementById("top3-sell-grid").innerHTML = sells.length ? sells.map((s, i) => ctCard(s, i, "sell")).join("") : none;

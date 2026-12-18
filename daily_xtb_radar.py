@@ -941,7 +941,11 @@ def session_closed_cutoff() -> str:
 def update_trades(trades: List[Dict[str, Any]], histories: Dict[str, Any], bench_df) -> None:
     cutoff = session_closed_cutoff()
     for t in trades:
-        if t.get("status") == "clos":
+        if t.get("status") in ("clos", "annule"):
+            continue
+        if t.get("status") == "attente" and t.get("horizon") == "mt" and t.get("exitSignalDate"):
+            # Sortie des Top 3 avant même l'achat : le signal est annulé (pas d'achat-revente le même matin)
+            t.update(status="annule", exitReason="sorti des Top 3 avant l'achat")
             continue
         df = histories.get(t["ticker"])
         if df is None:
@@ -1000,7 +1004,7 @@ def refresh_reference(trades: List[Dict[str, Any]], ref_df) -> None:
 
 
 def open_new_trades(trades: List[Dict[str, Any]], stocks: List[Dict[str, Any]], as_of: str) -> None:
-    active = {(t["horizon"], t["ticker"]): t for t in trades if t.get("status") != "clos"}
+    active = {(t["horizon"], t["ticker"]): t for t in trades if t.get("status") not in ("clos", "annule")}
     for s in stocks:
         for h in ("ct", "mt"):
             views = sorted(v for v, r in s["ranks"][h].items() if r["type"] == "buy")
@@ -1050,7 +1054,7 @@ def summarize_trades(trades: List[Dict[str, Any]]) -> Dict[str, Any]:
 
     out: Dict[str, Any] = {"minTradesForConfidence": MIN_TRADES_FOR_CONFIDENCE, "horizons": {}}
     for h in ("ct", "mt"):
-        hs = [t for t in trades if t["horizon"] == h]
+        hs = [t for t in trades if t["horizon"] == h and t.get("status") != "annule"]
         closed = [t for t in hs if t.get("status") == "clos"]
         opened = [t for t in hs if t.get("status") == "ouvert"]
         by_view = {}
