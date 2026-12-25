@@ -1218,7 +1218,7 @@ date,ticker,price,targetMean,targetLow,targetHigh,analystCount,recommendationMea
 2026-12-25,BAYN.DE,55.84,63.31,48.5,75.0,18,1.65,13.4,21.6,,,neutral,neutral
 2026-12-25,BBVA.MC,21.81,24.6,11.7,28.5,23,2.78,11.1,-7.9,,,neutral,sell
 2026-12-25,BMW.DE,62.7,64.48,50.0,81.5,20,2.64,2.8,15.7,,,neutral,neutral
-2026-12-25,DBK.DE,30.52,37.05,25.5,47.75,17,2.22,20.1,-6.2,,,neutral,neutral
+2026-12-25,DBK.DE,30.52,37.05,25.5,47.75,17,2.18,20.1,-6.2,,,neutral,neutral
 2026-12-25,DB1.DE,324.7,324.21,252.0,378.0,14,2.64,-0.1,26.0,,,sell,neutral
 2026-12-25,DTE.DE,29.17,34.76,28.1,44.0,18,1.71,19.1,17.4,,,neutral,neutral
 2026-12-25,DHL.DE,58.56,60.4,45.0,73.5,19,2.71,3.1,4.6,,,neutral,neutral
@@ -1250,7 +1250,7 @@ date,ticker,price,targetMean,targetLow,targetHigh,analystCount,recommendationMea
 2026-12-25,BIM.PA,96.5,93.23,84.0,106.0,13,2.62,-3.4,41.2,,,sell,neutral
 2026-12-25,BOL.PA,4.03,4.14,3.25,5.0,4,,,6.9,,,neutral,neutral
 2026-12-25,COFA.PA,16.66,20.12,17.0,28.5,4,2.0,,9.0,,,neutral,neutral
-2026-12-25,COV.PA,46.78,54.8,45.0,67.6,9,,15.4,2.1,,,neutral,neutral
+2026-12-25,COV.PA,46.78,54.8,45.0,67.6,9,2.33,15.4,2.1,,,neutral,neutral
 2026-12-25,AM.PA,371.4,372.41,300.0,430.0,17,2.12,0.3,44.3,,,neutral,neutral
 2026-12-25,EDEN.PA,25.51,30.01,20.0,37.0,16,2.38,16.9,-2.0,,,neutral,neutral
 2026-12-25,ELIS.PA,26.26,30.06,26.1,32.0,16,1.44,14.5,24.4,,,neutral,neutral
@@ -1285,7 +1285,7 @@ date,ticker,price,targetMean,targetLow,targetHigh,analystCount,recommendationMea
 2026-12-25,TE.PA,36.24,39.97,35.0,46.0,17,,10.3,29.8,,,neutral,buy
 2026-12-25,TEP.PA,63.16,73.15,40.0,139.0,15,3.0,6.1,0.7,,,sell,sell
 2026-12-25,TFI.PA,6.7,7.05,6.25,8.0,5,3.2,2.6,9.2,,,sell,neutral
-2026-12-25,UBI.PA,4.62,4.91,3.0,10.0,12,3.08,-2.9,-31.9,,,sell,neutral
+2026-12-25,UBI.PA,4.62,4.91,3.0,10.0,12,,-2.9,-31.9,,,neutral,neutral
 2026-12-25,FR.PA,11.89,13.65,10.0,22.0,14,2.43,10.8,-18.7,,,neutral,neutral
 2026-12-25,VK.PA,16.6,23.58,21.0,27.95,11,1.36,42.0,-18.1,,,neutral,neutral
 2026-12-25,VCT.PA,66.4,85.83,70.0,97.0,6,,17.6,18.0,,,neutral,neutral
