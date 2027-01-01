@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T13:49:52.504350+00:00",
-  "periodStart": "2016-10-20",
-  "periodEnd": "2026-12-18",
-  "universeTested": 146,
+  "generatedAt": "2027-01-01T12:53:57.239437+00:00",
+  "periodStart": "2016-10-28",
+  "periodEnd": "2026-12-31",
+  "universeTested": 145,
   "reference": {
     "ticker": "CSX5.AS",
     "name": "ETF Euro Stoxx 50 (dividendes réinvestis)"
@@ -22,107 +22,107 @@
       "momentum": "court",
       "regime": false,
       "sectorCap": false,
-      "count": 4260,
-      "avgReturn": 0.15,
-      "medianReturn": -1.17,
-      "winRate": 44.9,
-      "avgRef": 0.32,
+      "count": 4255,
+      "avgReturn": 0.17,
+      "medianReturn": -1.13,
+      "winRate": 45.0,
+      "avgRef": 0.34,
       "avgExcess": -0.2,
       "beatRate": 41.6,
       "avgExcessEW": -0.36,
-      "stopRate": 42.1,
+      "stopRate": 42.0,
       "avgSessions": 11.1,
       "best": 65.4,
       "worst": -25.6,
-      "tStat": -2.04,
+      "tStat": -2.03,
       "byYear": [
         {
           "year": "2016",
-          "count": 81,
-          "avgReturn": 2.78,
-          "avgExcess": 1.49,
-          "beatRate": 48.1,
-          "avgExcessEW": 1.03
+          "count": 69,
+          "avgReturn": 3.66,
+          "avgExcess": 1.58,
+          "beatRate": 46.3,
+          "avgExcessEW": 1.21
         },
         {
           "year": "2017",
-          "count": 438,
-          "avgReturn": 0.72,
-          "avgExcess": 0.29,
-          "beatRate": 45.3,
-          "avgExcessEW": -0.24
+          "count": 439,
+          "avgReturn": 0.7,
+          "avgExcess": 0.28,
+          "beatRate": 45.4,
+          "avgExcessEW": -0.25
         },
         {
           "year": "2018",
           "count": 393,
-          "avgReturn": -0.56,
-          "avgExcess": 0.14,
+          "avgReturn": -0.58,
+          "avgExcess": 0.13,
           "beatRate": 44.9,
-          "avgExcessEW": 0.08
+          "avgExcessEW": 0.07
         },
         {
           "year": "2019",
-          "count": 423,
-          "avgReturn": 0.07,
-          "avgExcess": -0.98,
-          "beatRate": 38.5,
-          "avgExcessEW": -0.88
+          "count": 422,
+          "avgReturn": 0.1,
+          "avgExcess": -0.96,
+          "beatRate": 38.8,
+          "avgExcessEW": -0.86
         },
         {
           "year": "2020",
           "count": 381,
-          "avgReturn": 0.16,
-          "avgExcess": -0.21,
-          "beatRate": 45.3,
-          "avgExcessEW": -0.58
+          "avgReturn": 0.18,
+          "avgExcess": -0.23,
+          "beatRate": 45.0,
+          "avgExcessEW": -0.59
         },
         {
           "year": "2021",
-          "count": 427,
-          "avgReturn": -0.3,
-          "avgExcess": -1.0,
-          "beatRate": 37.2,
-          "avgExcessEW": -1.14
+          "count": 429,
+          "avgReturn": -0.35,
+          "avgExcess": -1.02,
+          "beatRate": 36.8,
+          "avgExcessEW": -1.18
         },
         {
           "year": "2022",
-          "count": 415,
+          "count": 414,
           "avgReturn": -0.15,
           "avgExcess": 0.39,
-          "beatRate": 42.0,
+          "beatRate": 42.1,
           "avgExcessEW": 0.1
         },
         {
           "year": "2023",
-          "count": 412,
+          "count": 410,
           "avgReturn": 0.08,
           "avgExcess": -0.35,
-          "beatRate": 40.1,
-          "avgExcessEW": -0.52
+          "beatRate": 40.3,
+          "avgExcessEW": -0.53
         },
         {
           "year": "2024",
-          "count": 458,
-          "avgReturn": 0.0,
+          "count": 456,
+          "avgReturn": 0.02,
           "avgExcess": -0.55,
-          "beatRate": 35.0,
+          "beatRate": 34.9,
           "avgExcessEW": -0.36
         },
         {
           "year": "2025",
-          "count": 426,
+          "count": 425,
           "avgReturn": 0.95,
-          "avgExcess": 0.12,
-          "beatRate": 44.7,
-          "avgExcessEW": 0.04
+          "avgExcess": 0.11,
+          "beatRate": 44.6,
+          "avgExcessEW": 0.05
         },
         {
           "year": "2026",
-          "count": 406,
-          "avgReturn": -0.02,
-          "avgExcess": -0.14,
-          "beatRate": 42.8,
-          "avgExcessEW": -0.33
+          "count": 417,
+          "avgReturn": 0.08,
+          "avgExcess": -0.05,
+          "beatRate": 43.4,
+          "avgExcessEW": -0.28
         }
       ],
       "yearsPositive": 5,
@@ -135,110 +135,110 @@
       "momentum": "court",
       "regime": false,
       "sectorCap": true,
-      "count": 4327,
-      "avgReturn": 0.21,
-      "medianReturn": -1.12,
-      "winRate": 44.9,
-      "avgRef": 0.35,
+      "count": 4322,
+      "avgReturn": 0.22,
+      "medianReturn": -1.08,
+      "winRate": 45.0,
+      "avgRef": 0.36,
       "avgExcess": -0.16,
       "beatRate": 41.7,
       "avgExcessEW": -0.32,
-      "stopRate": 41.9,
+      "stopRate": 41.7,
       "avgSessions": 11.1,
       "best": 65.4,
       "worst": -25.6,
-      "tStat": -1.64,
+      "tStat": -1.59,
       "byYear": [
         {
           "year": "2016",
-          "count": 84,
-          "avgReturn": 3.07,
-          "avgExcess": 1.74,
-          "beatRate": 51.8,
-          "avgExcessEW": 1.3
+          "count": 73,
+          "avgReturn": 3.8,
+          "avgExcess": 1.77,
+          "beatRate": 50.0,
+          "avgExcessEW": 1.44
         },
         {
           "year": "2017",
           "count": 455,
-          "avgReturn": 0.68,
-          "avgExcess": 0.33,
+          "avgReturn": 0.69,
+          "avgExcess": 0.34,
           "beatRate": 46.3,
           "avgExcessEW": -0.23
         },
         {
           "year": "2018",
           "count": 395,
-          "avgReturn": -0.5,
-          "avgExcess": 0.16,
+          "avgReturn": -0.51,
+          "avgExcess": 0.14,
           "beatRate": 46.4,
-          "avgExcessEW": 0.08
+          "avgExcessEW": 0.07
         },
         {
           "year": "2019",
-          "count": 428,
+          "count": 427,
           "avgReturn": 0.19,
-          "avgExcess": -0.87,
-          "beatRate": 40.7,
-          "avgExcessEW": -0.77
+          "avgExcess": -0.86,
+          "beatRate": 40.8,
+          "avgExcessEW": -0.76
         },
         {
           "year": "2020",
           "count": 380,
-          "avgReturn": 0.21,
-          "avgExcess": -0.25,
-          "beatRate": 45.2,
-          "avgExcessEW": -0.68
+          "avgReturn": 0.2,
+          "avgExcess": -0.28,
+          "beatRate": 44.9,
+          "avgExcessEW": -0.72
         },
         {
           "year": "2021",
-          "count": 442,
+          "count": 441,
           "avgReturn": -0.29,
-          "avgExcess": -1.02,
+          "avgExcess": -0.98,
           "beatRate": 35.8,
-          "avgExcessEW": -1.12
+          "avgExcessEW": -1.08
         },
         {
           "year": "2022",
-          "count": 413,
-          "avgReturn": 0.0,
+          "count": 412,
+          "avgReturn": 0.01,
           "avgExcess": 0.53,
-          "beatRate": 42.7,
-          "avgExcessEW": 0.23
+          "beatRate": 42.8,
+          "avgExcessEW": 0.24
         },
         {
           "year": "2023",
-          "count": 421,
-          "avgReturn": 0.11,
-          "avgExcess": -0.24,
-          "beatRate": 39.7,
+          "count": 420,
+          "avgReturn": 0.1,
+          "avgExcess": -0.25,
+          "beatRate": 39.8,
           "avgExcessEW": -0.43
         },
         {
           "year": "2024",
-          "count": 466,
-          "avgReturn": 0.03,
+          "count": 465,
+          "avgReturn": 0.04,
           "avgExcess": -0.5,
-          "beatRate": 36.3,
+          "beatRate": 36.1,
           "avgExcessEW": -0.34
         },
         {
           "year": "2025",
-          "count": 438,
-          "avgReturn": 0.9,
-          "avgExcess": -0.02,
-          "beatRate": 40.6,
-          "avgExcessEW": -0.02
+          "count": 436,
+          "avgReturn": 0.91,
+          "avgExcess": -0.01,
+          "beatRate": 40.5,
+          "avgExcessEW": -0.01
         },
         {
           "year": "2026",
-          "count": 405,
-          "avgReturn": 0.12,
-          "avgExcess": -0.06,
-          "beatRate": 42.8,
-          "avgExcessEW": -0.2
+          "count": 418,
+          "avgReturn": 0.22,
+          "avgExcess": 0.02,
+          "beatRate": 43.2,
+          "avgExcessEW": -0.17
         }
       ],
-      "yearsPositive": 4,
+      "yearsPositive": 5,
       "yearsPositiveEW": 3,
       "yearsTotal": 11
     },
@@ -249,34 +249,34 @@
       "regime": true,
       "sectorCap": true,
       "count": 3421,
-      "avgReturn": 0.19,
-      "medianReturn": -1.08,
-      "winRate": 44.8,
-      "avgRef": 0.26,
-      "avgExcess": -0.09,
+      "avgReturn": 0.22,
+      "medianReturn": -1.04,
+      "winRate": 45.0,
+      "avgRef": 0.27,
+      "avgExcess": -0.08,
       "beatRate": 42.2,
       "avgExcessEW": -0.29,
-      "stopRate": 41.8,
+      "stopRate": 41.6,
       "avgSessions": 11.2,
       "best": 71.9,
       "worst": -25.6,
-      "tStat": -0.78,
+      "tStat": -0.68,
       "byYear": [
         {
           "year": "2016",
-          "count": 84,
-          "avgReturn": 2.88,
-          "avgExcess": 1.57,
-          "beatRate": 50.6,
-          "avgExcessEW": 1.1
+          "count": 73,
+          "avgReturn": 3.58,
+          "avgExcess": 1.58,
+          "beatRate": 48.6,
+          "avgExcessEW": 1.21
         },
         {
           "year": "2017",
           "count": 454,
-          "avgReturn": 0.69,
-          "avgExcess": 0.34,
+          "avgReturn": 0.7,
+          "avgExcess": 0.36,
           "beatRate": 46.4,
-          "avgExcessEW": -0.21
+          "avgExcessEW": -0.2
         },
         {
           "year": "2018",
@@ -284,31 +284,31 @@
           "avgReturn": -0.18,
           "avgExcess": 1.0,
           "beatRate": 53.2,
-          "avgExcessEW": 0.55
+          "avgExcessEW": 0.54
         },
         {
           "year": "2019",
-          "count": 368,
+          "count": 367,
           "avgReturn": -0.22,
-          "avgExcess": -1.0,
-          "beatRate": 38.4,
-          "avgExcessEW": -0.85
+          "avgExcess": -0.99,
+          "beatRate": 38.5,
+          "avgExcessEW": -0.84
         },
         {
           "year": "2020",
           "count": 221,
-          "avgReturn": -0.56,
-          "avgExcess": 0.43,
-          "beatRate": 48.2,
-          "avgExcessEW": -0.24
+          "avgReturn": -0.58,
+          "avgExcess": 0.37,
+          "beatRate": 47.7,
+          "avgExcessEW": -0.31
         },
         {
           "year": "2021",
-          "count": 442,
+          "count": 441,
           "avgReturn": -0.29,
-          "avgExcess": -1.02,
+          "avgExcess": -0.98,
           "beatRate": 35.8,
-          "avgExcessEW": -1.12
+          "avgExcessEW": -1.08
         },
         {
           "year": "2022",
@@ -320,35 +320,35 @@
         },
         {
           "year": "2023",
-          "count": 369,
-          "avgReturn": 0.05,
-          "avgExcess": -0.16,
-          "beatRate": 40.7,
-          "avgExcessEW": -0.42
+          "count": 368,
+          "avgReturn": 0.04,
+          "avgExcess": -0.17,
+          "beatRate": 40.8,
+          "avgExcessEW": -0.43
         },
         {
           "year": "2024",
-          "count": 420,
+          "count": 419,
           "avgReturn": -0.04,
           "avgExcess": -0.2,
-          "beatRate": 39.5,
-          "avgExcessEW": -0.19
+          "beatRate": 39.3,
+          "avgExcessEW": -0.2
         },
         {
           "year": "2025",
-          "count": 426,
-          "avgReturn": 0.75,
-          "avgExcess": 0.1,
-          "beatRate": 41.8,
-          "avgExcessEW": 0.02
+          "count": 424,
+          "avgReturn": 0.76,
+          "avgExcess": 0.11,
+          "beatRate": 41.7,
+          "avgExcessEW": 0.03
         },
         {
           "year": "2026",
-          "count": 389,
-          "avgReturn": 0.14,
-          "avgExcess": 0.05,
-          "beatRate": 43.0,
-          "avgExcessEW": -0.04
+          "count": 406,
+          "avgReturn": 0.26,
+          "avgExcess": 0.14,
+          "beatRate": 43.7,
+          "avgExcessEW": 0.0
         }
       ],
       "yearsPositive": 7,
@@ -361,27 +361,27 @@
       "momentum": "long",
       "regime": false,
       "sectorCap": true,
-      "count": 3613,
-      "avgReturn": 0.33,
-      "medianReturn": -1.07,
-      "winRate": 45.0,
-      "avgRef": 0.4,
+      "count": 3612,
+      "avgReturn": 0.36,
+      "medianReturn": -1.04,
+      "winRate": 45.1,
+      "avgRef": 0.41,
       "avgExcess": -0.06,
-      "beatRate": 42.8,
-      "avgExcessEW": -0.22,
-      "stopRate": 43.1,
+      "beatRate": 42.7,
+      "avgExcessEW": -0.21,
+      "stopRate": 43.0,
       "avgSessions": 11.0,
       "best": 71.9,
       "worst": -44.4,
-      "tStat": -0.58,
+      "tStat": -0.5,
       "byYear": [
         {
           "year": "2016",
-          "count": 80,
-          "avgReturn": 1.98,
-          "avgExcess": 0.45,
-          "beatRate": 41.8,
-          "avgExcessEW": 0.03
+          "count": 67,
+          "avgReturn": 3.29,
+          "avgExcess": 0.89,
+          "beatRate": 39.4,
+          "avgExcessEW": 0.64
         },
         {
           "year": "2017",
@@ -389,15 +389,15 @@
           "avgReturn": 0.89,
           "avgExcess": 0.5,
           "beatRate": 47.8,
-          "avgExcessEW": -0.07
+          "avgExcessEW": -0.08
         },
         {
           "year": "2018",
           "count": 353,
-          "avgReturn": -0.91,
-          "avgExcess": -0.2,
+          "avgReturn": -0.88,
+          "avgExcess": -0.19,
           "beatRate": 42.2,
-          "avgExcessEW": -0.26
+          "avgExcessEW": -0.25
         },
         {
           "year": "2019",
@@ -405,23 +405,23 @@
           "avgReturn": 0.22,
           "avgExcess": -0.87,
           "beatRate": 41.4,
-          "avgExcessEW": -0.87
+          "avgExcessEW": -0.88
         },
         {
           "year": "2020",
-          "count": 316,
-          "avgReturn": 0.41,
-          "avgExcess": -0.41,
-          "beatRate": 46.3,
-          "avgExcessEW": -0.79
+          "count": 318,
+          "avgReturn": 0.34,
+          "avgExcess": -0.47,
+          "beatRate": 45.7,
+          "avgExcessEW": -0.86
         },
         {
           "year": "2021",
-          "count": 348,
-          "avgReturn": -0.33,
-          "avgExcess": -1.03,
+          "count": 351,
+          "avgReturn": -0.27,
+          "avgExcess": -1.0,
           "beatRate": 36.4,
-          "avgExcessEW": -1.19
+          "avgExcessEW": -1.14
         },
         {
           "year": "2022",
@@ -442,10 +442,10 @@
         {
           "year": "2024",
           "count": 360,
-          "avgReturn": 0.74,
-          "avgExcess": 0.12,
+          "avgReturn": 0.75,
+          "avgExcess": 0.14,
           "beatRate": 41.5,
-          "avgExcessEW": 0.35
+          "avgExcessEW": 0.37
         },
         {
           "year": "2025",
@@ -453,14 +453,14 @@
           "avgReturn": 0.86,
           "avgExcess": 0.02,
           "beatRate": 39.9,
-          "avgExcessEW": -0.09
+          "avgExcessEW": -0.08
         },
         {
           "year": "2026",
-          "count": 353,
-          "avgReturn": 0.49,
-          "avgExcess": 0.33,
-          "beatRate": 43.4,
+          "count": 360,
+          "avgReturn": 0.54,
+          "avgExcess": 0.36,
+          "beatRate": 43.9,
           "avgExcessEW": 0.08
         }
       ],
@@ -474,27 +474,27 @@
       "momentum": "long",
       "regime": true,
       "sectorCap": true,
-      "count": 2807,
-      "avgReturn": 0.23,
-      "medianReturn": -1.06,
-      "winRate": 45.0,
-      "avgRef": 0.26,
-      "avgExcess": -0.02,
+      "count": 2811,
+      "avgReturn": 0.27,
+      "medianReturn": -1.03,
+      "winRate": 45.1,
+      "avgRef": 0.28,
+      "avgExcess": -0.0,
       "beatRate": 42.9,
-      "avgExcessEW": -0.21,
-      "stopRate": 43.1,
+      "avgExcessEW": -0.19,
+      "stopRate": 42.9,
       "avgSessions": 11.1,
       "best": 71.9,
       "worst": -44.4,
-      "tStat": -0.14,
+      "tStat": -0.01,
       "byYear": [
         {
           "year": "2016",
-          "count": 78,
-          "avgReturn": 2.1,
-          "avgExcess": 0.53,
-          "beatRate": 41.6,
-          "avgExcessEW": 0.18
+          "count": 65,
+          "avgReturn": 3.38,
+          "avgExcess": 0.92,
+          "beatRate": 39.1,
+          "avgExcessEW": 0.73
         },
         {
           "year": "2017",
@@ -502,7 +502,7 @@
           "avgReturn": 0.87,
           "avgExcess": 0.5,
           "beatRate": 48.1,
-          "avgExcessEW": -0.07
+          "avgExcessEW": -0.08
         },
         {
           "year": "2018",
@@ -510,7 +510,7 @@
           "avgReturn": -0.87,
           "avgExcess": 0.62,
           "beatRate": 44.7,
-          "avgExcessEW": 0.16
+          "avgExcessEW": 0.15
         },
         {
           "year": "2019",
@@ -522,19 +522,19 @@
         },
         {
           "year": "2020",
-          "count": 181,
-          "avgReturn": -1.15,
-          "avgExcess": 0.03,
-          "beatRate": 47.8,
-          "avgExcessEW": -0.29
+          "count": 183,
+          "avgReturn": -1.25,
+          "avgExcess": -0.08,
+          "beatRate": 46.7,
+          "avgExcessEW": -0.42
         },
         {
           "year": "2021",
-          "count": 349,
-          "avgReturn": -0.31,
-          "avgExcess": -1.02,
-          "beatRate": 36.6,
-          "avgExcessEW": -1.16
+          "count": 352,
+          "avgReturn": -0.26,
+          "avgExcess": -0.99,
+          "beatRate": 36.5,
+          "avgExcessEW": -1.12
         },
         {
           "year": "2022",
@@ -542,7 +542,7 @@
           "avgReturn": 0.5,
           "avgExcess": 0.72,
           "beatRate": 50.5,
-          "avgExcessEW": 0.5
+          "avgExcessEW": 0.49
         },
         {
           "year": "2023",
@@ -555,10 +555,10 @@
         {
           "year": "2024",
           "count": 316,
-          "avgReturn": 0.52,
-          "avgExcess": 0.41,
+          "avgReturn": 0.53,
+          "avgExcess": 0.43,
           "beatRate": 45.0,
-          "avgExcessEW": 0.41
+          "avgExcessEW": 0.42
         },
         {
           "year": "2025",
@@ -566,18 +566,18 @@
           "avgReturn": 0.71,
           "avgExcess": 0.15,
           "beatRate": 40.5,
-          "avgExcessEW": 0.01
+          "avgExcessEW": 0.02
         },
         {
           "year": "2026",
-          "count": 340,
-          "avgReturn": 0.36,
-          "avgExcess": 0.24,
-          "beatRate": 42.9,
-          "avgExcessEW": 0.08
+          "count": 352,
+          "avgReturn": 0.48,
+          "avgExcess": 0.33,
+          "beatRate": 43.7,
+          "avgExcessEW": 0.13
         }
       ],
-      "yearsPositive": 8,
+      "yearsPositive": 7,
       "yearsPositiveEW": 6,
       "yearsTotal": 11
     }
