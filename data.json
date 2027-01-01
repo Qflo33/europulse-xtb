@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "01/01/2027 à 14:01 UTC",
-  "isoTimestamp": "2027-01-01T14:01:10.054398+00:00",
+  "updatedAt": "01/01/2027 à 16:01 UTC",
+  "isoTimestamp": "2027-01-01T16:01:26.050014+00:00",
   "rules": {
     "minAnalysts": 5,
     "fullConfidenceAnalysts": 10,
@@ -39,19 +39,12 @@
   },
   "historyDays": 14,
   "macroSummary": {
-    "headline": "Le CAC 40 boucle l'année 2026 en hausse modeste de 2,80 %, distancé par les autres grandes bourses mondiales.",
+    "headline": "Le CAC 40 boucle l'année 2026 en modeste hausse (+2,80%), en retrait face aux marchés mondiaux",
     "summary": "",
-    "france": "La Bourse de Paris enregistre une progression annuelle de 2,80 % en 2026, freinée par la chute du secteur du luxe et les incertitudes politiques.",
-    "europe": "Les bourses européennes ont connu une fin d'année positive malgré les tensions sur le pétrole, la BCE s'apprêtant à aborder une phase de transition avec le départ annoncé de Christine Lagarde.",
-    "monde": "Wall Street a évolué sous pression dans l'attente du compte rendu de la Fed, tandis que le prix du pétrole Brent a bondi de 5 % en raison des risques géopolitiques avec l'Iran.",
+    "france": "Sur l'ensemble de l'année 2026, le CAC 40 a gagné 2,80%, freiné par la baisse du secteur du luxe et les incertitudes politiques.",
+    "europe": "Les bourses européennes ont affiché un parcours contrasté en fin d'année, avec des tensions sur le pétrole et une année mouvementée pour la BCE.",
+    "monde": "À Wall Street et sur les places mondiales, les investisseurs ont fait preuve de prudence avant la publication des comptes rendus de la Fed et face au rebond des cours du pétrole.",
     "sources": [
-      {
-        "title": "CAC 40 : La Bourse de Paris termine l'année sur une légère baisse",
-        "source": "Zonebourse Suisse",
-        "date": "2026-12-31",
-        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbDdIYjhMT2NSTm9jaEpvNnlZYjdoaUdYOHVUU1BsZ2h4cktqWG1JbVg3Z3dmcUlRQ2tNWFFNU04wanZWbDBEbUdLQV90TzNLRGdUSXZlZDRuRU9XcjREXzl1YTE0Z0hENzhHZ0hEblp2eVlUd3NwUktiYXRMNXJoVTJWaTNlclYyRWc2UFYycjY5TFhkTERYeGdqSUVFYkdqQVpMdHB3LTVidklsQjluR0ZfQWd2djQ2QXg4SUpTLXI?oc=5",
-        "zone": "France"
-      },
       {
         "title": "Bourse de Paris : le CAC 40 a gagné 2,80% sur toute l’année 2026",
         "source": "La Provence",
@@ -86,13 +79,6 @@
         "date": "2026-12-31",
         "link": "https://www.tradingsat.com/brent-crude-dr-sp-FR0011227370/actualites/brent-crude-dr-sp-trump-rouvre-la-vanne-des-risques-geopolitiques-le-petrole-bondit-5-le-marche-redoutant-de-nouvelles-frappes-americaines-contre-l-iran-1176417.html",
         "zone": "Marchés"
-      },
-      {
-        "title": "Point marchés-L'Europe finit en légère hausse, Wall Street attend la Fed",
-        "source": "Zonebourse Suisse",
-        "date": "2026-12-30",
-        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcHJzRlAtdFFna3I2Qkc5Qkd3alNZNWNIb1p5S05JNDZUTFZySWxhUmRRY0ZUUm1oMjN5WWc4YlhfSjdhdjgtVk5sVVdaNzlVVDRKSU9xRGxHdUxfUUNsTTFTOGNVQUxLZmo4MDVfMDFzNkhoZ01FUlJybVRfdXVtdkJ6UVpYbzU2U2kwVDJYY3QxeGRUdXVrM1JuaW5LOGZyQXM5aThLakRwWDR6VTNmTkE5SUMwZnJhSmN5V1BlV1Y5SFlKem9MV1o4UQ?oc=5",
-        "zone": "Monde"
       }
     ]
   },
@@ -206,7 +192,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "31.49",
-            "lastPrice": 32.82,
+            "lastPrice": "32.82",
             "sessions": 11,
             "returnPct": 1.28,
             "benchPct": 4.71
@@ -224,7 +210,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "87.54",
-            "lastPrice": 94.68,
+            "lastPrice": "94.68",
             "sessions": 11,
             "returnPct": 4.88,
             "benchPct": 4.71
@@ -242,7 +228,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "93.78",
-            "lastPrice": 100.78,
+            "lastPrice": "100.78",
             "sessions": 11,
             "returnPct": 2.2,
             "benchPct": 4.71
@@ -260,7 +246,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "981.62",
-            "lastPrice": 1097.5,
+            "lastPrice": "1097.5",
             "sessions": 11,
             "returnPct": 4.03,
             "benchPct": 4.71
@@ -278,7 +264,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "36.1",
-            "lastPrice": 39.26,
+            "lastPrice": "39.26",
             "sessions": 11,
             "returnPct": 4.66,
             "benchPct": 4.71
@@ -296,7 +282,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "90.96",
-            "lastPrice": 97.8,
+            "lastPrice": "97.8",
             "sessions": 11,
             "returnPct": 3.01,
             "benchPct": 4.71
@@ -314,7 +300,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "252.58",
-            "lastPrice": 288.7,
+            "lastPrice": "288.7",
             "sessions": 11,
             "returnPct": 7.16,
             "benchPct": 4.71
@@ -350,7 +336,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "14.5",
-            "lastPrice": 15.935,
+            "lastPrice": "15.935",
             "sessions": 10,
             "returnPct": 1.72,
             "benchPct": 4.42
@@ -368,7 +354,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "88.85",
-            "lastPrice": 99.65,
+            "lastPrice": "99.65",
             "sessions": 10,
             "returnPct": 8.47,
             "benchPct": 4.42
@@ -386,7 +372,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "4.46",
-            "lastPrice": 4.848,
+            "lastPrice": "4.848",
             "sessions": 10,
             "returnPct": 4.92,
             "benchPct": 4.42
@@ -404,7 +390,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "15.57",
-            "lastPrice": 18.96,
+            "lastPrice": "18.96",
             "sessions": 10,
             "returnPct": 16.12,
             "benchPct": 4.42
@@ -422,7 +408,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "25.05",
-            "lastPrice": 26.4,
+            "lastPrice": "26.4",
             "sessions": 9,
             "returnPct": 1.73,
             "benchPct": 3.56
@@ -440,7 +426,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "4.41",
-            "lastPrice": 5.165,
+            "lastPrice": "5.165",
             "sessions": 9,
             "returnPct": 8.54,
             "benchPct": 3.56
@@ -458,7 +444,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "33.62",
-            "lastPrice": 36.88,
+            "lastPrice": "36.88",
             "sessions": 9,
             "returnPct": 5.66,
             "benchPct": 3.56
@@ -476,7 +462,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "98.9",
-            "lastPrice": 115.3,
+            "lastPrice": "115.3",
             "sessions": 9,
             "returnPct": 8.06,
             "benchPct": 3.56
@@ -494,7 +480,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "120.7",
-            "lastPrice": 131.25,
+            "lastPrice": "131.25",
             "sessions": 8,
             "returnPct": 2.06,
             "benchPct": 1.97
@@ -512,7 +498,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "436.81",
-            "lastPrice": 452.5,
+            "lastPrice": "452.5",
             "sessions": 8,
             "returnPct": 0.21,
             "benchPct": 1.97
@@ -530,7 +516,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "53.31",
-            "lastPrice": 55.9,
+            "lastPrice": "55.9",
             "sessions": 8,
             "returnPct": -1.52,
             "benchPct": 1.97
@@ -713,7 +699,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "",
-            "lastPrice": 47.85,
+            "lastPrice": "47.85",
             "sessions": 9,
             "returnPct": 4.09,
             "benchPct": 3.56
@@ -731,7 +717,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "",
-            "lastPrice": 156.85,
+            "lastPrice": "156.85",
             "sessions": 9,
             "returnPct": -1.15,
             "benchPct": 3.56
@@ -767,7 +753,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "",
-            "lastPrice": 54.55,
+            "lastPrice": "54.55",
             "sessions": 9,
             "returnPct": 4.1,
             "benchPct": 3.56
@@ -803,7 +789,7 @@
             "exitPrice": "",
             "exitReason": "",
             "stop": "",
-            "lastPrice": 96.64,
+            "lastPrice": "96.64",
             "sessions": 2,
             "returnPct": -0.49,
             "benchPct": -0.63
@@ -833,13 +819,13 @@
             "views": "estoxx50",
             "status": "attente",
             "signalDate": "2026-12-31",
-            "entryDate": null,
-            "entryPrice": null,
-            "exitDate": null,
-            "exitPrice": null,
-            "exitReason": null,
-            "stop": null,
-            "lastPrice": null,
+            "entryDate": "",
+            "entryPrice": "",
+            "exitDate": "",
+            "exitPrice": "",
+            "exitReason": "",
+            "stop": "",
+            "lastPrice": "",
             "sessions": 0,
             "returnPct": null,
             "benchPct": null
@@ -854,10 +840,10 @@
             "entryDate": "2026-12-24",
             "entryPrice": "57.44",
             "exitDate": "2026-12-31",
-            "exitPrice": 57.68,
+            "exitPrice": "57.68",
             "exitReason": "sortie des Top 3",
             "stop": "",
-            "lastPrice": 57.68,
+            "lastPrice": "57.68",
             "sessions": 4,
             "returnPct": 0.22,
             "benchPct": 0.22
@@ -872,10 +858,10 @@
             "entryDate": "2026-12-30",
             "entryPrice": "35.42",
             "exitDate": "2026-12-31",
-            "exitPrice": 35.44,
+            "exitPrice": "35.44",
             "exitReason": "sortie des Top 3",
             "stop": "",
-            "lastPrice": 35.44,
+            "lastPrice": "35.44",
             "sessions": 1,
             "returnPct": -0.14,
             "benchPct": -0.53
@@ -2241,36 +2227,37 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "ArcelorMittal bénéficie d'une appréciation neutre de la part des bureaux d'études.",
+      "simpleReason": "ArcelorMittal est régulièrement suivie par les intervenants du marché de l'acier.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Le titre a été porté par une note de Morgan Stanley anticipant un rebond des bénéfices du groupe en 2027.",
+        "note": "Le titre s'est réinstallé au-dessus de ses moyennes mobiles et Morgan Stanley a exprimé un optimisme pour 2027.",
         "alert": false,
         "alertReason": "",
         "sources": [
+          {
+            "title": "L'action ArcelorMittal repasse au-dessus de ses moyennes, cap sur 59,54 €",
+            "source": "Idéal Investisseur",
+            "date": "2026-12-23",
+            "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUllIdHNjckVUSlNnVTA1dzNIVXVJTjY4QUxRdHJReDZ5Y2JRY1VVQ3lHTWhDenQ2R2ZCOUVPX1o4a3Jsd0NDM090V0liemM5Zkpna0kyQkpOX1U3dlM4eGVMc3BwQVpUd3MwZUdSMC03bkFrWVJYdmtJNWE5ZEpOWUJmeVV5NXF4N1JSUG5TZTFVdExza3Vmb1BiU0pVa3ZRZXNocTNGeVNKQ29aMXY2MkZ0RjhjSUtvOTYwTEpLbXk?oc=5"
+          },
           {
             "title": "Action ArcelorMittal : +4,5 %, Morgan Stanley attend un rebond 2027",
             "source": "XTB.com",
             "date": "2026-12-23",
             "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWHlZellGZXFncjJfdU41RjhzU2dGQV9IZmVYZ2J6aEZXbnllb2Yyc0I3NWVSRW5SM1BnLTR3c2czQ09jZUt1MTNDMWJUa3NvWERhUGE0YlhDM2RzNGpQNlZmb0hvdXJEaVVKOUZVVnZqYlR1dW1SWHVDSDFTWjVBSDd2X2lhc2EyeTByQ0hhWmc?oc=5"
-          },
-          {
-            "title": "ArcelorMittal bondit de 4,5 % en Bourse, Morgan Stanley entrevoit un rebond des bénéfices",
-            "source": "ABC Bourse",
-            "date": "2026-12-21",
-            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeWxobDd0UUtpUC1YRi1TeEp3V3p1aHp1a1hCU0pzY1NBSDNpU2RkTEltaG1PSWRhMjJ3SDNKZDNLVVJhS0dGN0dKQ1Nja2pSX00wRE81WHg3VXhIMzF0N0NYNjVQaDY1Qzd2SVlZSGUwZXh5OXVWaEZmdjN3eVViNGxRMFdwVVBnVzI2M0xmeG9tRHZRNkp1X0dPb2NVWWlRODVPYWVKeE9LQjhiMElFZE5qR0F3Y1hI?oc=5"
           }
         ],
         "sourcesCited": true
       },
       "aiAnalysis": {
         "catalysts": [
-          "Anticipations positives pour 2027 par Morgan Stanley"
+          "Consensus analystes largement favorable",
+          "Potentiel de rebond anticipé pour 2027"
         ],
         "risks": [
-          "Sensibilité aux cycles des matières premières"
+          "Faible rendement du dividende (0,95%)"
         ]
       },
       "aiExplained": true
@@ -2790,12 +2777,12 @@
       "streakDays": 2,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "La banque fait partie des convictions d'achat de la place avec un potentiel d'appréciation supérieur à 25 %.",
+      "simpleReason": "BNP Paribas figure parmi les actions les mieux évaluées par les analystes financiers.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Le titre a inscrit un plus haut de 30 séances et franchi sa moyenne mobile 200 jours, finissant l'année 2026 sur un gain de 19 %.",
+        "note": "Le titre a inscrit un nouveau sommet de 30 séances et affiche une belle performance sur un an.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -2816,11 +2803,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Franchissement technique de la MM200",
-          "Rendement du dividende élevé (6,0 %)"
+          "Très fort rendement de dividende (6,0%)",
+          "Très grande majorité d'analystes à l'achat"
         ],
         "risks": [
-          "Environnement bancaire lié aux taux d'intérêt"
+          "Sensibilité aux taux d'intérêt et au climat économique"
         ]
       },
       "aiExplained": true
@@ -3078,12 +3065,12 @@
       "streakDays": 14,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Bouygues est particulièrement apprécié par le consensus des analystes avec un potentiel de hausse moyen de 24,8 %.",
+      "simpleReason": "Bouygues fait partie des valeurs les mieux notées par le consensus des analystes. Le groupe profite d'un profil diversifié et équilibré.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Le groupe Bouygues a relevé ses perspectives annuelles en fin d'année 2026.",
+        "note": "Le groupe a relevé ses perspectives annuelles en fin d'année.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -3098,10 +3085,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Relèvement des objectifs annuels"
+          "Relèvement des perspectives annuelles",
+          "Solide performance sur un mois (+9,0%)"
         ],
         "risks": [
-          "Évolution incertaine du secteur de la construction"
+          "Légère hésitation sur la toute dernière semaine"
         ]
       },
       "aiExplained": true
@@ -3359,12 +3347,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-21",
       "ctStreakDays": 11,
-      "simpleReason": "Le dossier fait l'objet d'un suivi neutre par la communauté financière.",
-      "shortTermReason": "L'action présente une dynamique haussière à court terme surperformant son indice de référence.",
+      "simpleReason": "Bureau Veritas est une valeur régulièrement suivie, portée par des fondamentaux solides dans la certification.",
+      "shortTermReason": "Sa tendance de court terme est orientée à la hausse et surpasse l'indice de référence.",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Le titre a bénéficié d'une acquisition de 375 millions d'euros dans les centres de données et de spéculations sur un intérêt du capital-investissement.",
+        "note": "Le groupe s'est renforcé dans les data centers avec une acquisition de 375 millions d'euros et a procédé à des rachats d'actions.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -3375,21 +3363,21 @@
             "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMVJtQW5MYThqeVJSejBBUHphOXoyRFQzRlBqM19vRVVUSWhGUFluZU1aQ2U0RXc1cVZUdVdDYW9iNEJVRUlNSERGN1R4UjZ2eEh2bk9OSEYwUERJR3p3RGdtZDN0VkRsMy1meWlLTkFVd282UHlnMDRDODh2djhRYkpvT1EzODBVM2c5c0dLOWNFR2J4d0ljOS1rWHIzTm5nVHlnM2Zadm01ZjgwSDRFU2tCckpOOFBvelVkUXBncGc2NjA4YzB2cGxyRno1eWtmRUYxbzQtd2pkQjRuOWc?oc=5"
           },
           {
-            "title": "RBC met à jour son modèle pour Bureau Veritas sur fond de spéculations autour d’une prise de contrôle par un fonds de capital-investissement",
-            "source": "Zonebourse Suisse",
-            "date": "2026-12-22",
-            "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQdUZ4ZFcxMGdYcWpaWjd5ZXdqZVRSQjQwS01RdXl5UGNSSDdZSFZNVmZSampCLVY0YkhUWVQwa1ZmaHpaTE9XV2F6RTVhNlM5U0lhTm1IZ1pPWFVCUU5xbFI1ekRCeXlWOW9nd0tlSHRuOG41R3FjeTRVZ0NSeUptbnZvWW1Ed1NkSmtUMWtGeC12UkFuQ3U2TUUzb1BMd2RyX1RYdV9SajBBLTdvRXN0bW9vU0lncllGdWtuTGRTaFA1bGF6bW14T0RldmtGempuSEc5bWg1bkJjOVFoTmpXcGJPNjJtME1RVHJHdW4zbWs?oc=5"
+            "title": "BUREAU VERITAS - Déclaration de rachat d'actions propres du 21 décembre au 24 décembre 2026",
+            "source": "Zonebourse",
+            "date": "2026-12-24",
+            "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQV2tKTjZ2aDN4ZnFuV3pDcVhIdHBCajd5aGtoLVdvU3RpSW1pTWk5U1dmN2pSUU94eEg1YUE3MUxDaGF6d3FBdXRiQnZTaTlHS0hWcGZxR3lTTE5sdU13aTBSMTJBejdyeG5LYXZnNVIzX0F1S2tsT3YxamlPWkhtQ2pmOGY4alc4YjlUdEJ6bFF1Y3Q1VHg2SGFacEZUT1pPN3BibnV1ellZdFRaSXJ5ZnNQU1Mzaks4U0J4RXQxem5WZHY0RXNzejZ4YVgtLUVTeU9TVDZnX1dHd01zQlhKclZGbVA?oc=5"
           }
         ],
         "sourcesCited": true
       },
       "aiAnalysis": {
         "catalysts": [
-          "Croissance externe ciblée sur les data centers",
-          "Rumeurs d'intérêt de fonds de private equity"
+          "Croissance externe ciblée dans les data centers",
+          "Excellente performance sur 3 mois (+23,5%)"
         ],
         "risks": [
-          "Potentialité de hausse limitée par rapport au cours cible (5,6 %)"
+          "Potentiel d'appréciation résiduel modéré selon les analystes"
         ]
       },
       "aiExplained": true
@@ -3642,12 +3630,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-21",
       "ctStreakDays": 11,
-      "simpleReason": "Le titre reçoit un suivi neutre du consensus avec un objectif de cours fixé à 149,64 €.",
-      "shortTermReason": "La valeur fait preuve d'une belle trajectoire haussière et se négocie sur ses plus hauts récents.",
-      "newsSentiment": 1,
+      "simpleReason": "Capgemini est suivie activement pour son exposition au secteur du conseil et des services informatiques.",
+      "shortTermReason": "Le titre s'inscrit dans une tendance haussière et surpasse le marché européen à court terme.",
+      "newsSentiment": 0,
       "news": {
         "analyzed": true,
-        "note": "Capgemini est repassé au-dessus de 130,50 €, son plus haut niveau depuis 150 séances, malgré un durcissement de ton de Jefferies.",
+        "note": "Jefferies a ajusté sa recommandation alors que le cours a atteint un plus haut de 150 séances.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -3668,10 +3656,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Nouveau sommet de 150 séances atteint"
+          "Franchissement de sommets récents sur le cours",
+          "Solide impulsion sur 3 mois (+20,5%)"
         ],
         "risks": [
-          "Recommandation plus stricte transmise par Jefferies"
+          "Ajustements de recommandation de certains courtiers"
         ]
       },
       "aiExplained": true
@@ -4448,12 +4437,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-31",
       "ctStreakDays": 1,
-      "simpleReason": "Danone enregistre un suivi neutre par le consensus des analystes.",
-      "shortTermReason": "Le cours s'inscrit dans un mouvement baissier à court terme, s'enfonçant sous ses moyennes mobiles 20 et 50 jours.",
+      "simpleReason": "Danone reste une action suivie, appréciée pour son profil défensif et la qualité de ses marques.",
+      "shortTermReason": "Le titre traverse une phase de consolidation baissière à court terme.",
       "newsSentiment": -1,
       "news": {
         "analyzed": true,
-        "note": "Le titre s'est replié de 1,13 % en passant sous ses moyennes mobiles court terme à la fin du mois de décembre.",
+        "note": "Le cours est repassé sous ses moyennes mobiles 20 et 50 jours en fin d'année.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -4468,10 +4457,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel fondamental préservé de 18,5 %"
+          "Solide parcours sur trois mois (+12,1%)",
+          "Rendement du dividende régulier (3,4%)"
         ],
         "risks": [
-          "Rupture sous les moyennes mobiles 20 et 50 jours"
+          "Repli technique sous les repères de court terme"
         ]
       },
       "aiExplained": true
@@ -5531,12 +5521,12 @@
       "streakDays": 14,
       "ctSince": "2026-12-16",
       "ctStreakDays": 16,
-      "simpleReason": "EssilorLuxottica reste l'une des valeurs les mieux notées du secteur avec un potentiel de 35,7 %.",
-      "shortTermReason": "Le cours subit une impulsion baissière à court terme, marquant une sous-performance face aux indices.",
+      "simpleReason": "EssilorLuxottica reste très bien notée par le consensus des analystes qui anticipent un redressement à moyen terme.",
+      "shortTermReason": "La valeur subit une baisse de son cours à court terme.",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "EssilorLuxottica a signé un accord de rachat du groupe canadien New Look Vision et de son réseau de 500 magasins.",
+        "note": "EssilorLuxottica a conclu un accord pour acquérir le groupe canadien New Look Vision et son réseau de près de 500 magasins.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -5553,20 +5543,21 @@
             "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQSHYyTkxFWTY1S19QRVR6aHRyaHp0WVV1V21oWmFNZlBoakhRNFQ4TWhYaVFBZFljcU9CM212Tlh2NlZ5cERFdW0tSE90TFlYb0poVjBPODBxMVFhQi1CN3dNMGFzUHlCQTc4eWlxTm5jV3RfOW5peU9tMGJjRVFKQ29iQV9oUVJDQm50ZkxIYXc1NmFVWERiNXMtZW5ySUstYlBYUW13ZnkzMlRvZDNRcTlkcnlnLXlBbUx0MFBIdHI3SzRUQjI4RUo5aw?oc=5"
           },
           {
-            "title": "EssilorLuxottica buys Canada's New Look Vision Group, adding nearly 500 North American stores",
-            "source": "Euronews",
+            "title": "EssilorLuxottica met la main sur Vision New Look au Canada",
+            "source": "Bourse Direct",
             "date": "2026-12-24",
-            "link": "https://www.euronews.com/2026/12/24/essilorluxottica-buys-canadas-new-look-vision-group-adding-nearly-500-north-american-store"
+            "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNODg3QjhqVlV0dmE5RGNJY3JwSFdPVnNKWlNMd0ZMWGQyR3RSN3ppcHR4OVNLMXNzNzBJS25EeE1icFVFVEpnSHZ4eWp1YjVQVWFvMGN4elF0dzZOQ0llaERXbW1rNkhSSjQ1OFRfejZZVXJ2RE51b1pjaXVkU2stOHB3MnJSaUxwSkE1emFPcUUtU0pucVAwaGxORTdBamt6aG5nVHJWQS1LY1hWWnJobXQ0NVlvYUQwaXFPbEdocEM3a2VVS3NuaXhkenBIMGlySmRnM0NveTBZZTB4NHpKaTRoTFVTeGZhdDNOZE9lbHNOcFN3ZkFfZklYLUV1cDVENUtoUnVsbVRjVms?oc=5"
           }
         ],
         "sourcesCited": true
       },
       "aiAnalysis": {
         "catalysts": [
-          "Expansion en Amérique du Nord avec New Look Vision"
+          "Acquisition stratégique en Amérique du Nord",
+          "Soutien massif des analystes à moyen terme"
         ],
         "risks": [
-          "Forte baisse annuelle du cours (-42 % en 2026)"
+          "Faiblesse du cours sur un mois (-6,1%)"
         ]
       },
       "aiExplained": true
@@ -5823,12 +5814,12 @@
       "streakDays": 17,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Eurofins Scientific est classé à surveiller par les analystes avec un objectif moyen sous le cours actuel.",
+      "simpleReason": "Eurofins Scientific est à surveiller en raison d'un cours qui dépasse nettement l'objectif moyen des analystes.",
       "shortTermReason": "",
       "newsSentiment": 0,
       "news": {
         "analyzed": true,
-        "note": "Des analyses de marché soulignent la réorientation de l'activité du groupe et suggèrent une décote potentielle du titre.",
+        "note": "Aucune actualité marquante sur les 10 derniers jours.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -5839,14 +5830,15 @@
             "link": "https://finance.yahoo.com/markets/stocks/articles/eurofins-scientific-enxtpa-erf-could-100951025.html"
           }
         ],
-        "sourcesCited": true
+        "sourcesCited": false
       },
       "aiAnalysis": {
         "catalysts": [
-          "Repositionnement du portefeuille de tests"
+          "Parcours boursier remarquable sur 3 mois (+26,5%)"
         ],
         "risks": [
-          "Objectif de cours moyen faisant ressortir un risque de baisse de 17,3 %"
+          "Cours de bourse bien supérieur à l'objectif moyen de valorisation",
+          "Réserves formulées par plusieurs bureaux d'études"
         ]
       },
       "aiExplained": true
@@ -6094,21 +6086,15 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Euronext reste suivi avec un avis neutre à moyen terme par le marché.",
+      "simpleReason": "Euronext reste suivie par le marché pour sa dynamique d'intégration et le volume des échanges qu'elle gère.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Le titre a inscrit un record historique à 181,50 € après la publication de ses résultats et l'annonce de rachats d'actions.",
+        "note": "L'action Euronext a touché un nouveau sommet historique en toute fin d'année.",
         "alert": false,
         "alertReason": "",
         "sources": [
-          {
-            "title": "Euronext limite son recul après ses résultats et l'annonce de rachats d'actions",
-            "source": "Bourse Direct",
-            "date": "2026-12-30",
-            "link": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxQdkI1ZThlZDhuRkZpTjRyNDRvYVYwYU1ISXlHdGF2dUcxeUE4RV9CQ3FOWmo2SHNyYlppNlVNTGpFTDl1Z0JTTVF2T2FJSXJsZkJpTE16emRxR2Jsb1cwdmxYV0lzVzNlTHRjQ21MS3RRQmtRYWQtM1gwTlI3WUlTa19xMEVsN1ZfUHh2bHhYNHBHNHBHUENGR1liZmhldUFQREJEOXRxYVdQTEd3N0czLU5CSDVKbGo4cHZITjVvTGo3ODFYV0EyYVZTM0doS0J5dTJ0bVhWNkJ3am1ZMU5OR3VpTEZMaWMzQm1LM3VTUDBJMlRjYWJKWWVYeGdjSkdsS3hMRGdIMllaVU56V2lBTUJFSTgxcGx5VGY0Vl83cmluYjhISEUzRUxJZ0RwaGZpVU4zTmViWEd3cTV4Y2x0QnJtVEY5ME00SEpjMzlsVEM5ekhWemhGSA?oc=5"
-          },
           {
             "title": "L'action Euronext inscrit un record à 181,50 €, au-dessus de son sommet de la veille",
             "source": "Idéal Investisseur",
@@ -6120,10 +6106,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rachats d'actions et sommets boursiers récents"
+          "Records de cours historiques",
+          "Progression régulière de +12,9% sur 3 mois"
         ],
         "risks": [
-          "Objectif de cours moyen quasi atteint par la cotation actuelle"
+          "Proximité avec l'objectif de cours moyen des analystes"
         ]
       },
       "aiExplained": true
@@ -6381,12 +6368,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 17,
-      "simpleReason": "Hermès conserve une opinion neutre du consensus d'analystes.",
-      "shortTermReason": "L'action s'inscrit dans une tendance baissière à court terme, touchée par le ralentissement du secteur du luxe.",
-      "newsSentiment": 0,
+      "simpleReason": "Hermès est une valeur suivie par le marché, conservant l'intérêt des investisseurs pour son modèle d'exception.",
+      "shortTermReason": "Le titre traverse une phase de repli à court terme (-6,7% sur un mois).",
+      "newsSentiment": -1,
       "news": {
         "analyzed": true,
-        "note": "Un accord amiable mettant fin au litige avec Nicolas Puech a été trouvé, tandis que Jefferies anticipe un trimestre terne pour le secteur.",
+        "note": "Le secteur du luxe a souffert en fin d'année, même si un accord est venu clore le litige impliquant l'héritier Nicolas Puech.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -6407,10 +6394,12 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Règlement du conflit judiciaire avec Nicolas Puech"
+          "Règlement de litiges majeurs",
+          "Qualité fondamentale reconnue"
         ],
         "risks": [
-          "Baisse de 43,8 % sur l'année 2026 et essoufflement de la demande en luxe"
+          "Ralentissement de la croissance globale du secteur du luxe",
+          "Tendance baissière sur les dernières semaines"
         ]
       },
       "aiExplained": true
@@ -6669,21 +6658,15 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 17,
-      "simpleReason": "Le consensus d'analystes réitère un avis neutre, l'objectif de 218,99 € traduisant l'incertitude sur la reprise.",
-      "shortTermReason": "Le cours est ancré dans une tendance baissière très marquée, enregistrant des plus bas annuels.",
+      "simpleReason": "Kering reste une action suivie par les analystes qui conservent un biais neutre à positif malgré les difficultés opérationnelles.",
+      "shortTermReason": "Le cours accuse une baisse marquée à court terme.",
       "newsSentiment": -2,
       "news": {
         "analyzed": true,
-        "note": "Le directeur général de Kering s'est excusé après la fuite de propos polémiques sur les clients du groupe, accentuant la baisse du titre.",
+        "note": "Le directeur général a présenté ses excuses après des propos controversés sur la clientèle fortunée de Gucci.",
         "alert": false,
         "alertReason": "",
         "sources": [
-          {
-            "title": "L'action Kering boucle l'année à son plus bas de clôture sur un an, -51,6 % en 12 mois",
-            "source": "Idéal Investisseur",
-            "date": "2026-12-31",
-            "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNUkdnWXBqUjFMMW05TW5Rbm02ckZieElwczVjY1RzN0pLcW5Ld29zRGpnY0w0LTFVVWl4Wk9xTE9HQjB0N2dPeGtDZS1rRlZFZ05tWmhZZWZObmxGY2RRSnZCcFo5U0Q0ZXRRdmJXZEY3TGxpd3NreE9ERVBMcng4WkNvUkpUWGtfYTN1bUVXcDY5X2x1S0RSVElKa1ljdG5CWk1SeXBpVk4xWHd0STU4SDJwSGRtaEgtUjhWOGJvTzctWHltcTRQMkFlUHVSZTA?oc=5"
-          },
           {
             "title": "'I went too far': Gucci parent company CEO apologizes for comments",
             "source": "Yahoo Finance Video",
@@ -6707,10 +6690,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel de rebond théorique important si le redressement aboutit"
+          "Rendement du dividende de 2,75%"
         ],
         "risks": [
-          "Polémique médiatique et perte de 51,6 % sur 12 mois"
+          "Polémique médiatique touchant la direction",
+          "Forte baisse du titre sur trois mois (-30,9%)"
         ]
       },
       "aiExplained": true
@@ -6961,30 +6945,31 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Le groupe de cosmétiques conserve une opinion neutre du consensus.",
+      "simpleReason": "L'Oréal est une entreprise suivie de près par le marché, forte de sa position de leader dans les cosmétiques.",
       "shortTermReason": "",
-      "newsSentiment": 1,
+      "newsSentiment": 0,
       "news": {
         "analyzed": true,
-        "note": "L'Oréal est devenue la première capitalisation boursière du CAC 40 à la fin de l'année 2026, détrônant LVMH.",
+        "note": "L'action se maintient sur des niveaux élevés sans impulsion nouvelle majeure.",
         "alert": false,
         "alertReason": "",
         "sources": [
           {
-            "title": "L’Oréal détrône LVMH, Stellantis décroche et STMicroelectronics s’envole… 2026 dans l’œil du CAC 40",
-            "source": "La Croix",
-            "date": "2026-12-31",
-            "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcUV3LXhWUk5UVTh4YUd1YlB4aGc3NlZRSTlmekxEbjhDTklQZlhzZ2pDVUNNLXR4emE1Y1dEek5WR3hNVHdTaHZsc245WTVaYU5pMHVyTTFwUi1aQmhwQ2IzWGRfZmhaVzJGaFh2dzZHZTRQc3ZndE53T3FkWjNvRk5PUUluaTVUUGxpYzJzQXVmd24wZzgwc0padTl5dVNxRWRrMG9JbjFDQkYycFdpNm0wLTJ5Nk9XRlMta2EtQ0NTVy1odm5UVnlYMHZBdEd2VHZ0bQ?oc=5"
+            "title": "L'Oréal campe sur ses sommets, Deutsche Bank ne suffit pas à relancer le titre",
+            "source": "Bourse Direct",
+            "date": "2027-01-01",
+            "link": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxOXzFsb1p1WUkwUVFzS292MmZGLVlnQnNUc2otTXdxVEl4amJnb3FiQ1d5d2otbTZjWlV6MUJpWUNpQzlpMFpmeHRSWk13bllZY2QyeGJLMFc2RXNHVW9pNFdsZTRmNjJtV1BiOUp1a2ZsblFMR19ZbFZPRGRRYlQ3clg0ZnJyZWhIbXozdHd2dE9MLU1MaGE2eWluUlVheTZfN0JKLU9CcERCQlIwb2Z5SnpPOGFYaDg4ZkNwUllqNndlODB1WXQ4cl9NV0EwTEdwbUFJMFY4a1A2MFl2VnlrbEJzNmlYZlZqRGxwdkZoWjgwLXZsN2hzUktmNDE1VXh1Z011R2JoTjVtUDJvTFhEYWFDWTJMRkNrVDFrbnVJRG1MczRGMVhrUWtsTmViVG40eDdyU0VUay1lQlRSS2Y3VXllbm85QTNFajdraGZLUm9SWGFLdFE?oc=5"
           }
         ],
         "sourcesCited": true
       },
       "aiAnalysis": {
         "catalysts": [
-          "Statut de première capitalisation du marché parisien"
+          "Parcours très positif sur 3 mois (+21,4%)",
+          "Large majorité d'analystes favorables"
         ],
         "risks": [
-          "Faible potentiel de hausse résiduel par rapport au cours cible (2,3 %)"
+          "Potentiel d'appréciation limité par le consensus"
         ]
       },
       "aiExplained": true
@@ -7504,26 +7489,26 @@
       "streakDays": 0,
       "ctSince": "2026-12-17",
       "ctStreakDays": 15,
-      "simpleReason": "LVMH fait l'objet d'un suivi neutre par la communauté financière.",
-      "shortTermReason": "L'action est orientée à la baisse à court terme et accuse une forte chute sur un an.",
-      "newsSentiment": 1,
+      "simpleReason": "LVMH est une valeur suivie majeures de la cote européenne.",
+      "shortTermReason": "Le cours est orienté à la baisse sur le court terme.",
+      "newsSentiment": -1,
       "news": {
         "analyzed": true,
-        "note": "LVMH a conclu un accord réglant définitivement le litige de plusieurs milliards d'euros avec Nicolas Puech.",
+        "note": "Un accord a mis fin aux différends juridiques avec l'héritier Nicolas Puech, dans un secteur du luxe sous pression.",
         "alert": false,
         "alertReason": "",
         "sources": [
+          {
+            "title": "L'action LVMH clôt 2026 sur une chute de 42,5 % sur un an, Hermès et Kering en recul",
+            "source": "Idéal Investisseur",
+            "date": "2026-12-31",
+            "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNWp6Tzk2QW1ZMXZ5dDdLTEpKT1BzRklRU0lTbUNDVmhuQTRuaU1maElIVTYxdFd2OHZhXzZucHRVczdKNWVrX05oYW5DNjdvMk1NSmVpdEQxZUlQTXlZUk1WdURZM3JWckNFX1JxQVp1OXZ4OUJhelQzTEpwdUlnb2VzeE8tQmMyUUtzTWl4QllSb3RueGZLWG1WTlV2eHdhVktWeWwyTTZuaDNXZ2JoZDBSOWxZbV9XNV9XUWEwVjFUcnhra0ZadnkwOW81enM?oc=5"
+          },
           {
             "title": "LVMH : un accord met fin au litige avec Nicolas Puech",
             "source": "Le Revenu",
             "date": "2026-12-31",
             "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZU1IdGlHWlg1Zi1ybThBUWZBTlVBaVNDMUpfbDA5Ul8xcl83U2VncTR2OERWQXgtWnVJOGt5SHp4RV9nQ3JwMnpERDduSFhpZDdLajlpclhGeXlTYnYtZDBKZE9pUXhBQ1dhdFJOQlRJbHR6QzFrdmNpMlh3T3FfdG8yRmZWZE9YZFlJTzFmR3JzZkpJcEQydUw3eGJwa3lRNS1DQ1FlVEozU2ZTWklXWEpHSExNYVlfWTZZ?oc=5"
-          },
-          {
-            "title": "LVMH met fin à son litige à 14 milliards d'euros avec l'un des héritiers d'Hermès",
-            "source": "ABC Bourse",
-            "date": "2026-12-30",
-            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX2h0VTg0QUpJQWVlRnJUTkNaX2VNb01XVFVoaWNlX0VNemJ3NmI0bTZrQUtfUnJacE1FWlB4ZWwzOHJKQW9BOUxtRTNPbUVVNXpqNnhiUGZVTGRBTGxJQ0dmS3paUG9DRFpJTmthZnVyQjA1UERuX0xpZ3lmaWh0VmNId3BsZ3FoN3BkTld6LTBWWENuYldvc1E4S3BXWVpmMHo2WWhYR1BRbVhrX0hSeVhScVpyWXEtZFBQSmtB?oc=5"
           },
           {
             "title": "LVMH and Hermès Heir Nicolas Puech Settle Dispute Over Missing Billions",
@@ -7536,10 +7521,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Clôture du litige avec l'un des héritiers d'Hermès"
+          "Résolution d'un conflit juridique d'envergure",
+          "Dividende offrant un rendement de 3,54%"
         ],
         "risks": [
-          "Chute annuelle de 42,5 % du titre en 2026"
+          "Conjoncture difficile pour l'industrie du luxe sur 2026"
         ]
       },
       "aiExplained": true
@@ -8569,30 +8555,43 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "La valeur bénéficie d'une notation neutre de la part des analystes avec un potentiel de 12,2 %.",
+      "simpleReason": "Publicis Groupe est une entreprise suivie dont le repositionnement dans les données et la technologie est salué.",
       "shortTermReason": "",
       "newsSentiment": 0,
       "news": {
         "analyzed": true,
-        "note": "Le titre évolue dans une phase d'hésitation technique à court terme.",
+        "note": "Aucune actualité marquante sur les 10 derniers jours.",
         "alert": false,
         "alertReason": "",
         "sources": [
+          {
+            "title": "PUBLICIS GROUPE Cours Action PUB, Cotation Bourse Euronext Paris",
+            "source": "Boursorama",
+            "date": "2026-12-30",
+            "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1KV1FrZlU2RWM2V2VxOWQyT2N5d2cyNnMxTlk4WC13aGh4X0xpZ2xGNEtkUGI4OHZOUXh6YmxqRWdrVXdaVlMzWU9jTXFqN1RqTHc?oc=5"
+          },
           {
             "title": "PUBLICIS GROUPE : L'indécision domine",
             "source": "Boursorama",
             "date": "2026-12-28",
             "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYnhsYkxBdE5ackZNYjRHM3gwUkZ5MTFMNXBoNjAtX2puTWNvbjFDZ1J0ekxCOVZnTF9GbDRpcE1LUmRobHNydmNGY0tMcTZqRzJadUhQREtVOFhqcE01NlppNUxudExSa0dNVm9fZm5fRzdVdjBMSkRQWnFBTWF1dnVyR2ZlbE1yVkpzYU9BSE0xMFZkckkzX282UW9mT1Rab01fc3NZRDZwS21IdlFaMU1qQdIBuAFBVV95cUxNdExwaFBWd0tOWjBuNXhyR3Q0aFVZOFlONnl6dkhRUHhvMmpDVlF6cFBnNm1pOW9xZUNGQ3NWRUZ4N0cwbFdvSW1CVHF2UFFTOHRXRS1Yc3NOYzNpeXE5bzNHMXI3bFdSLV9TUkZQQVZKbjg0RkRELXBfWGpURUplRXZmQ2hSNDI2c3R6NnRndmMxNFdhTmRFVS1SRldIU2pRb1phbDdQRjNDWmpZWGNvLUpjLUdhWjVY?oc=5"
+          },
+          {
+            "title": "Publicis Groupe progresse de 2,16 % à la Bourse de Paris",
+            "source": "재경일보",
+            "date": "2026-12-22",
+            "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE16a2ozSWg2VjQ2TEdXLXpsa01TSmxhb0htQjN3RzNGa3h4TVI3dWk2RGo0MnRVZ3dzY1hPQV8tcEpmT083Y1pqWDlkYWtEQ280bGZCT3Q2N1A3eTdndzIxYQ?oc=5"
           }
         ],
-        "sourcesCited": true
+        "sourcesCited": false
       },
       "aiAnalysis": {
         "catalysts": [
-          "Performance mensuelle positive de +3,5 %"
+          "Niveau de dividende satisfaisant (3,56%)",
+          "Hausse de +11,9% sur 3 mois"
         ],
         "risks": [
-          "Configuration graphique indécise"
+          "Mouvement de cours latéral à très court terme"
         ]
       },
       "aiExplained": true
@@ -9645,12 +9644,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-28",
       "ctStreakDays": 4,
-      "simpleReason": "La recommandation globale des analystes demeure neutre sur le titre pharmaceutique.",
-      "shortTermReason": "La dynamique à court terme reste haussière, soutenue par un gain remarquable de 42,3 % en 3 mois.",
+      "simpleReason": "Sanofi est une grande valeur de la santé suivie par un grand nombre d'analystes.",
+      "shortTermReason": "L'action affiche une hausse très nette sur trois mois et fait mieux que le marché européen.",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "L'action Sanofi s'est approchée de sa zone de résistance vers 100,80 €, affichant une nette résistance à la baisse du CAC 40.",
+        "note": "Le titre a bondi de plus de 40% en trois mois, résistant bien aux secousses du CAC 40.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -9665,22 +9664,17 @@
             "source": "Idéal Investisseur",
             "date": "2026-12-29",
             "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdXhNWnNIWFJ6amw2a1pNUWtoREhnWWdJaFNFeEJ4UzBpOXE5RmVKaW5UVE9La0gwUTJFaVNsVkxZcl9xV2RUSkZNTmp2ZEZib0RobkJUYzlSWGRwd3VVY0VjYTJLdURmN2tBUF9BNTc0a1hHd3c4THFUVkdMdGZqUWtmWF9oR1doazZRU0tycUV2VFBfaXdKcDVxZkNGeHN4Qm1JM3VPaVNnRlVfV0d2TDEyeGhvTkJHT1JJ?oc=5"
-          },
-          {
-            "title": "La Bourse de Paris en hausse, soutenue par Sanofi",
-            "source": "lecourrier.vn",
-            "date": "2026-12-29",
-            "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOTQzeHBsSVFTakJQb0NpVXJlSndDRXFpeW5JcG1jalF1UUc1R3BHS3luVlhlN0U1dDctVVVRdjNCZVFiV0JOdDNfb05hS0lubGZhZ2YyRnFBRkw5eVZ3Z0lZMzhmSXhVNkMxejAzM3pDWkc4TnRYc2wxN1YyTGVFNjY5OVVkWU1KQkNJ?oc=5"
           }
         ],
         "sourcesCited": true
       },
       "aiAnalysis": {
         "catalysts": [
-          "Surperformance remarquable sur trois mois (+42,3 %)"
+          "Très forte accélération sur 3 mois (+42,3%)",
+          "Rendement du dividende attractif (4,09%)"
         ],
         "risks": [
-          "Test d'une résistance technique vers 100,80 €"
+          "Test de résistances techniques importantes"
         ]
       },
       "aiExplained": true
@@ -10193,12 +10187,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "La recommandation des analystes reste globalement neutre à moyen terme.",
+      "simpleReason": "Société Générale est une valeur suivie disposant d'un biais positif de la part des bureaux d'études.",
       "shortTermReason": "",
-      "newsSentiment": 0,
+      "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Société Générale a réalisé 43 % de son programme de rachat d'actions de 1,25 milliard d'euros et étudierait la fermeture de 148 agences.",
+        "note": "Le groupe bancaire avance rapidement dans la réalisation de son programme de rachat d'actions de 1,25 milliard d'euros.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -10213,22 +10207,17 @@
             "source": "ABC Bourse",
             "date": "2026-12-29",
             "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVkdkc1Ntam81dS1PaFJEWFo0bEd1b0RSd19rTVU1dEdFdjVoay1SX3o0OEtRMExjRE5pR25iczJvRW42blVtcVVpV19Xdjlsd21HU3ZfS1hYbXBOWDI1TlBERXNSVGptdk1oSHk1YXdxaGViSUJCemVQQWE1RmpSTUxfajl6QmxUaFJFeUpBa25uMl9BQ0F2ZExnR3R6VDlCdDEtY2ZrYWdqV3d0UERvQjhRSWF6ekFoaGxWYw?oc=5"
-          },
-          {
-            "title": "Société Générale envisagerait 148 fermetures d'agences",
-            "source": "Bourse Direct",
-            "date": "2026-12-28",
-            "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNTmgzWVFPcnVQRTgtaDNScjNoY2pEQlNaaXFmUU9GQTMyYi1nX1dvYmJQTUtYdmM4c2lMeWlxRUNuX3RoWTVVYml2d3p3TzNCVnhqa21ZNm84TjV5RXBzWXV2ZFh2UkZweDEtb0x6dFBGVlZ2SFhNeThqWU1LOXYxM014cDV6MGVLWHd0WWRuUzJKUFhZLTFpMXQ3N3prWFA4MUdIcE41Qk5HMXB2N01rU19YQTBYakRyaWpRcjdNdnhia0xfN0JiVjZWUHVBX0NsQWdGQkcydTRidmQ2V2VvRll3aU9Xem5udFVXM3VxY1I1Q3pHUHd3bGoycEdheklUN3BQbGtR?oc=5"
           }
         ],
         "sourcesCited": true
       },
       "aiAnalysis": {
         "catalysts": [
-          "Exécution rapide du rachat d'actions"
+          "Rachats d'actions massifs en soutien du cours",
+          "Objectif de cours moyen préservé"
         ],
         "risks": [
-          "Restructuration et fermetures d'agences du réseau français"
+          "Rendement de dividende plus bas que certains pairs (2,47%)"
         ]
       },
       "aiExplained": true
@@ -10493,12 +10482,12 @@
       "streakDays": 11,
       "ctSince": "2026-12-15",
       "ctStreakDays": 17,
-      "simpleReason": "Stellantis est mal classé par les analystes avec de nombreuses recommandations à la vente.",
-      "shortTermReason": "Le titre s'enfonce dans une tendance baissière sévère après une année 2026 conclue en chute d'environ 70 %.",
+      "simpleReason": "Stellantis est une valeur à surveiller en raison de nombreuses révisions prudentes de la part des analystes.",
+      "shortTermReason": "Le cours de bourse connaît une nette dégradation à court terme.",
       "newsSentiment": -1,
       "news": {
         "analyzed": true,
-        "note": "Stellantis a vendu sa part dans StarPlus Energy à Samsung SDI et renonce à certains investissements dans les véhicules électriques.",
+        "note": "Le groupe a cédé ses parts dans la coentreprise StarPlus Energy et subit la pression du marché automobile.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -10507,12 +10496,6 @@
             "source": "Idéal Investisseur",
             "date": "2026-12-31",
             "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVWhRdkQwODVLRzh3TVhmbF9mTWF0RS00d0FSTWNMWmtqZTl2dUpuMFd5S1cwR255M01zaGZkYWhTQTFLN1E3VmZYWVZqTjUtZTlQaGxmX1hGbTRnODlTR1ZWLVF1S1hGOXJQajRMVlBrOWZHNWNSRzZJR2N5eDBOdDVfeTRqaklQVDdYcE5Ba1BPQS03SHhpbW4tWjhaMDFTR1NPa0dPVUhKMEh5NS03b3JfWV9uS2lXSXBYa0pJVQ?oc=5"
-          },
-          {
-            "title": "Jeep maker Stellantis is walking away from a big EV bet",
-            "source": "TheStreet",
-            "date": "2026-12-31",
-            "link": "https://www.thestreet.com/automotive/jeep-maker-stellantis-is-walking-away-from-a-big-ev-bet"
           },
           {
             "title": "Action Stellantis : la part dans StarPlus Energy cédée à Samsung SDI",
@@ -10525,10 +10508,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Vente de la participation dans StarPlus Energy"
+          "Reconfiguration du portefeuille dans les batteries"
         ],
         "risks": [
-          "Recul dans l'électrique et craintes sur les taxes douanières"
+          "Forte correction du cours sur le mois écoulé (-19,1%)",
+          "Incertitudes sectorielles et réglementaires"
         ]
       },
       "aiExplained": true
@@ -11044,12 +11028,12 @@
       "streakDays": 2,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Thales figure parmi les valeurs à surveiller, son objectif moyen de cours étant légèrement sous le niveau actuel.",
+      "simpleReason": "Thales est une valeur à surveiller du fait d'un cours qui a dépassé l'objectif moyen visé par les analystes.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Thales a terminé 2026 sur un sommet record à 288,70 €, profitant de l'engouement sur la défense et de lancements de satellites.",
+        "note": "Le groupe a réussi la mise en orbite de six satellites d'observation et l'action s'est hissée à un niveau record.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -11070,10 +11054,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Mise en orbite réussie de six satellites par Thales Alenia Space"
+          "Succès de nouveaux projets spatiaux",
+          "Très forte hausse du titre (+30,2% sur 3 mois)"
         ],
         "risks": [
-          "Niveau de valorisation au-dessus de la cible des analystes"
+          "Niveau de cours supérieur aux estimations des analystes"
         ]
       },
       "aiExplained": true
@@ -12377,12 +12362,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 17,
-      "simpleReason": "AB InBev est très bien noté par le consensus des analystes qui vise un objectif de 86,89 €.",
-      "shortTermReason": "La valeur fait face à une tendance baissière marquée à court terme.",
+      "simpleReason": "AB InBev se classe parmi les valeurs les mieux notées par les analystes du secteur des boissons.",
+      "shortTermReason": "La valeur subit un léger mouvement baissier à court terme.",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "AB InBev a signé un partenariat mondial pluriannuel axé sur les festivals de musique.",
+        "note": "Le brasseur a signé un partenariat mondial pluriannuel avec de grands festivals.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -12397,10 +12382,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Nouveau partenariat international sur l'évènementiel"
+          "Nouveau partenariat commercial d'envergure",
+          "Support massif des analystes à moyen terme"
         ],
         "risks": [
-          "Pression baissière sur le cours (-4,7 % sur 20 séances)"
+          "Tendance baissière sur les dernières semaines (-2,5% sur 1 mois)"
         ]
       },
       "aiExplained": true
@@ -13436,7 +13422,7 @@
       "streakDays": 11,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Le titre est mal orienté dans les recommandations d'analystes, qui fixent un objectif inférieur au cours.",
+      "simpleReason": "Allianz est à surveiller, car l'action se négocie au-dessus des objectifs de cours moyens fixés par le marché.",
       "shortTermReason": "",
       "newsSentiment": 0,
       "news": {
@@ -13468,10 +13454,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Solide parcours sur trois mois (+16,8 %)"
+          "Progression de +16,8% sur le dernier trimestre",
+          "Rendement du dividende de 3,52%"
         ],
         "risks": [
-          "Valorisation boursière supérieure au prix cible du consensus"
+          "Objectif moyen des analystes inférieur au cours du titre"
         ]
       },
       "aiExplained": true
@@ -13724,8 +13711,8 @@
       "streakDays": 0,
       "ctSince": "2026-12-21",
       "ctStreakDays": 11,
-      "simpleReason": "Le consensus des bureaux d'études affiche une opinion neutre sur la valeur de biotechnologie.",
-      "shortTermReason": "L'action s'inscrit dans une tendance haussière solide avec un bond de 19,6 % en un mois.",
+      "simpleReason": "argenx est une valeur suivie attentivement pour le développement de son portefeuille biotechnologique.",
+      "shortTermReason": "L'action bénéficie d'une hausse marquée (+19,6% sur 1 mois) supérieure à l'indice de référence.",
       "newsSentiment": 0,
       "news": {
         "analyzed": true,
@@ -13750,10 +13737,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Très bonne dynamique trimestrielle (+34,6 %)"
+          "Forte accélération du cours (+34,6% sur 3 mois)",
+          "Consensus analystes très optimiste"
         ],
         "risks": [
-          "Niveau de RSI proche d'une zone de surachat (69,4)"
+          "Absence de versement de dividende"
         ]
       },
       "aiExplained": true
@@ -14791,12 +14779,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-30",
       "ctStreakDays": 2,
-      "simpleReason": "Bayer reçoit une appréciation globale neutre du consensus.",
-      "shortTermReason": "L'action surperforme les marchés européens à court terme dans une tendance haussière.",
+      "simpleReason": "Bayer est une valeur suivie qui continue de susciter l'intérêt des analystes malgré un contexte complexe.",
+      "shortTermReason": "La tendance est haussière à court terme et dépasse la performance de l'Euro Stoxx 50.",
       "newsSentiment": -1,
       "news": {
         "analyzed": true,
-        "note": "Le règlement amiable de 7,25 milliards de dollars sur le Roundup essuie de nouvelles contestations judiciaires.",
+        "note": "L'accord proposé de 7,25 milliards de dollars sur le Roundup fait l'objet de nouvelles contestations en justice.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -14811,10 +14799,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rebond boursier de 16,2 % en trois mois"
+          "Rebond boursier significatif sur 3 mois (+16,2%)",
+          "Avis majoritairement favorables des analystes"
         ],
         "risks": [
-          "Incertitudes juridiques persistantes autour du Roundup"
+          "Procédures judiciaires toujours en cours aux États-Unis"
         ]
       },
       "aiExplained": true
@@ -16107,7 +16096,7 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "La valeur conserve une recommandation globale neutre de la part des courtiers.",
+      "simpleReason": "Deutsche Telekom est une valeur suivie, appuyée par un consensus d'analystes très favorable.",
       "shortTermReason": "",
       "newsSentiment": 0,
       "news": {
@@ -16133,10 +16122,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Progression du cours de 12,5 % sur 3 mois"
+          "Très bonne dynamique sur 3 mois (+12,5%)",
+          "Support solide de la plupart des analystes"
         ],
         "risks": [
-          "Niveau de RSI élevé (74,9)"
+          "Rendement de dividende plus modéré que d'autres télécoms"
         ]
       },
       "aiExplained": true
@@ -17436,12 +17426,12 @@
       "streakDays": 17,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "L'action est classée à surveiller par les analystes qui fixent une cible moyenne sous le cours actuel.",
+      "simpleReason": "Iberdrola est à surveiller car son cours dépasse la moyenne des cibles d'analystes.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Iberdrola modernise son parc éolien aux États-Unis et bénéficie d'un prêt de 310 millions d'euros de la BEI pour l'électrification.",
+        "note": "Iberdrola modernise ses installations aux États-Unis et a obtenu un prêt de 310 millions d'euros de la BEI pour l'électrification.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -17468,10 +17458,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Financement accordé par la Banque européenne d'investissement"
+          "Obtention de nouveaux financements verts majeurs",
+          "Modernisation de parcs éoliens"
         ],
         "risks": [
-          "Objectif de cours négatif par rapport au prix de cotation (-7,2 %)"
+          "Valorisation au-dessus des cibles des analystes"
         ]
       },
       "aiExplained": true
@@ -18243,8 +18234,8 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 17,
-      "simpleReason": "L'action fait l'objet d'un suivi neutre de la part des analystes avec un objectif moyen de 34,66 €.",
-      "shortTermReason": "Le titre est engagé dans une tendance baissière à court terme avec une sous-performance par rapport au marché.",
+      "simpleReason": "ING Group est une valeur suivie par le marché, bénéficiant d'une opinion globale positive des analystes. Son objectif de cours moyen reste bien orienté.",
+      "shortTermReason": "La tendance de court terme est baissière avec un léger recul sur un mois.",
       "newsSentiment": 0,
       "news": {
         "analyzed": true,
@@ -18274,9 +18265,12 @@
         "sourcesCited": false
       },
       "aiAnalysis": {
-        "catalysts": [],
+        "catalysts": [
+          "Objectif de cours théorique en hausse",
+          "Rendement du dividende de 4,72%"
+        ],
         "risks": [
-          "Dynaumique technique baissière à court terme"
+          "Tendance baissière à court terme (-1,6% sur 20 jours)"
         ]
       },
       "aiExplained": true
@@ -18538,12 +18532,12 @@
       "streakDays": 3,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Le titre figure parmi les valeurs bancaires les mieux notées par les analystes, affichant un potentiel d'appréciation de 27,7 %.",
+      "simpleReason": "Intesa Sanpaolo figure parmi les valeurs les mieux notées par les analystes. Son profil solide est soutenu par un niveau de dividende élevé.",
       "shortTermReason": "",
-      "newsSentiment": 1,
+      "newsSentiment": 0,
       "news": {
         "analyzed": true,
-        "note": "Intesa Sanpaolo a publié son calendrier financier pour 2027 et a obtenu l'approbation de la Consob pour le supplément au prospectus de son offre sur Banca MPS.",
+        "note": "La banque a communiqué son calendrier financier 2027 et reçu l'approbation de la Consob pour le supplément de prospectus d'offre sur Banca MPS.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -18564,10 +18558,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Approbation de la Consob sur le dossier Banca MPS"
+          "Rendement du dividende attractif (7,0%)",
+          "Avis très largement positifs des analystes"
         ],
         "risks": [
-          "Sensibilité aux écarts de taux souverains italiens"
+          "Repli du cours sur les trois derniers mois (-8,4%)"
         ]
       },
       "aiExplained": true
@@ -19083,12 +19078,12 @@
       "streakDays": 17,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Munich Re fait partie des actions à surveiller, son objectif moyen de cours étant sous la cotation actuelle.",
+      "simpleReason": "Munich Re est à surveiller, de nombreux analystes estimant le titre proche ou au-dessus de sa juste valeur.",
       "shortTermReason": "",
       "newsSentiment": -1,
       "news": {
         "analyzed": true,
-        "note": "Le groupe de réassurance a indiqué prévoir une baisse de son bénéfice au cours de l'exercice 2027.",
+        "note": "Le groupe de réassurance a indiqué anticiper un recul de son bénéfice net pour l'année 2027.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -19103,10 +19098,12 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Tendance haussière globale de moyen terme"
+          "Rendement du dividende de 4,0%",
+          "Très belle ascension boursière sur 3 mois (+19,4%)"
         ],
         "risks": [
-          "Prévision de baisse des profits pour 2027"
+          "Perspectives de résultats orientées à la baisse pour 2027",
+          "Cours supérieur à l'objectif moyen du consensus"
         ]
       },
       "aiExplained": true
@@ -20405,8 +20402,8 @@
       "streakDays": 0,
       "ctSince": "2026-12-22",
       "ctStreakDays": 10,
-      "simpleReason": "Les analystes maintiennent un avis neutre sur le groupe de logiciels.",
-      "shortTermReason": "La valeur essuie des dégagements à court terme au sein d'une tendance baissière.",
+      "simpleReason": "SAP est une valeur suivie par un vaste consensus d'analystes très majoritairement à l'achat.",
+      "shortTermReason": "Le titre enregistre une petite baisse sur le court terme.",
       "newsSentiment": 0,
       "news": {
         "analyzed": true,
@@ -20437,10 +20434,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel de hausse de 24,8 % selon le cours cible moyen"
+          "Excellente recommandation globale des analystes",
+          "Potentiel théorique d'appréciation significatif"
         ],
         "risks": [
-          "Sous-performance relative récent sur 20 séances"
+          "Consolidation de court terme"
         ]
       },
       "aiExplained": true
@@ -21476,12 +21474,12 @@
       "streakDays": 11,
       "ctSince": "2026-12-21",
       "ctStreakDays": 11,
-      "simpleReason": "L'action figure parmi les moins bien notées par le consensus, son objectif moyen étant inférieur au cours actuel.",
-      "shortTermReason": "La valeur s'inscrit dans une tendance haussière court terme très dynamique et surperforme l'indice Euro Stoxx 50.",
+      "simpleReason": "Air France-KLM est une valeur à surveiller en raison d'un avis d'analystes plus partagé et d'un objectif moyen prudent.",
+      "shortTermReason": "L'action affiche une tendance haussière soutenue et fait mieux que l'Euro Stoxx 50 à court terme.",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Le groupe a modifié sa dénomination en 'Aravel' et achève 2026 sur un gain annuel de 39 %.",
+        "note": "Le groupe a clôturé l'année sur une forte hausse trimestrielle et a adopté la marque Aravel.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -21502,10 +21500,12 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Forte hausse du cours sur un an (+39 %)"
+          "Envolée du cours sur trois mois (+40,5%)",
+          "Nouvelle structuration de groupe avec Aravel"
         ],
         "risks": [
-          "Objectif moyen d'analystes sous le cours de bourse"
+          "Objectif de cours moyen légèrement sous le prix actuel",
+          "Absence de versment de dividende"
         ]
       },
       "aiExplained": true
@@ -26982,30 +26982,42 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Imerys reçoit un suivi neutre avec un objectif moyen des analystes proche du cours actuel.",
+      "simpleReason": "Imerys est une action suivie par les spécialistes du secteur des minéraux industriels.",
       "shortTermReason": "",
-      "newsSentiment": -1,
+      "newsSentiment": 0,
       "news": {
         "analyzed": true,
-        "note": "Les médias font état de la poursuite d'une procédure judiciaire impliquant le groupe malgré le décès d'un lanceur d'alerte.",
+        "note": "Aucune actualité marquante sur les 10 derniers jours.",
         "alert": false,
         "alertReason": "",
         "sources": [
           {
-            "title": "Le combat judiciaire contre Imerys survit à son lanceur d'alerte",
-            "source": "www.lemondemoderne.media",
-            "date": "2026-12-27",
-            "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUnVHMzVEckY4VmZDQ3VjTHRITURydE5LNGl5NUFqZkE3a1Q1V0tSazlmdmxCSWlHNl9WZ1dVZmRhazMtOXJYVHhSd3RTTjNvdzVkam1xU2FqZVdQMXhHdms3VDNIQUNPUFFpRGhzWFk2TkRGQVFIaHR2bzdJazkxSl8xcWJpejgxVHVXTDkxQlJJRVRjYkZ0UUplbEdXcGc?oc=5"
+            "title": "graphiques Imerys PUT 8 09/27 (100) (IY1U278) - Option | FREX04250053 - Cotation EURONEXT PARIS MONEP",
+            "source": "Bourse Direct",
+            "date": "2026-12-31",
+            "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNSDhqc2tSSndUc2Z2bnVGSlFtdVJPaEE5QWpmRlFJV1VPR2lSVGRqM3htOVdaek9WTWFQV0N4V3k3SlE1a3U4SUgyWFdQQlR2bDc4aWpJRDJmbWh2MlpJelI3cmtUOTRMd2tseGF5WVZwM1NoZ0lwTWZvcURyamVham13d1o5WnYzQWdRTVNScjF6X25TYUExUmF0ckwwdjVHUWI2UmpmSWRGZVBrY2RwMFNkY0ZxSC01ZTN2akY1MXExMW1CRExn?oc=5"
+          },
+          {
+            "title": "actualites Imerys CALL 21.5 02/27 (100) (IY1B2721.5) - Option | FREX04377534 - Cotation EURONEXT PARIS MONEP",
+            "source": "Bourse Direct",
+            "date": "2026-12-31",
+            "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPMkhZbTJWeTJyS3hSWmdBM1NXTFhhTjktRW1IRkRvYWpqV0k1bjBIWkRvVF8tVWY3R0ZYMzg2d3V5dHZ4LXdSVlYxTDRIeHNoQ3kwNFoyaE10OU93TlY5SDFlOV9sdktVejJ3bzgtYU1EZTJBalRwa3F3RkQ1TDloY1J2Ukt3MmgydXlxWWtZVzVFamVoY2s4eTRvSWdQMjdDZjRDVkt4eTNFOV8yemlFemNVUjBMX3hzZ1NtS2oyaFpza2Z2X295cDlkZw?oc=5"
+          },
+          {
+            "title": "IMERYS Cours Action NK, Cotation Bourse Euronext Paris",
+            "source": "Boursorama",
+            "date": "2026-12-29",
+            "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0yUmdiYTJzLTRvOFFmc0dDVzFWTi12Q1hyQ2RoM2RZUzRtTGJjMFlFRlhFZ0tRWmVFRFFOS2FLZ3FxQTRuTTdjaWlGNWxnMUho?oc=5"
           }
         ],
-        "sourcesCited": true
+        "sourcesCited": false
       },
       "aiAnalysis": {
         "catalysts": [
-          "Progression de 14,6 % sur trois mois"
+          "Hausse régulière sur le trimestre (+14,6%)"
         ],
         "risks": [
-          "Procédures judiciaires en cours"
+          "Marge d'appréciation théorique étroite"
         ]
       },
       "aiExplained": true
@@ -27259,8 +27271,8 @@
       "streakDays": 0,
       "ctSince": "2026-12-29",
       "ctStreakDays": 3,
-      "simpleReason": "Le consensus des analystes maintient un avis neutre sur le groupe de parfumerie.",
-      "shortTermReason": "Le titre connaît une impulsion baissière à court terme (-5,9 % sur un mois).",
+      "simpleReason": "Interparfums est une société suivie, bénéficiant d'une rentabilité reconnue dans son secteur.",
+      "shortTermReason": "L'action s'inscrit dans une tendance baissière sur les dernières semaines.",
       "newsSentiment": 0,
       "news": {
         "analyzed": true,
@@ -27275,26 +27287,27 @@
             "link": "https://www.ccn.com/news/crypto/russia-sberbank-bitcoin-ethereum-trading/"
           },
           {
+            "title": "INTERPARFUMS Cours Action ITP, Cotation Bourse Euronext Paris",
+            "source": "Boursorama",
+            "date": "2026-12-30",
+            "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5oNkdSeWtXSTQtQzBFWFdlUzB5VTVlZWVQczlNUGhIWXVyQTN5V2g5d1FkRC1QMEZfRGpaS0xsZXNDbzdmblFGRjVCczlEbjd3dmc?oc=5"
+          },
+          {
             "title": "The Bet Piaggio & C (BIT:PIA) Holders Made",
             "source": "Simply Wall St.",
             "date": "2026-12-30",
             "link": "https://finance.yahoo.com/markets/stocks/articles/bet-piaggio-c-bit-pia-061119307.html"
-          },
-          {
-            "title": "Sat Out Atresmedia (BME:A3M)'s Rally? Here Is What Holders Saw",
-            "source": "Simply Wall St.",
-            "date": "2026-12-29",
-            "link": "https://finance.yahoo.com/markets/stocks/articles/sat-atresmedia-bme-a3m-rally-130716021.html"
           }
         ],
         "sourcesCited": false
       },
       "aiAnalysis": {
         "catalysts": [
-          "Stabilisation potentielle près des cibles fondamentales"
+          "Progression de +15,0% sur trois mois",
+          "Rendement du dividende de 2,93%"
         ],
         "risks": [
-          "Orientation baissière à court terme"
+          "Consolidation de court terme (-5,9% sur 1 mois)"
         ]
       },
       "aiExplained": true
@@ -28066,12 +28079,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Le dossier suscite un avis neutre parmi la communauté des analystes.",
+      "simpleReason": "JCDecaux demeure une entreprise suivie, dont l'activité publicitaire bénéficie d'une majorité d'avis favorables.",
       "shortTermReason": "",
-      "newsSentiment": 1,
+      "newsSentiment": 0,
       "news": {
         "analyzed": true,
-        "note": "JPMorgan a retenu JCDecaux dans sa sélection des meilleures valeurs Internet européennes pour 2027.",
+        "note": "Aucune actualité marquante sur les 10 derniers jours.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -28082,14 +28095,15 @@
             "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-unveils-top-european-internet-201935588.html"
           }
         ],
-        "sourcesCited": true
+        "sourcesCited": false
       },
       "aiAnalysis": {
         "catalysts": [
-          "Présence dans la sélection 2027 de JPMorgan"
+          "Progression de +11,4% sur trois mois",
+          "Majorité d'avis à l'achat chez les analystes"
         ],
         "risks": [
-          "Évolution modérée du cours (+1,9 % sur un mois)"
+          "Rendement du dividende modeste (2,38%)"
         ]
       },
       "aiExplained": true
@@ -28868,12 +28882,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 17,
-      "simpleReason": "Les analystes maintiennent un avis moyen neutre sur le fabricant de câbles.",
-      "shortTermReason": "L'action subit une nette baisse à court terme avec une sous-performance face au marché.",
+      "simpleReason": "Nexans est une valeur suivie par le marché pour sa transformation stratégique vers l'électrification.",
+      "shortTermReason": "Le titre connaît un mouvement de baisse marquée à court terme.",
       "newsSentiment": -1,
       "news": {
         "analyzed": true,
-        "note": "Sa filiale italienne a reçu une amende de 36 millions d'euros pour des faits passés, sans impact sur les comptes selon Nexans.",
+        "note": "Sa filiale italienne a reçu une amende de 36 millions d'euros pour entente, que Nexans précise être sans impact sur ses comptes.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -28894,16 +28908,22 @@
             "source": "ABC Bourse",
             "date": "2026-12-29",
             "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMTloN1B2TUVGTmVXT0cxT1Z2TXNIMHlTS0xyc1dOR2hlQWRadVhpWVdJbDc1VTBnbndOeTh0dERZQjVaanNOdEsxZjI5NC1IeklraVJBRWw4dVA4aHIwY00yME92dUFuQ2xvZ0JQdlU1N1VIRGQxNXllcmpzT2NQX2ZYSVI5aXJrbzFPMl96RkhwUTFzWlhDcFU1b2pkNG5QblBVRjZpSl85MTQzYzZGdjY2OHlwLXZDa2FEclNR?oc=5"
+          },
+          {
+            "title": "Une filiale italienne de Nexans écope d'une amende de 36,05 millions d'euros pour entente",
+            "source": "ABC Bourse",
+            "date": "2026-12-29",
+            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNEJjYlE4bWpHdjA4Wl9GaFJDWW11OEdPdUhSUlpSNXFXbkRTOE04NVdDa2c3R2loQy1BRG00NVFfay0wRkdKMkp5VlNMQTNwT2NHeWNWeUlBRjRtVmphdUZDb25Bb2M1SnJOSTZIT01BQUxJTHpvSFVnNFR5RV81UFFUM1kzQVQtRXVrZDFXQXEyY0VaTkhIN0VjWGh4M191bnRJa2h4VmF6dHlmOGZ6OGUxRmtPbjJSTmgwZnVn?oc=5"
           }
         ],
         "sourcesCited": true
       },
       "aiAnalysis": {
         "catalysts": [
-          "Précision sur l'absence d'impact financier récurrent"
+          "Confirmation du maintien des prévisions financières"
         ],
         "risks": [
-          "Amende réglementaire en Italie et chute de 15,5 % en 1 mois"
+          "Correction appuyée sur les trois derniers mois (-24,3%)"
         ]
       },
       "aiExplained": true
@@ -29161,12 +29181,12 @@
       "streakDays": 9,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "OVHcloud est classé parmi les valeurs à surveiller par les analystes, qui visent un objectif de cours de 17,17 €.",
+      "simpleReason": "OVHcloud est à surveiller, car son cours s'est hissé au-dessus de l'objectif moyen visé par le consensus.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "OVHcloud s'est associé à Flotek pour les PME au Royaume-Uni et a vu sa note climatique s'améliorer de C à B.",
+        "note": "La note climatique du groupe est passée de C à B en un an et un partenariat a été noué au Royaume-Uni avec Flotek.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -29187,10 +29207,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Progression de la notation climatique CDP à B"
+          "Progression sur les critères extra-financiers (CDP)",
+          "Accélération récente de la dynamique de cours (+27,3% sur 1 mois)"
         ],
         "risks": [
-          "Cotation actuelle supérieure à la cible moyenne des analystes"
+          "Niveau de valorisation supérieur à l'objectif des analystes"
         ]
       },
       "aiExplained": true
@@ -30228,36 +30249,43 @@
       "streakDays": 17,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Le titre fait partie des actions à surveiller, l'objectif moyen étant établi sous le cours du marché.",
+      "simpleReason": "Rémy Cointreau est à surveiller, la majorité des analystes restant prudents ou vendeurs sur le titre.",
       "shortTermReason": "",
       "newsSentiment": 0,
       "news": {
         "analyzed": true,
-        "note": "L'action a figuré parmi les fortes progressions de la fin d'année 2026 tout en restant dans une configuration indécise.",
+        "note": "Aucune actualité marquante sur les 10 derniers jours.",
         "alert": false,
         "alertReason": "",
         "sources": [
+          {
+            "title": "Remy Cointreau - Stock Option",
+            "source": "Bourse Direct",
+            "date": "2027-01-01",
+            "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQk05a1RkejROUWo0N1o0Q2xucXhzN2lQYWhkZ09CWkFiRDNkdTZNYUhqYklSazh6M0xCTWNMTlY2Vlg0emFKMDVvRzhPWUQ5LWF4X3hySzFtbUlHamlTb3c2ZHFEY2p2OFV4ZE9ucXdFSkhnYXl4cDNIOUljd1RCY1Rkck0zLV81UThfSkd3bVNFQlpkVFd4WjFlTmk3TVhIZW02N3R2RGNYZGYwemFDNWlBSjZKQzBMaUVpeFN0d3FFM0lOaHcw?oc=5"
+          },
+          {
+            "title": "REMY COINTREAU Cours Action RCO, Cotation Bourse Euronext Paris",
+            "source": "Boursorama",
+            "date": "2026-12-29",
+            "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81Y1prVTUwLVhLQnladXd6SGVvY1RxZkZuWTFDVjM2TTQwUkpQSFpOVVlSUWZRaHZTQlliSFBmbVJscGhhNlo3WnBqSlBITFpBT3c?oc=5"
+          },
           {
             "title": "REMY COINTREAU : La situation technique est plutôt incertaine",
             "source": "Boursorama",
             "date": "2026-12-28",
             "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQOG5rMWdtZVNTaXpXbGtYOTZFbjJJeDc0Mzg5WWpGNDk5Vy03cUVRRWpaWWF5VHBIbzZ6b3RvWWdNTk1uWC1VbzhvM1FBM3RCWW16czVoeDlRdVlodTZRNkcyUmxDQy1ZYlM4M3JCc0tNb3V5OWR1dzdFTjhGdGNwQ1kzTnNRM0d2cEVLRjdfTUVkcDVoa29qVC15aXRLVzl4TDAtWlJpaGRvUVAzcmw2TThFY0ZNUk4yVk9qY0dfNHlqV2NRWHY4ZXpab0szNUI2ZHM00gHYAUFVX3lxTE9pazl6YTZvcERfWjAtZUtOc1YyTFJTQUJVS1VJTXZJVDA3NGFWT3lJTGlxTmNfZDB6bFluTFVRNkIyX2pNTHdmLUswOEtCM0hsM2hEcTBOeU5xQ1Y4NXJTTWhPZ0VwN0ZqWjNIeW14cGRZdnJWYVlERk8tMkRDMGpUS3dZOW0wYXF3M2l0cjh0alRtbV82UldZMVFhTHpjU3huUU9qbXdBSFZmMk5GWi1CVlhLbmtOWWtpR0pSNVVRazBhd3IxRXR2OGp4UGl1dUtwUTVDS0NGLQ?oc=5"
-          },
-          {
-            "title": "Rémy Cointreau, parmi les meilleurs élèves de la cote cette année",
-            "source": "Bourse Direct",
-            "date": "2026-12-23",
-            "link": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPRTk4ODNyWjhpTUpGSHdNQ21yVzdCeER3U2pzWkxOZGFNYlVsWHl6Q05JV3BRTE43cmZmQzl2VGU3VWJhaF9ZMXoxdUVQMExFaVZnZ1B6Mmx4TTY3SERzZ0ZUOTQzY1dNdEZDRlJxblVGdkFaRGxNd1l1a0owdDJhZzY1TUZaTG5UUGR5aUN1SkxYSTdzNGJ3WkdmQ1ZXVWtTY3RFQzJfcTUyckNWeWdCODFEbWRNZHpzX0VmRXVvWFhVNUVLTnMwVDdMWFBoTjZrZ0lVZV9fSnZLYlhVZWFyYm44OTduMG9QelBJRmFhaVUyRG5HS2R1ZU9hZ0ZDTE9vUVdiWkVxdE4wSkg2THpEcFJ6dHUzM3RWUjhFUm1NM1YzQmtOaXQ5WWZ3Vzk4Tkx0WndnNEtMcEVKSTl3c1FDY0pfZEQ?oc=5"
           }
         ],
-        "sourcesCited": true
+        "sourcesCited": false
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rebond trimestriel conséquent de 33,5 %"
+          "Rebond boursier significatif sur trois mois (+33,5%)"
         ],
         "risks": [
-          "Absence de potentiel fondamental selon le consensus"
+          "Nombreux avis négatifs au sein du consensus",
+          "Objectif moyen des analystes inférieur au cours actuel"
         ]
       },
       "aiExplained": true
@@ -30766,12 +30794,12 @@
       "streakDays": 9,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Le réassureur est classé à surveiller par les analystes, l'objectif de cours moyen restant légèrement sous le niveau actuel.",
+      "simpleReason": "SCOR est à surveiller, son cours s'étant redressé jusqu'à rejoindre l'objectif moyen visé par les analystes.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "L'action SCOR s'est installée au-dessus de 39,40 €, signant ses plus hauts niveaux depuis 2019.",
+        "note": "L'action a franchi de récents sommets pluriannuels en fin d'année.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -30792,10 +30820,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rupture de résistances historiques"
+          "Rendement du dividende de 4,84%",
+          "Forte hausse sur trois mois (+23,8%)"
         ],
         "risks": [
-          "Absence de potentiel théorique selon le consensus"
+          "Valorisation actuelle au niveau des objectifs de cours"
         ]
       },
       "aiExplained": true
@@ -31048,7 +31077,7 @@
       "streakDays": 14,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "SEB est classé parmi les titres les mieux notés par les analystes avec un potentiel théorique de 32,1 %.",
+      "simpleReason": "SEB est l'une des valeurs les mieux notées par les analystes, qui apprécient son positionnement grand public.",
       "shortTermReason": "",
       "newsSentiment": 0,
       "news": {
@@ -31066,7 +31095,7 @@
           {
             "title": "SEB Cours Action SK, Cotation Bourse Euronext Paris",
             "source": "Boursorama",
-            "date": "2026-12-29",
+            "date": "2026-12-30",
             "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBCeUwzX0lSYXdhcHhCMXVxNDNqaDBnQ3FhMWliV29PVUt1VUItc29HMEtlYTZRLXphUkpja2pvYUlsMzNaS0FFQ3ZmOVJTRE5n?oc=5"
           },
           {
@@ -31080,10 +31109,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel de hausse significatif vers 72,05 €"
+          "Large consensus favorable à l'achat",
+          "Rendement du dividende supérieur à 5%"
         ],
         "risks": [
-          "Tendance technique de court terme encore hésitante"
+          "Evolution indécise du cours à court terme"
         ]
       },
       "aiExplained": true
@@ -32643,8 +32673,8 @@
       "streakDays": 0,
       "ctSince": "2026-12-22",
       "ctStreakDays": 10,
-      "simpleReason": "Les analystes maintiennent un avis neutre sur le groupe d'ingénierie.",
-      "shortTermReason": "Le titre affiche une trajectoire haussière constante et une solide surperformance à court terme.",
+      "simpleReason": "Technip Energies est suivie de près par le marché, qui salue sa position dans la transition énergétique.",
+      "shortTermReason": "Le titre se trouve dans une dynamique haussière à court terme supérieure au marché.",
       "newsSentiment": 0,
       "news": {
         "analyzed": true,
@@ -32669,10 +32699,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Belle progression de 31,5 % sur trois mois"
+          "Hausse marquée sur trois mois (+31,5%)",
+          "Avis largement positifs chez les analystes"
         ],
         "risks": [
-          "Dépendance aux investissements dans l'énergie"
+          "Consensus assez proche du cours actuel"
         ]
       },
       "aiExplained": true
@@ -34755,12 +34786,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-31",
       "ctStreakDays": 1,
-      "simpleReason": "L'opinion des analystes reste neutre à moyen terme sur la société de géosciences.",
-      "shortTermReason": "Le titre bénéficie d'une impulsion haussière à court terme marquée par un gain de 15,1 % sur 1 mois.",
+      "simpleReason": "Viridien est suivie par le marché pour le redressement progressif de son activité et sa restructuration.",
+      "shortTermReason": "L'action surperforme nettement l'Euro Stoxx 50 sur la période recente.",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Le processus de désendettement de l'entreprise rassure les investisseurs et permet au cours d'approcher une résistance.",
+        "note": "Le désendettement de la société rassure les investisseurs, portant le cours vers des niveaux clés.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -34769,16 +34800,23 @@
             "source": "ABC Bourse",
             "date": "2026-12-30",
             "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNM0dFaVc0c1N6UHRGYkE3UElJbkRmX0hqY2tOU0daUm9FNnlFdFRudENLX2p3S1V6QnBfUU4wYTRyaWtldThETDR3a3dpakt2RXoyay0yejhLZkdlQXBhN2dOZjBja2xGSHBPbGVfS1NjczBsWmdEWGRuNWZuU3BTZlFBa1pSRFY5QW4wUGRYclFTTFhfVTVfZVdxVmtCZ0RHRmhZVGdVeE9MSDh5TVdhZWZzd29QNkxh?oc=5"
+          },
+          {
+            "title": "L'action Viridien repasse au-dessus de 110 € et signe un sommet de 30 séances",
+            "source": "Idéal Investisseur",
+            "date": "2026-12-22",
+            "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPb3pMSF9TcjI3LVoxaGF0UUtxeUxFZTNCc2Z5YjE3QkdQNTAyRTdGZTkteUJhaEliRWEwbFhDQlZidFZXbFBTbTUzbVRfVjFQR2lEUGtoN3hEVzhuTVlfSC1iazVPaUpEcF9Sbjh2dVBjYkFNYVROQ0FHX3k4dnNXdlEwSldLVEZFNUx6NXdjQnA5U1NZYWZMR2d6bDIxM2F6eHlOXzZIS3RienNxTGxVR3dFMWVKTS0yNWgyTWJSbURyUkxaSUtrdA?oc=5"
           }
         ],
         "sourcesCited": true
       },
       "aiAnalysis": {
         "catalysts": [
-          "Avancement du désendettement financier"
+          "Progrès confirmés sur le désendettement",
+          "Hausse de +15,1% sur un mois"
         ],
         "risks": [
-          "Proximité d'un niveau de résistance technique"
+          "Volatilité du secteur des services géophysiques"
         ]
       },
       "aiExplained": true
@@ -35289,12 +35327,12 @@
       "streakDays": 0,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Le titre bénéficie d'un avis neutre des analystes avec un objectif de cours supérieur de 24,7 %.",
+      "simpleReason": "VusionGroup reste une action suivie, portée par l'équipement technologique des points de vente.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "La valeur estimée du groupe a bénéficié d'un relèvement modéré après la hausse d'objectif d'un analyste.",
+        "note": "Le titre a bénéficié de révisions à la hausse d'objectifs de cours de la part d'analystes.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -35309,10 +35347,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Relèvement d'objectif de cours par un analyste"
+          "Forte accélération du cours sur 3 mois (+30,3%)",
+          "Soutien quasi unanime des bureaux d'études"
         ],
         "risks": [
-          "Progression rapide pouvant entraîner des prises de bénéfices (+17,4 % sur 1 mois)"
+          "Rendement du dividende très faible (0,53%)"
         ]
       },
       "aiExplained": true
@@ -35826,12 +35865,12 @@
       "streakDays": 17,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "Worldline est mal positionné chez les analystes qui conservent un objectif sous le niveau de cours actuel.",
+      "simpleReason": "Worldline est une valeur à surveiller du fait des réserves émises par une partie du marché.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "L'action est repassée au-dessus de 12 €, inscrivant un plus haut de 30 séances et confirmant son rebond récent.",
+        "note": "L'action a franchi ses plus hauts récents en prolongeant son net rebond.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -35852,10 +35891,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Rebond technique de plus de 40 % sur un mois"
+          "Forte reprise de cours à court terme (+23,2% sur 1 mois)"
         ],
         "risks": [
-          "Objectif de cours moyen (11,59 €) inférieur au prix actuel"
+          "Consensus analystes à prédominance prudente",
+          "Cours au-dessus de l'objectif moyen théorique"
         ]
       },
       "aiExplained": true
@@ -36104,12 +36144,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-15",
       "ctStreakDays": 17,
-      "simpleReason": "L'avis du consensus est neutre sur le titre bancaire néerlandais.",
-      "shortTermReason": "Le cours affiche une orientation baissière sur les dernières semaines et accuse un retard relatif.",
+      "simpleReason": "ABN AMRO reste une action suivie par les analystes qui conservent une majorité d'avis favorables sur le dossier.",
+      "shortTermReason": "La trajectoire récente s'inscrit dans une tendance baissière à court terme.",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "L'application de paiement Tikkie d'ABN AMRO a franchi le cap des 11 millions d'utilisateurs actifs au cours de l'année 2026.",
+        "note": "Son application de paiement Tikkie a franchi le seuil des 11 millions d'utilisateurs actifs en 2026.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -36130,10 +36170,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Adoption croissante de l'application Tikkie"
+          "Adoption croissante de l'application Tikkie",
+          "Rendement du dividende de 4,33%"
         ],
         "risks": [
-          "Consolidation baissière récente (-2,3 % sur 20 séances)"
+          "Consolidation baissière sur 20 jours (-2,3%)"
         ]
       },
       "aiExplained": true
@@ -38741,12 +38782,12 @@
       "streakDays": 1,
       "ctSince": null,
       "ctStreakDays": 0,
-      "simpleReason": "La valeur fait partie des mieux notées par les analystes avec un potentiel d'appréciation de 20,5 %.",
+      "simpleReason": "Poste Italiane se classe parmi les actions les plus appréciées des analystes. La visibilité sur ses activités financières et postales demeure un atout.",
       "shortTermReason": "",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Poste Italiane a finalisé l'acquisition de 20 % de Polo Strategico Nazionale pour un montant de 19,9 millions d'euros.",
+        "note": "Poste Italiane a finalisé l'acquisition de 20% de Polo Strategico Nazionale pour 19,9 millions d'euros.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -38761,10 +38802,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Acquisition stratégique dans le cloud souverain italien"
+          "Acquisition ciblée dans les infrastructures informatiques",
+          "Rendement du dividende appréciable (5,15%)"
         ],
         "risks": [
-          "Sensibilité aux conditions économiques en Italie"
+          "Performance stagnante sur le dernier trimestre"
         ]
       },
       "aiExplained": true
@@ -40061,12 +40103,12 @@
       "streakDays": 0,
       "ctSince": "2026-12-28",
       "ctStreakDays": 4,
-      "simpleReason": "Wolters Kluwer enregistre une recommandation globale neutre du marché.",
-      "shortTermReason": "La dynamique court terme est haussière avec une hausse mensuelle de 11,3 %.",
+      "simpleReason": "Wolters Kluwer est une entreprise suivie disposant d'un modèle d'affaires récurrent très apprécié.",
+      "shortTermReason": "Le titre affiche une nette dynamique haussière à court terme (+11,3% sur un mois).",
       "newsSentiment": 1,
       "news": {
         "analyzed": true,
-        "note": "Wolters Kluwer a finalisé l'acquisition de la société AgileMD, spécialisée dans les outils d'IA clinique.",
+        "note": "Le groupe a finalisé l'acquisition de la société AgileMD, spécialisée dans l'IA appliquée au domaine clinique.",
         "alert": false,
         "alertReason": "",
         "sources": [
@@ -40087,10 +40129,11 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Finalisation du rachat d'AgileMD"
+          "Acquisition stratégique dans l'IA médicale",
+          "Excellente dynamique sur trois mois (+44,2%)"
         ],
         "risks": [
-          "Cours proche de l'objectif moyen des analystes (102,88 €)"
+          "Objectif de cours moyen du marché presque atteint"
         ]
       },
       "aiExplained": true
@@ -40351,8 +40394,8 @@
       "streakDays": 0,
       "ctSince": "2026-12-28",
       "ctStreakDays": 4,
-      "simpleReason": "La valeur reçoit un suivi neutre de la part d'un nombre restreint d'analystes.",
-      "shortTermReason": "Le titre subit une correction sévère de 36,3 % sur un mois et 66,4 % sur trois mois.",
+      "simpleReason": "Ramsay Générale de Santé est suivie par un nombre réduit d'analystes.",
+      "shortTermReason": "L'action est engagée dans une forte baisse à court terme.",
       "newsSentiment": 0,
       "news": {
         "analyzed": true,
@@ -40383,10 +40426,10 @@
       },
       "aiAnalysis": {
         "catalysts": [
-          "Potentiel d'appréciation selon l'objectif moyen très théorique"
+          "Orientation positive sur le long terme (5 ans)"
         ],
         "risks": [
-          "Très forte volatilité baissière et couverture analytique limitée"
+          "Chute marquée du cours sur trois mois (-66,4%)"
         ]
       },
       "aiExplained": true
